@@ -1,4 +1,6 @@
-/* Signals navigation (signals-ui preview, 1 Dec 2026; copied from phase1/tides-nav.test.cjs, which stays as the six-tab record):
+/* DATED RECORD (29 Dec 2026): this is the seven-tab header. Its 'seven tabs', 'eight items' and 56 px checks fail by design once Night sky is
+ * the eighth tab; phase1/nightsky-nav/header.test.cjs measures the header now.
+ * Signals navigation (signals-ui preview, 1 Dec 2026; copied from phase1/tides-nav.test.cjs, which stays as the six-tab record):
  * the header with seven tabs (Signals added after Animals) on every page, with the real fonts and with fallback fonts.
  * Checks, per page and width: no sideways page scroll; Menu on screen and clickable; seven tabs in order with Signals last and
  * linked to signals.html; every tab fully inside the header and its own text not clipped; tabs keep their touch height; the

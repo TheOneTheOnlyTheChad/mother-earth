@@ -1,0 +1,26 @@
+index 1280 | color-contrast×2; landmark-one-main×1; region×3
+index 1280 menu | color-contrast×2; landmark-one-main×1; region×3
+index 390 | region×3
+index 390 menu | region×3; target-size×4
+index 320 | landmark-one-main×1; region×3
+index 320 menu | landmark-one-main×1; region×3; target-size×5
+timeline 1280 | 
+timeline 1280 menu | 
+timeline 390 | 
+timeline 390 menu | target-size×4
+timeline 320 | 
+timeline 320 menu | target-size×5
+moon 1280 | 
+moon 1280 menu | 
+moon 390 | 
+moon 390 menu | target-size×4
+moon 320 | 
+moon 320 menu | target-size×5
+sun 1280 | 
+sun 1280 menu | 
+sun 390 | 
+sun 390 menu | target-size×4
+sun 320 | 
+sun 320 menu | target-size×5
+night-sky 1280 | 
+[2m  - waiting for locator('#menu-btn')[22m

@@ -1,0 +1,24 @@
+sky-zoom-ui exit 0 | sky-zoom-ui: 351 passed, 0 failed
+animals-viewer exit 1 | failed sections: A22
+signals-tiles-proof exit 0 | 550 passed, 0 failed
+tides-ui exit 1 | failed: T1a besides new files, this branch changes only the navigation files (headers, stylesheet, the suites that count tabs)
+timeline-ui exit 1 | timeline-ui: 587 pass, 7 fail
+desktop-overflow exit 0 | desktop-overflow: 286 pass, 0 fail
+timeline-mixed-assets exit 1 | timeline-mixed-assets: 7 pass, 11 fail
+brand-ui exit 0 | brand-ui: 2204 passed, 0 failed
+night-sky/access exit 0 | 31 passed, 0 failed
+night-sky/page exit 0 | 188 passed, 0 failed
+layer-switches-ui exit 0 | layer-switches-ui: 68 passed, 0 failed
+moon-tiles-preview exit 0 | 192 passed, 0 failed
+sun-tiles-preview exit 0 | 173 passed, 0 failed
+timeline-tiles-preview exit 0 | PASS  timeline-tiles-preview: 317 passed, 0 failed
+done
+timeline-changes-ui exit 0 | timeline-changes-ui: 173 pass, 0 fail
+signals-ui exit 0 | signals-ui: 66 passed, 0 failed
+skycraft-ui exit 0 | PASS  skycraft-ui: 88 passed, 0 failed
+moon-tiles-fullpage-link exit 0 | 9 passed, 0 failed
+signals-nav exit 1 | signals-nav: 3094 passed, 792 failed
+animals-tab-ui (design=full) exit 1 | animals-tab-ui: 314 passed, 1 failed
+tides-viewer exit 1 | failed: A14 | A17
+me013-ux-tidy exit 1 | ME-013 focused checks: 112 passed, 10 failed
+done

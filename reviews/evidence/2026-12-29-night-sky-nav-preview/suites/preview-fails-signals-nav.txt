@@ -1,0 +1,792 @@
+FAIL fallback animals.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 320: header height 140
+FAIL fallback animals.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 360: header height 140
+FAIL fallback animals.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 390: header height 140
+FAIL fallback animals.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 480: header height 140
+FAIL fallback animals.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 481: header height 140
+FAIL fallback animals.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 721: header height 94
+FAIL fallback animals.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 760: header height 94
+FAIL fallback animals.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 800: header height 94
+FAIL fallback animals.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback animals.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback animals.html 900: header height 94
+FAIL fallback animals.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1101: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1101: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1139: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1139: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1140: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1140: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1200: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1200: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1279: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1279: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1365: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1365: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1440: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1440: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 1920: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 1920: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 320: header height 140
+FAIL fallback index.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 340: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 340: header height 140
+FAIL fallback index.html 340: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 341: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 341: header height 140
+FAIL fallback index.html 341: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 350: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 350: header height 140
+FAIL fallback index.html 350: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 360: header height 140
+FAIL fallback index.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 375: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 375: header height 140
+FAIL fallback index.html 375: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 390: header height 140
+FAIL fallback index.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 400: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 400: header height 140
+FAIL fallback index.html 400: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 401: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 401: header height 140
+FAIL fallback index.html 401: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 420: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 420: header height 140
+FAIL fallback index.html 420: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 480: header height 140
+FAIL fallback index.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 481: header height 140
+FAIL fallback index.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 540: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 540: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 600: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 600: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 721: header height 94
+FAIL fallback index.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 760: header height 94
+FAIL fallback index.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 761: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 761: header height 94
+FAIL fallback index.html 761: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 800: header height 94
+FAIL fallback index.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 801: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 801: header height 94
+FAIL fallback index.html 801: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 900: header height 94
+FAIL fallback index.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback index.html 901: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback index.html 901: header height 94
+FAIL fallback index.html 901: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 320: header height 140
+FAIL fallback moon.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 360: header height 140
+FAIL fallback moon.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 390: header height 140
+FAIL fallback moon.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 480: header height 140
+FAIL fallback moon.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 481: header height 140
+FAIL fallback moon.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 721: header height 94
+FAIL fallback moon.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 760: header height 94
+FAIL fallback moon.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 800: header height 94
+FAIL fallback moon.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback moon.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback moon.html 900: header height 94
+FAIL fallback moon.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1101: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1101: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1139: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1139: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1140: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1140: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1200: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1200: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1279: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1279: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1365: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1365: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1440: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1440: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 1920: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 1920: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 320: header height 140
+FAIL fallback signals.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 340: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 340: header height 140
+FAIL fallback signals.html 340: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 341: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 341: header height 140
+FAIL fallback signals.html 341: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 350: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 350: header height 140
+FAIL fallback signals.html 350: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 360: header height 140
+FAIL fallback signals.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 375: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 375: header height 140
+FAIL fallback signals.html 375: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 390: header height 140
+FAIL fallback signals.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 400: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 400: header height 140
+FAIL fallback signals.html 400: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 401: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 401: header height 140
+FAIL fallback signals.html 401: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 420: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 420: header height 140
+FAIL fallback signals.html 420: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 480: header height 140
+FAIL fallback signals.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 481: header height 140
+FAIL fallback signals.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 540: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 540: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 600: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 600: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 721: header height 94
+FAIL fallback signals.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 760: header height 94
+FAIL fallback signals.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 761: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 761: header height 94
+FAIL fallback signals.html 761: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 800: header height 94
+FAIL fallback signals.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 801: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 801: header height 94
+FAIL fallback signals.html 801: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 900: header height 94
+FAIL fallback signals.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback signals.html 901: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback signals.html 901: header height 94
+FAIL fallback signals.html 901: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 320: header height 140
+FAIL fallback sources.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 360: header height 140
+FAIL fallback sources.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 390: header height 140
+FAIL fallback sources.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 480: header height 140
+FAIL fallback sources.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 481: header height 140
+FAIL fallback sources.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 721: header height 94
+FAIL fallback sources.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 760: header height 94
+FAIL fallback sources.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 800: header height 94
+FAIL fallback sources.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sources.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sources.html 900: header height 94
+FAIL fallback sources.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 320: header height 140
+FAIL fallback sun.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 360: header height 140
+FAIL fallback sun.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 390: header height 140
+FAIL fallback sun.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 480: header height 140
+FAIL fallback sun.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 481: header height 140
+FAIL fallback sun.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 721: header height 94
+FAIL fallback sun.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 760: header height 94
+FAIL fallback sun.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 800: header height 94
+FAIL fallback sun.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback sun.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback sun.html 900: header height 94
+FAIL fallback sun.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 320: header height 140
+FAIL fallback tides.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 360: header height 140
+FAIL fallback tides.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 390: header height 140
+FAIL fallback tides.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 480: header height 140
+FAIL fallback tides.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 481: header height 140
+FAIL fallback tides.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 721: header height 94
+FAIL fallback tides.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 760: header height 94
+FAIL fallback tides.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 800: header height 94
+FAIL fallback tides.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback tides.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback tides.html 900: header height 94
+FAIL fallback tides.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 320: header height 140
+FAIL fallback timeline.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 360: header height 140
+FAIL fallback timeline.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 390: header height 140
+FAIL fallback timeline.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 480: header height 140
+FAIL fallback timeline.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 481: header height 140
+FAIL fallback timeline.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 721: header height 94
+FAIL fallback timeline.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 760: header height 94
+FAIL fallback timeline.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 800: header height 94
+FAIL fallback timeline.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL fallback timeline.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL fallback timeline.html 900: header height 94
+FAIL fallback timeline.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 320: header height 140
+FAIL real animals.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 360: header height 140
+FAIL real animals.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 390: header height 140
+FAIL real animals.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 480: header height 140
+FAIL real animals.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 481: header height 140
+FAIL real animals.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 721: header height 94
+FAIL real animals.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 760: header height 94
+FAIL real animals.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 800: header height 94
+FAIL real animals.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real animals.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real animals.html 900: header height 94
+FAIL real animals.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1101: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1101: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1139: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1139: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1140: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1140: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1200: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1200: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1279: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1279: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1365: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1365: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1440: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1440: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 1920: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 1920: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 320: header height 140
+FAIL real index.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 340: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 340: header height 140
+FAIL real index.html 340: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 341: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 341: header height 140
+FAIL real index.html 341: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 350: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 350: header height 140
+FAIL real index.html 350: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 360: header height 140
+FAIL real index.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 375: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 375: header height 140
+FAIL real index.html 375: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 390: header height 140
+FAIL real index.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 400: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 400: header height 140
+FAIL real index.html 400: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 401: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 401: header height 140
+FAIL real index.html 401: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 420: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 420: header height 140
+FAIL real index.html 420: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 480: header height 140
+FAIL real index.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 481: header height 140
+FAIL real index.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 540: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 540: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 600: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 600: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 721: header height 94
+FAIL real index.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 760: header height 94
+FAIL real index.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 761: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 761: header height 94
+FAIL real index.html 761: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 800: header height 94
+FAIL real index.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 801: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 801: header height 94
+FAIL real index.html 801: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 900: header height 94
+FAIL real index.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real index.html 901: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real index.html 901: header height 94
+FAIL real index.html 901: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 320: header height 140
+FAIL real moon.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 360: header height 140
+FAIL real moon.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 390: header height 140
+FAIL real moon.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 480: header height 140
+FAIL real moon.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 481: header height 140
+FAIL real moon.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 721: header height 94
+FAIL real moon.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 760: header height 94
+FAIL real moon.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 800: header height 94
+FAIL real moon.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real moon.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real moon.html 900: header height 94
+FAIL real moon.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1101: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1101: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1139: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1139: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1140: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1140: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1200: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1200: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1279: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1279: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1365: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1365: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1440: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1440: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 1920: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 1920: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 320: header height 140
+FAIL real signals.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 340: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 340: header height 140
+FAIL real signals.html 340: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 341: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 341: header height 140
+FAIL real signals.html 341: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 350: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 350: header height 140
+FAIL real signals.html 350: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 360: header height 140
+FAIL real signals.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 375: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 375: header height 140
+FAIL real signals.html 375: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 390: header height 140
+FAIL real signals.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 400: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 400: header height 140
+FAIL real signals.html 400: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 401: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 401: header height 140
+FAIL real signals.html 401: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 420: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 420: header height 140
+FAIL real signals.html 420: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 480: header height 140
+FAIL real signals.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 481: header height 140
+FAIL real signals.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 540: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 540: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 600: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 600: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 721: header height 94
+FAIL real signals.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 760: header height 94
+FAIL real signals.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 761: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 761: header height 94
+FAIL real signals.html 761: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 800: header height 94
+FAIL real signals.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 801: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 801: header height 94
+FAIL real signals.html 801: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 900: header height 94
+FAIL real signals.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real signals.html 901: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real signals.html 901: header height 94
+FAIL real signals.html 901: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 320: header height 140
+FAIL real sources.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 360: header height 140
+FAIL real sources.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 390: header height 140
+FAIL real sources.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 480: header height 140
+FAIL real sources.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 481: header height 140
+FAIL real sources.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 721: header height 94
+FAIL real sources.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 760: header height 94
+FAIL real sources.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 800: header height 94
+FAIL real sources.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sources.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sources.html 900: header height 94
+FAIL real sources.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 320: header height 140
+FAIL real sun.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 360: header height 140
+FAIL real sun.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 390: header height 140
+FAIL real sun.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 480: header height 140
+FAIL real sun.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 481: header height 140
+FAIL real sun.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 721: header height 94
+FAIL real sun.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 760: header height 94
+FAIL real sun.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 800: header height 94
+FAIL real sun.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real sun.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real sun.html 900: header height 94
+FAIL real sun.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 320: header height 140
+FAIL real tides.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 360: header height 140
+FAIL real tides.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 390: header height 140
+FAIL real tides.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 480: header height 140
+FAIL real tides.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 481: header height 140
+FAIL real tides.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 721: header height 94
+FAIL real tides.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 760: header height 94
+FAIL real tides.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 800: header height 94
+FAIL real tides.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real tides.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real tides.html 900: header height 94
+FAIL real tides.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 1024: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 1024: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 1199: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 1199: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 1280: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 1280: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 1366: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 1366: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 320: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 320: header height 140
+FAIL real timeline.html 320: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 360: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 360: header height 140
+FAIL real timeline.html 360: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 390: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 390: header height 140
+FAIL real timeline.html 390: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 480: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 480: header height 140
+FAIL real timeline.html 480: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 481: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 481: header height 140
+FAIL real timeline.html 481: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 720: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 720: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 721: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 721: header height 94
+FAIL real timeline.html 721: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 760: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 760: header height 94
+FAIL real timeline.html 760: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 800: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 800: header height 94
+FAIL real timeline.html 800: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+FAIL real timeline.html 900: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+FAIL real timeline.html 900: header height 94
+FAIL real timeline.html 900: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"

@@ -1,0 +1,54 @@
+index 1280 | color-contrast×2; landmark-one-main×1; region×3
+index 1280 menu | color-contrast×1; landmark-one-main×1; region×3
+index 390 | landmark-one-main×1; region×3
+index 390 menu | landmark-one-main×1; region×3; target-size×2
+index 320 | landmark-one-main×1; region×3
+index 320 menu | landmark-one-main×1; region×3
+timeline 1280 | 
+timeline 1280 menu | 
+timeline 390 | 
+timeline 390 menu | target-size×2
+timeline 320 | 
+timeline 320 menu | 
+moon 1280 | 
+moon 1280 menu | 
+moon 390 | 
+moon 390 menu | target-size×2
+moon 320 | 
+moon 320 menu | 
+sun 1280 | 
+sun 1280 menu | target-size×1
+sun 390 | 
+sun 390 menu | target-size×2
+sun 320 | 
+sun 320 menu | 
+night-sky 1280 | 
+night-sky 1280 menu | 
+night-sky 390 | 
+night-sky 390 menu | target-size×2 HEADER .tabs > a[href$="moon.html"],.tabs > a[href$="sun.html"]
+night-sky 320 | 
+night-sky 320 menu | 
+tides 1280 | 
+tides 1280 menu | 
+tides 390 | 
+tides 390 menu | target-size×2
+tides 320 | 
+tides 320 menu | 
+animals 1280 | 
+animals 1280 menu | 
+animals 390 | 
+animals 390 menu | target-size×2
+animals 320 | 
+animals 320 menu | 
+signals 1280 | 
+signals 1280 menu | target-size×3
+signals 390 | 
+signals 390 menu | target-size×2
+signals 320 | 
+signals 320 menu | 
+sources 1280 | 
+sources 1280 menu | 
+sources 390 | 
+sources 390 menu | target-size×5
+sources 320 | 
+sources 320 menu | 

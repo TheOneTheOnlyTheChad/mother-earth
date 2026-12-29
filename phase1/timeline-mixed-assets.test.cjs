@@ -28,7 +28,8 @@ const CATOF = u => fs.readFileSync(ROOT + '/phase1/timeline/catalogue/' + u.spli
     // 25 Nov 2026 (Tides navigation): the six-tab header rules (the stylesheet's TIDES-NAV block) change the header on purpose and are
     // measured by phase1/tides-nav.test.cjs; they are set aside here, so this check still guards everything else in the stylesheet.
     // 1 Dec 2026 (Signals navigation): the seven-tab rules (SIGNALS-NAV block, measured by phase1/signals-nav.test.cjs) are set aside the same way.
-    const noNav = t => { for (const k of ['TIDES-NAV', 'SIGNALS-NAV']) { const m = t.match(new RegExp('/\\* ' + k + ':BEGIN[\\s\\S]*?' + k + ':END \\*/\\n?', 'g')) || []; if (m.length !== 1) throw new Error('style.css: expected one ' + k + ' block, found ' + m.length); t = t.replace(m[0], ''); } return t; };
+    // 29 Dec 2026 (Night sky navigation): the eight-tab, Menu and short-screen rules (NIGHTSKY-NAV block) likewise; phase1/nightsky-nav measures them.
+    const noNav = t => { for (const k of ['TIDES-NAV', 'SIGNALS-NAV', 'NIGHTSKY-NAV']) { const m = t.match(new RegExp('/\\* ' + k + ':BEGIN[\\s\\S]*?' + k + ':END \\*/\\n?', 'g')) || []; if (m.length !== 1) throw new Error('style.css: expected one ' + k + ' block, found ' + m.length); t = t.replace(m[0], ''); } return t; };
     const a = await boxes(page, old('style.css'), w, h), a2 = await boxes(page, old('style.css'), w, h), n = await boxes(page, noNav(cur('style.css')), w, h);
     const diff = (x, y) => x.length !== y.length ? -1 : x.filter((v, i) => v !== y[i]).length;
     const noise = diff(a, a2), d = diff(a, n);

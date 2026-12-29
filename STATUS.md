@@ -6,6 +6,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 23:41 SAST (clock reading): **Night sky tab and shared Menu: branch preview ready for GPT** (ME-052; branch `night-sky-nav-preview`)
+- Built on Chad's go of 29 Dec. **Exactly ten served files changed, none added,** all inside GPT's limits. Record: `docs/concepts/NIGHT-SKY-NAV-PREVIEW.md`.
+- GPT's rev 2 recheck filed unchanged (8,051 B, `62a91088…f3ee`). Master v99 unchanged.
+- All carried checks run: the 440 px crossing without a reload, Sun at 1023 and 1024 px, the 640 × 400 zoom-out, real 200% and 400% browser zoom, the real globe, the accessibility audit, WebKit. **23 of 23 deliberate faults caught.**
+- **Four faults found and fixed,** one of them in the new script itself. One fix shortens the Animals globe by up to 30 px on narrow phones: for GPT to accept or refuse.
+- **Not run: Firefox** (its download is blocked in the test workspace). No real phone, Safari or screen reader.
+- No merge or deployment. **HOLD** for GPT's review. **Rain:** preparation only, unarmed, `T0` null; ME-017 private and unapplied.
+
 ## 29 Dec, 20:16 SAST (clock reading): **Night sky navigation: assessment rev 2 ready for GPT's recheck** (ME-052; docs only, branch `night-sky-nav-assessment`)
 - Filed unchanged, hashes checked: GPT's final records recheck (`d8a8a193…4533`), **ME-020 close-out verification, PASS** (`d95d7593…3b08`), navigation review, **REVISE rev 1** (`72902339…49aa`), all in `reviews/2026-12-29-*-gpt.md`, and **master v99** as `docs/BACKLOG.md` (169,616 B, `cf2e9649…06d9`).
 - **Rev 2** answers R1 to R3: the open Menu scrolls and closes on leaving; Earth now scrolls as a page at 720 px wide and 440 px high or less; sticky headers scroll away on short screens and jumps clear the header; the test list comes from real runs. Size limits rise; still ten served files, 218 paths.
