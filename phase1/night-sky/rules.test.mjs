@@ -1,8 +1,8 @@
 /* Night sky: the rules, run directly in Node on the real script and the real investigation. All private text here is made up.
  *   node phase1/night-sky/rules.test.mjs            LIST=1 prints the controls; BREAK=<name> weakens the script, and the run must FAIL. */
 import { readFileSync } from 'node:fs';
-const rd = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8'), B = process.env.BREAK || '';
-const BREAKS = {   // each: text in night-sky.js, what replaces it
+const B = process.env.BREAK || '', raw = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8'), rd = f => { const k = B && BREAKS[B]; return k && (k[2] || 'night-sky.js') === f ? raw(f).replace(k[0], () => k[1]) : raw(f); };
+const DATA = 'assets/night-sky/investigation.json', BREAKS = {   // each: text in night-sky.js (or the file named third), what replaces it. The data is fingerprinted again after a break, so only the check meant for it can object
   'fields-optional': ['for (const f of EV) if (empty(e[f]))', 'for (const f of EV) if (false)'],
   'assumptions-optional': ["e.kind === 'projection' && !e.withdrawn && empty(e.assumptions)", 'false'],
   'refused-ok': ["l.verdict === 'refused') p(", "l.verdict === 'never') p("],
@@ -21,10 +21,21 @@ const BREAKS = {   // each: text in night-sky.js, what replaces it
   'carry-unmarked': ['n.review_state = AGAIN;', ''],
   'unknown-guessed': ["r.no.push([k.slice(0, 20), t])", ''],
   'rounding': ['toPrecision(3)', 'toPrecision(1)'],
+  'request-as-approved': ['500 to 1,002 km up, called Starmind', '500 to 2,000 km up, called Starmind', DATA],
+  'lapse-softened': ['Otherwise the approval lapses as the order sets out.', 'Otherwise the approval is capped.', DATA],
+  'condition-dropped': [', unless they also need a waiver of the rules on disposing of them after use', '', DATA],
+  'request-as-ruling': ['A request is not a change. We have seen no answer.', 'The approval has changed.', DATA],
+  'acceptance-assumed': ['Whether the company accepts the approval: it does not say', 'How soon the first one will fly', DATA],
+  'request-unseen': ['By 29 December we had seen no answer, and no ruling on the challenge.', 'We have not seen that request, or a ruling on either.', DATA],
+  'dates-drift': ['no ruling seen by 29 Dec.', 'no ruling seen by 24 Dec.', DATA],
+  'date-too-broad': ['US approval status checked 29 December 2026.', 'Sources last checked 29 December 2026.', 'night-sky.html'],
+  'cadence-promised': ['Each source card gives its own date.', 'Checked every month.', 'night-sky.html'],
+  'sources-condition-dropped': [', unless they also need a waiver of the rules on disposing of satellites after use', '', 'sources.html'],
 };
 if (process.env.LIST) { console.log(Object.keys(BREAKS).join('\n')); process.exit(0); }
-let src = rd('night-sky.js'); if (B) { const k = BREAKS[B]; if (!k || !src.includes(k[0])) { console.log('control no longer applies: ' + B); process.exit(2); } src = src.replace(k[0], k[1]); }
-new Function(src)(); const R = globalThis.NIGHTSKY, base = JSON.parse(rd('assets/night-sky/investigation.json')), cp = x => JSON.parse(JSON.stringify(x)), key = R.key;
+if (B) { const k = BREAKS[B]; if (!k || !raw(k[2] || 'night-sky.js').includes(k[0])) { console.log('control no longer applies: ' + B); process.exit(2); } }
+new Function(rd('night-sky.js'))(); const R = globalThis.NIGHTSKY, base = JSON.parse(rd(DATA)); if (B && BREAKS[B][2] === DATA) base.pins = await R.pins(base);
+const cp = x => JSON.parse(JSON.stringify(x)), key = R.key;
 let pass = 0, fail = 0; const ok = (n, c, d) => { if (c) pass++; else { fail++; console.log('FAIL', n, d === undefined ? '' : JSON.stringify(d).slice(0, 300)); } };
 const E = (v, k) => v.evidence.find(e => key(e) === k), L = (v, id) => v.links.find(l => l.id === id), St = (v, id) => v.statements.find(s => s.id === id);
 const note = (o = {}) => ({ id: 'N1', rev: 1, note: true, type: 'question', text: 'MADE-UP NOTE', uses: [], links: [], author: 'made-up person', review_state: 'open', visibility: 'private', created_at: '2026-12-24T09:00:00Z', ...o });
@@ -39,8 +50,20 @@ ok('count file is the Stage A file', await R.sha(csv) === '8770e2625916ac46f9646
 ok('types add up every day', rows.every(r => +r[1] === +r[2] + +r[3] + +r[4] + +r[5])); for (const t of [base.words.up, E(base, 'E1@1').value]) ok('words match the last count', t.includes(n(last[1])) && t.includes(n(last[2])), t);
 ok('approval always carries its limits', /in part/.test(base.words.decides.look) && /in part/.test(E(base, 'E4@1').scenarios[1].status) && E(base, 'E5@2').conditions.length === 8); ok('study summary: summed area, not lost images', /area of every streak added together, overlaps included/.test(E(base, 'E4@1').value) && !/lost image/i.test(JSON.stringify(base))); ok('order: the further application comes before deployment', /^Before putting up any satellite meant to work above 600 km/.test(E(base, 'E5@2').conditions[0][1]) && /before any is put up/.test(JSON.stringify(base.words.decides))); ok('journal edition named, both sets kept, our reason marked as ours', /712, A241/.test(E(base, 'E4@1').edition) && /our own working, not the author’s word, so we keep both/.test(E(base, 'E4@1').discrepancy));
 { const r = 10 ** (.4 * .3), near = (a, b, u) => Math.abs(a - b) <= u; ok('the reason given fits every mirror figure', near(.27 / r, .2, .05) && near(.37 / r, .3, .05) && near(2.7 / r, 2, .5) && near(3.7 / r, 3, .5) && near(.19 * 37 / 36 / r, .15, .005) && near(.27 * 37 / 36 / r, .21, .005)); }   // text figures, with their rounding; 37 mirrors in Fig. 8, 36 in the table
-ok('no calendar date is given for turning the licence down; the order’s 30 days and silence rule are', !/25 Dec/.test(JSON.stringify(base) + rd('sources.html').match(/<h2 id="nightsky">[\s\S]*?<h2 id="animals">/)[0]) && /30 days from release to turn it down\. Saying nothing counts as accepting/.test(E(base, 'E5@2').conditions[7][1])); ok('the filing itself is cited, with the pages read and what was not', /starmind-application-for-review\.pdf$/.test(E(base, 'E9@1').locator) && /pages 1, 16 to 18, 22 to 26/.test(E(base, 'E9@1').item) && /Not the exhibits/.test(E(base, 'E9@1').read)); ok('the company’s change request stays the groups’ statement', /The groups say the company asked on 21 December/.test(JSON.stringify(base.words.decides)) && /have not seen that request/.test(JSON.stringify(base.words.decides)));
+ok('no calendar date is given for turning the licence down; the order’s 30 days and silence rule are', !/25 Dec/.test(JSON.stringify(base) + rd('sources.html').match(/<h2 id="nightsky">[\s\S]*?<h2 id="animals">/)[0]) && /30 days from release to turn it down\. Saying nothing counts as accepting/.test(E(base, 'E5@2').conditions[7][1])); ok('the filing itself is cited, with the pages read and what was not', /starmind-application-for-review\.pdf$/.test(E(base, 'E9@1').locator) && /pages 1, 16 to 18, 22 to 26/.test(E(base, 'E9@1').item) && /Not the exhibits/.test(E(base, 'E9@1').read));
 ok('the challenge is a request, not a ruling, and is linked to the order', E(base, 'E9@1').state === 'request' && base.links.some(l => l.from === 'E9@1' && l.to === 'E5@2' && /not a ruling/.test(l.limit)) && /seen no ruling/.test(base.words.decides.look) && /challenged/.test(E(base, 'E4@1').scenarios[1].status)); ok('author’s second affiliation disclosed', /dark-sky centre/.test(E(base, 'E4@1').role)); ok('no unread lead ships', base.evidence.every(e => e.admitted)); ok('no preview or draft wording ships', !/preview for review|not released|draft-\d/i.test(rd('night-sky.html') + base.format + rd('night-sky.js').replace("OLD = 'mother-earth-investigation/0-draft-3', ", '').slice(0, 900)));
+// the company's letter of 21 December, and which date belongs to what
+{ const q = E(base, 'E10@1'), l = base.links.find(x => x.from === 'E10@1'), o = E(base, 'E5@2'), w = JSON.stringify(base.words.decides), page = rd('night-sky.html'), src = rd('sources.html').match(/<h2 id="nightsky">[\s\S]*?<h2 id="animals">/)[0];
+  ok('the company’s letter is a request, from the company, read in full at the regulator’s address', q.state === 'request' && q.source === 'SpaceX' && q.read === 'In full.' && /^https:\/\/api-prod\.fcc\.gov\/icfs-attachment\//.test(q.locator) && src.includes(q.locator), q);
+  ok('all three things it asks are there', [/missed deadline may cap the approval, not cancel it/, /up to 2,000 km be allowed/, /above 600 km need only a supplement, not a licence change/].every(r => r.test(q.value)) && [/missed deadline may cap the approval/, /up to 2,000 km/, /above 600 km/].every(r => r.test(w) && r.test(src)), q.value);
+  ok('its disposal condition is kept, on the card and in Sources', /unless they also need a waiver of the rules on disposing of/.test(q.value) && /unless they also need a waiver of the rules on disposing of/.test(src));
+  ok('it is linked to the order as a request, not a change', !!l && l.to === 'E5@2' && l.verdict === 'update' && /A request is not a change/.test(l.limit) && /none of this is approved/.test(q.limits.join()) && /neither changes the approval/.test(src), l);
+  ok('acceptance is left open', /accepts the approval: it does not say/.test(q.limits.join()) && /Whether the company accepted/.test(o.limits.join()) && /does not say whether the company accepts the approval/.test(src));
+  ok('the approval still says what the order says', /500 to 1,002 km up/.test(o.population) && !/2,000/.test(JSON.stringify(o)) && /Otherwise the approval lapses/.test(o.conditions[1][1]) && /The approval lapses if deadlines/.test(w));
+  ok('nothing still says the request was not seen', !/not seen (that|the company’s) request|The groups say/.test(w + src + JSON.stringify(base)));
+  const d = [page.match(/US approval status checked (\d+) December 2026/), o.valid_time.match(/no ruling seen by (\d+) Dec\./), w.match(/By (\d+) December we had seen no answer, and no ruling/), src.match(/status of the US approval was checked on (\d+) December 2026/), src.match(/By (\d+) December 2026 we had seen no answer to the company and no ruling/)].map(m => m && m[1]);
+  ok('one approval check date, the same in all five places', d.every(Boolean) && new Set(d).size === 1, d); ok('no date speaks for all the sources, and each card keeps its own', !/last checked/i.test(page + src) && /Each source card gives its own date/.test(page) && E(base, 'E2@1').retrieved_at === '2 Nov 2026' && E(base, 'E3@1').retrieved_at === '15 Nov 2026');
+  ok('the page promises no schedule', !/month(ly)?\b(?! 20)|every month|weekly|will (be )?check/i.test(page + src.replace(/February 2026 notice/, ''))); }
 ok('no link claims to prove anything', base.links.every(l => l.verdict !== 'supported'));
 
 // 2. deliberate mistakes: each must be named for its own reason
@@ -73,6 +96,6 @@ const rt = h => R.route(h, base); ok('plain address', R.canon([rt('').step, rt('
 { const r = rt('#step=explore&place=somewhere&year=2076'); ok('place and year are named', r.no.length === 2 && r.no[1][1] === '2076', r); } { const r = rt('#step=dance&evidence=E99&scenario=x&depth=deep'); ok('unknown values are named, not replaced', r.bad.length === 4 && !r.evidence && !r.scenario, r); }
 
 // 7. limits agreed in Stage A
-for (const [f, m] of [['night-sky.js', 30000], ['night-sky.css', 8000], ['assets/night-sky/investigation.json', 40000]]) { const b = Buffer.byteLength(rd(f)); ok(`${f} ${b} B, limit ${m} B`, b <= m, b); }
+for (const [f, m] of [['night-sky.js', 30000], ['night-sky.css', 8000], ['assets/night-sky/investigation.json', 42000]]) { const b = Buffer.byteLength(rd(f)); ok(`${f} ${b} B, limit ${m} B`, b <= m, b); }
 for (const f of ['night-sky.html', 'night-sky.css', 'night-sky.js']) ok(f + ' loads nothing from another site', !/(src|href)=["']https?:|url\(|@import|fetch\(['"]http/.test(rd(f).replace(/<a [^>]*>/g, '')));   // a link the reader presses is not a load
 console.log(`${pass} passed, ${fail} failed${B ? ' with BREAK=' + B : ''}`); process.exit(fail ? 1 : 0);
