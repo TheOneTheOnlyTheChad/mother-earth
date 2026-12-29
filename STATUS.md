@@ -6,6 +6,18 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 12:29 SAST (clock reading): **Release-day check found the US order was withdrawn and reissued; night-sky candidate 5 returned** (not merged, not deployed); HOLD for GPT's focused recheck
+- **Chad (29 Dec, verbatim):** "Bro, proceed with the final night-sky release preparation. We intend to release today if the remaining checks clear."
+- Filed unchanged at `6dd47747`: `reviews/2026-12-29-night-sky-rc-rev4-recheck-gpt.md` (7,633 B, `57a671a3…59be`) and **master v94** (150,464 B, `4c246c48…1e4f`). Heads first: main `b43b68b6`, `night-sky-rc` `258585c1`, 16 heads; nothing had moved.
+- **The check, 12:00 to 12:06 SAST: successful, and it found a material change.** The regulator's filing system opened for the first time. On 28 Dec the Space Bureau rescinded DA 26-1273 and reissued it as **DA 26-1384**: heights to 2,000 km, a missed deadline ends part of the approval, and the further application is tied to disposal, not to 600 km. The document search does not list it.
+- **My 10:30 check missed it**, because it used the document search alone. The rule is corrected: a check counts only if the filing-system page opens.
+- **Served files refrozen at `ef2c7338f90cfc40e8b183105a4a805f379192fd`.** Manifest 218 paths `e1a15864…bbc0`; verifier `84dabee6…9528`, 218/218 on a local copy. **Data limit raised to 48,000 B by Chad, 29 Dec**; the file is 47,086 B.
+- A fault found and fixed: a card with two earlier versions gave both the same reason.
+- Tests pass, one suite after a test change. **Correction:** the try-it time-outs in revisions 3 and 4 were not caused by load; pasting a large saved copy takes the browser seconds.
+- **First monthly due date: 29 January 2027, if released on 29 Dec.** Nothing is scheduled.
+- **Open:** GPT's focused recheck; a last look at the filing system just before release; Chad's own Approve line. The five device and reader checks stay **deferred and untested**.
+- ME-017 is private and unapplied. Rain stays on **CHRISTMAS HOLD**, `T0` null; return checks and Chad's fresh explicit run go required. **HOLD.**
+
 ## 29 Dec, 11:44 SAST (clock reading): **Night-sky candidate 4 answers GPT's REVISE R1–R2** (not merged, not deployed); HOLD for his focused recheck
 - **Chad (29 Dec, verbatim):** "Go, bro—pick up GPT’s candidate-3 review and the same master backlog v93, fix R1–R2, and return the exact candidate for focused recheck."
 - Filed unchanged at `e543717e`: `reviews/2026-12-29-night-sky-rc-rev3-review-gpt.md` (10,124 B, `8b280cf1…20b9`) and **master v93** (149,891 B, `52d8ded9…7d2c`). GPT's PRIVATE zip was not opened or copied. Heads checked first: main `b43b68b6`, `night-sky-rc` `71326ea7`, 16 heads; nothing had moved.

@@ -1,0 +1,50 @@
+Night sky release candidate 5. Run by Claude, 29 Dec 2026, container, on a clean export of served candidate ef2c7338f90cfc40e8b183105a4a805f379192fd.
+
+== Full run ==
+rules | 104 passed, 0 failed
+rules controls caught 35
+page | 188 passed, 0 failed
+page controls caught 20
+legacy | 236 passed, 0 failed
+legacy controls caught 9
+single | 24 passed, 2 failed
+single fetch exit 1
+single cut exit 1
+site | 36 passed, 0 failed
+site link exit 1
+site key exit 1
+site anchor exit 1
+site blank exit 1
+access | 31 passed, 0 failed
+  axe-core 4.14.1: up to 46 rules passed on a view; left for a person to judge: color-contrast
+access label exit 1
+access colour exit 1
+MiniBrowser 2.52.6
+33 passed, 0 failed
+firefox 153.9.0
+44 passed, 0 failed
+firefox wide exit 1
+DONE
+
+single failed 24/2: both time-outs, and it failed the same way in four reruns alone. Cause: Chromium takes about 4 s here to insert the whole saved file into the paste box, and the test allowed 4 s. Setting the same text directly takes about 30 ms, so it is not the page's own code. The paste completes with the right text. The two paste steps now allow 20 s, the time is printed, and every character is compared. Test change only.
+
+== single, rerun with that change ==
+  downloads allowed: pasting 54075 characters took 4655 ms
+  downloads blocked: pasting 54075 characters took 4483 ms
+32 passed, 0 failed
+  downloads allowed: pasting 54075 characters took 4321 ms
+  downloads blocked: pasting 54075 characters took 4181 ms
+32 passed, 0 failed
+  downloads allowed: pasting 54075 characters took 5601 ms
+  downloads blocked: pasting 54075 characters took 4070 ms
+32 passed, 0 failed
+single fetch exit 1 | FAIL downloads allowed ran to the end "frame.waitForSelector: Timeout 4000ms exceeded."
+single cut exit 1 | FAIL downloads allowed ran to the end "frame.waitForSelector: Timeout 4000ms exceeded."
+
+== Time to insert a saved copy: candidate 4 and candidate 5 ==
+night-sky-try-it-rc4.html fill 47773 chars set 3258 ms; settle 40 ms; open 90 ms; ok same true
+night-sky-try-it-rc4.html evaluate 47773 chars set 26 ms; settle 19 ms; open 88 ms; ok same true
+night-sky-try-it-rc4.html paste 47773 chars set 1729 ms; settle 36 ms; open 90 ms; ok same true
+night-sky-try-it-rc5.html fill 53313 chars set 3812 ms; settle 48 ms; open 86 ms; ok same true
+night-sky-try-it-rc5.html evaluate 53313 chars set 27 ms; settle 19 ms; open 84 ms; ok same true
+night-sky-try-it-rc5.html paste 53313 chars set 2038 ms; settle 40 ms; open 109 ms; ok same true
