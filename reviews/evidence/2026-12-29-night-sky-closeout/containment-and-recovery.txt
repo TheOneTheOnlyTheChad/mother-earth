@@ -1,0 +1,38 @@
+Night-sky branch close-out, 29 December 2026. Times SAST, clock readings.
+
+BEFORE: 16 heads. main 64f6bd58ea3d191988a73d31261a6ec4d15be2de, then dc10b21db0198b1b5e855313cf28a8f2c55c5175 (GPT's review and v97 filed).
+
+CONTAINMENT, against main dc10b21d
+  night-sky-preview  1bd404dbd41a89f983dece953b9cbf7e35444fff  ancestor of main, 0 commits outside
+  night-sky-rc       6486996c921b42f6db9e9585c42ad239ffa91fb1  ancestor of main, 0 commits outside
+  night-sky-stage-a  932fed10001e29ef41be5b606a4dbc9405927cd7  6 commits outside main: KEPT
+  GitHub's branches page showed the same: 0 ahead, 0 ahead, 6 ahead.
+
+RECOVERY TEST 1: fresh clone of main only, from GitHub
+  both tips present; trees 18f9a66de4907e494434843b3f54b6a8ef88b26a and 3451b82c8cf7af485b09695d53281fd520e046b7
+RECOVERY TEST 2: private bundle restored onto a repository holding only pre-release main b43b68b6e263af92e5fab780c62064044bb652f4
+  the release tip was absent before the restore
+  both tips restored at the exact commits and trees above; git fsck: no missing or broken object
+  exported archive of 6486996c, restored copy and original: e16657bbd00b0ecb8a2c8257547f55b8bb74b3c20a6714ea075b0fc1433b05c5, equal
+BUNDLE: night-sky-branches-2026-12-29.bundle, 2,006,406 B
+  sha256 a09c82b7585518943c85542316503e2b464a1019632faad9926454c631d3aa90, equal on the Mac
+  It needs commit b43b68b6, which is on main. It is not a stand-alone copy of the repository.
+
+RETIRED on GitHub's branches page, by exact name, about 13:56: night-sky-rc, night-sky-preview
+
+AFTER, 13:56:24: 14 heads. Every other head unchanged.
+
+  3760549f406b7cd1ca0c19b5821894aeca733049	animals-prep
+  3608a5c69bc9b99eabbf43d4883a637422b220aa	cape-town-public-proposal
+  8012a0fb778511539a25caa209a838afdf8ac5a4	cape-town-station-rc
+  94576229cddb7202553f997cea443e243bfa22f7	earth-from-space-fixtures-rc
+  e9242a4aa8810f5947a6c20b13dad8b1851ccdd6	earth-from-space-rc
+  dc10b21db0198b1b5e855313cf28a8f2c55c5175	main
+  932fed10001e29ef41be5b606a4dbc9405927cd7	night-sky-stage-a
+  fb3453027bc021679a1e22300e84b168cb3b82a7	precip-dated-preview
+  65daa6c3771df18adfa7755f87d86ec452341a3c	precip-source-assessment
+  638ca557e012ddcd5cd629f5659802262b3ccbab	precip-unattended-assessment
+  b12010899abaf378419b09208383131698fd78d6	signals-c1-build
+  4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2	signals-c13-ui
+  951153898be1c59b8dea4d6937218604aa898d24	sun-isois-proto
+  2b20b0ae532199f4964e11be61eaba58dc1c5537	widths-preview-rc

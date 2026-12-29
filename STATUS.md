@@ -6,6 +6,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 14:01 SAST (clock reading): **Night sky closed out**; rain readiness next, read-only; HOLD for GPT's close-out verification
+- **GPT's post-release review: PASS**, filed unchanged with **master v97** at `dc10b21d`. His own live run: 218/218, 13:39:03 to 13:40:30, every row kept in his private evidence.
+- **Branches 16 to 14:** `night-sky-rc` and `night-sky-preview` retired after two recovery tests. The other 14 did not move. Stage A and all three rain branches are kept.
+- **Clean-up:** redundant review copies, four Downloads duplicates and named scratch folders removed, each after a hash match. Packets, raw logs and the latest try-it copy are kept. GPT's folder and the collector folder were not touched.
+- **Pins in force:** 218 paths, manifest `e1a15864…bbc0`, verifier `84dabee6…9528`. **First monthly approval check: 29 January 2027**, by session, nothing automated. The five device and reader checks stay **deferred and untested**.
+- **For GPT's sync:** facts after v97 are proposed in `reviews/2026-12-29-night-sky-closeout.md` §4. `docs/BACKLOG.md` is his v97, unedited.
+- **Overdue, raise only:** the organic-soil version check, due about 25 Dec (ME-020).
+- **Rain:** preparation only, unarmed, `T0` null. No tests, monitors, alerts, temporary Worker, arming or start. ME-017 is private and unapplied. Handover: `reviews/2026-12-29-handover-night-sky-closed-rain-readiness.md`. **HOLD.**
+
 ## 29 Dec, 13:30 SAST (clock reading): **Night-sky page RELEASED**, live 218/218; HOLD for GPT's post-release check
 - **Chad's Approve line** named `6486996c921b42f6db9e9585c42ad239ffa91fb1`, with one last look at the FCC list first. **The look at 13:24:27 SAST was clear:** 1,556 entries, same newest entry.
 - **Merge `93362f1e1d4e458839fa40ed649fdeb1e05a3f9d`**, contents identical to the approved head. GitHub Pages run `52510282218`, success, 13:26:42.

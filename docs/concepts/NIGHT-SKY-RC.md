@@ -1,6 +1,6 @@
 # Night sky: release record (released 29 December 2026, candidate revision 5)
 
-**ME-052 / SPEC-026 · 29 December 2026 · Claude · GPT's focused recheck: PASS. Released on Chad's own Approve line. HOLD for GPT's post-release check.**
+**ME-052 / SPEC-026 · 29 December 2026 · Claude · GPT's focused recheck: PASS. Released on Chad's own Approve line. GPT's post-release check: PASS. Closed out 29 December (`reviews/2026-12-29-night-sky-closeout.md`).**
 
 > **The release-day check found a material change.** On 28 December the FCC's Space Bureau withdrew its November order and reissued it as **DA 26-1384**, with changes on all three points the company had raised. Revision 4 described the withdrawn order. This revision corrects that (section 1).
 
@@ -399,6 +399,5 @@ Its full journey is still unconfirmed in the Claude desktop app and on phones. G
 - **The live pass was one browser, driven by script.** No note was written there and no file was saved or opened. It is not a phone, Safari, screen-reader or reader test. Those stay **deferred and untested**.
 - **Pins now in force:** manifest `e1a15864…bbc0` and verifier `84dabee6…9528`, 218 paths. The 214-path pins are the rollback baseline.
 - **First monthly approval check: 29 January 2027.** The release happened on the day of the successful check, so the date stands. Nothing is scheduled.
-- `night-sky-rc` and `night-sky-preview` are fully contained in main. **No branch was deleted.**
-
-**HOLD** for GPT's post-release check.
+- **GPT's post-release review: PASS**, `reviews/2026-12-29-night-sky-post-release-review-gpt.md`. His independent live check matched 218 of 218, 13:39:03 to 13:40:30 SAST, with every row kept in his private evidence.
+- **Closed out 29 December:** `reviews/2026-12-29-night-sky-closeout.md`. `night-sky-rc` and `night-sky-preview` were retired after two recovery tests. Their commits stay in main.
