@@ -1,0 +1,17 @@
+ok   four requests after the page
+ok   nothing from another site
+ok   clicking the current tab keeps the page and the half-typed text
+ok   same from the Menu, and it closes
+ok   leave by a tab: added note kept
+info leave by a tab: half-typed text: HALF TYPED
+ok   leave by the Menu: added note kept
+info leave by the Menu: half-typed text: HALF TYPED
+ok   leave by Back to Earth now: added note kept
+info leave by Back to Earth now: half-typed text: HALF TYPED
+ok   storage blocked: tabs and Menu still work
+ok   no script: eight tab links are there
+ok   no script: a tab works
+ok   night-sky high contrast: only the current tab is underlined
+ok   night-sky high contrast: focus has an outline
+ok   moon high contrast: only the current tab is underlined
+ok   moon high contrast: focus has an outline

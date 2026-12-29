@@ -1,0 +1,18 @@
+320x256
+ in view {"y":479,"max":7066,"btn":[103,152],"over":"sheet-btn","exp":"true"}
+ after tap {"y":375,"max":375,"btn":[207,256],"over":"sheet-btn","exp":"false"}
+ in view {"y":375,"max":375,"btn":[207,256],"over":"sheet-btn","exp":"false"}
+ end {"y":479,"max":7066,"btn":[103,152],"over":"sheet-btn","exp":"true"}
+ key {"box":232,"inView":true,"scrolls":true,"atEnd":true}
+360x330
+ in view {"y":419,"max":6517,"btn":[141,190],"over":"sheet-btn","exp":"true"}
+ after tap {"y":279,"max":279,"btn":[281,330],"over":"sheet-btn","exp":"false"}
+ in view {"y":279,"max":279,"btn":[281,330],"over":"sheet-btn","exp":"false"}
+ end {"y":419,"max":6517,"btn":[141,190],"over":"sheet-btn","exp":"true"}
+ key {"box":306,"inView":true,"scrolls":true,"atEnd":true}
+667x375
+ in view {"y":284,"max":5068,"btn":[163,212],"over":"sheet-btn","exp":"true"}
+ after tap {"y":121,"max":121,"btn":[326,375],"over":"sheet-btn","exp":"false"}
+ in view {"y":121,"max":121,"btn":[326,375],"over":"sheet-btn","exp":"false"}
+ end {"y":284,"max":5068,"btn":[163,212],"over":"sheet-btn","exp":"true"}
+ key {"box":234,"inView":true,"scrolls":false,"atEnd":true}

@@ -1,0 +1,14 @@
+Real suites, 29 Dec 2026, on two throwaway copies: main 60745c06 as it is, and the same with the rev 2 mock-up applied (never pushed). Claude, desktop Chromium.
+suite                   main              with mock-up      new failures
+signals-nav             3886 / 0          3094 / 792        prints its first 30 failures only; those are three kinds: seven tabs in order, header height, eight Menu items
+timeline-ui             587 / 7           575 / 19          12: six "tabs: ... has seven" and six "menu: ... lists eight"
+desktop-overflow        286 / 0           276 / 10          10: "header height unchanged (56 px)" at 721, 760, 761, 900, 901 px, both fonts
+timeline-mixed-assets   7 / 11            7 / 11            same count, larger differences on the ten page comparisons: the new block is not set aside
+brand-ui                2204 / 0          2204 / 0          none
+timeline-changes-ui     173 / 0           173 / 0           none
+signals-ui              66 / 0            66 / 0            none
+night-sky page.test     188 / 0           188 / 0           none
+night-sky site.test     30 / 6            stops             stops at its first check: finds three links where it expects one
+Try-it builder          e50b3fa5...7f17   e50b3fa5...7f17   amended builder in the throwaway copy; 87,933 B both; refuses a broken end marker
+NOT RUN: tides-ui, tides-viewer, animals-tab-ui (need globe.gl 2.45.0), night-sky access.test (needs axe-core). Neither library is in this workspace.
+Main's own failures: timeline-ui 7 (six layout checks at 721-1100 px, one request list); timeline-mixed 11 (ten page comparisons with an old stylesheet, one mixed build at 390 px); site.test 6 (it compares main with the release before Night sky, and here main was compared with itself).

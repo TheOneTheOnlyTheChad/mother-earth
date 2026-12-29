@@ -1,131 +1,184 @@
 # Night sky tab and shared Menu: assessment (ME-052)
 
-**Rev 1, 29 December 2026 · Claude · docs only, for GPT's independent review, then Chad's decisions.** Nothing is built and no site file has changed. Base: main `60745c06ae68fbe1d6884fd1579fec408b9bc54d`.
+**Rev 2, 29 December 2026 · Claude · docs only, for GPT's focused recheck.** Nothing is built and no site file has changed. Base: main `60745c06ae68fbe1d6884fd1579fec408b9bc54d`. Rev 1 is `8d259475`; GPT's review of it is `reviews/2026-12-29-night-sky-nav-assessment-review-gpt.md` (REVISE: R1, R2, R3). Chad agrees with GPT's views on D1 to D6.
 
 ## 1. The short version
 
-**Add Night sky after Sun in the tabs and the Menu on every page, and give the tabs their own rows on phones and tablets.**
+**The eight tabs and their order stay as in rev 1.** Night sky goes after Sun in the tabs and the Menu on every page: Earth now · Timeline · Moon · Sun · **Night sky** · Tides · Animals · Signals.
 
-| Screen width | Tabs today | Proposed | Header height |
+| Screen width | Tabs | Header height |
+|---|---|---|
+| Up to 539 px | Two rows of four, 13 px | 94 → 140 px |
+| 540 to 1023 px | One full-width row, 13 to 14 px, 44 px tall | 94 px (was 56 from 721 px) |
+| 1024 px and up | One row beside the title, same label sizes | 56 px, same |
+
+**Rev 2 adds four things:**
+
+1. **The open Menu scrolls** when the screen is too short for it, and closes when you leave it with the keyboard.
+2. **Earth now becomes an ordinary scrolling page** on screens that are both narrow and short, so a whole reading can be seen.
+3. **Sticky headers scroll away on short screens,** and jumps stop below the header on all phones and tablets.
+4. **A corrected test list,** based on running the real suites against the mock-up.
+
+**Three of these faults are on the live site today,** and the taller header would have made them worse:
+
+- On short screens the last Menu item, Sources & Details, cannot be reached by touch.
+- On phones, jumping to a heading on Timeline, Sun or Signals leaves it 22 px under the header. On Tides, and one Moon heading, it is fully hidden.
+- At 320 × 256 the Layers button covers the Readings handle.
+
+Pictures: `1-phone.png` to `4-desktop-1366.png` from rev 1 still show the ordinary layout. New in `rev2/`: `5-short-screens.png` (top row, 320 × 256: today, then rev 2 at the top and at a reading; bottom row, 667 × 375: today, then rev 2) and `6-high-contrast.png`.
+
+## 2. R1: the open Menu
+
+**Fix.** The list gets a maximum height of the window less 64 px and the phone's safe area, scrolls inside itself, and does not pass its scrolling to the page. Its top sits 52 to 56 px down, so it always ends inside the window. The height follows the browser's changing toolbar where the browser supports that.
+
+A short script, the same on the eight shared pages, closes the Menu when keyboard focus leaves it and makes Escape work from the Menu button as well as the list. Night sky's own header has the same behaviour built in.
+
+**Tested open, on nine pages at ten screen shapes** (320 × 256, 360 × 330, 640 × 400, 667 × 375, 700 × 440, 844 × 390, 1366 × 400, 390 × 844, 768 × 1024, 1366 × 768), with emulated touch:
+
+| Check | Today, short screens | Rev 1, short screens | Rev 2, all ten |
 |---|---|---|---|
-| **Up to 539 px** (phones) | One row, labels 10 to 13 px | **Two rows of four, 13 px** | 94 → **140 px** |
-| **540 to 720 px** | One row, 13 px | One row, 13 px | 94 px, same |
-| **721 to 1023 px** (tablets, large phones on their side) | Squeezed beside the title, 12 to 13 px, 36 px tall | **Own full-width row, 14 px, 44 px tall** | 56 → **94 px** |
-| **1024 px and up** (computers) | One row beside the title | Same row, same label sizes | 56 px, same |
+| Last item reached by touch | 0 to 2 of 8 pages (8 of 8 at 700 × 440) | 0 to 3 of 9 | **9 of 9** |
+| Arrow keys show the last item | 3 of 8 (8 of 8 at 700 × 440) | 4 of 9 | **9 of 9** |
+| Tab or Shift+Tab out closes it | 0 | 0 | **9 of 9** |
+| Page and globe do not take the drag | 0 or 1 of 8 (8 of 8 at 700 × 440) | 0 or 1 of 9 | **9 of 9** |
+| Escape, outside click, Sources and back | mostly | mostly | **9 of 9** |
 
-No label gets smaller at any width measured. The order is Chad's: Earth now · Timeline · Moon · Sun · **Night sky** · Tides · Animals · Signals.
+Rev 2 passed all 900 checks. The same test fails on today's site and on rev 1, so it does catch the fault. GPT's 700 × 440 finding is confirmed: it works today and breaks in rev 1.
 
-**How it helps the one Mother Earth:** Chad could not find a whole investigation on his own site. Today only two links lead to it, both deep in other pages.
+## 3. R2: short screens
 
-Pictures, in `reviews/evidence/2026-12-29-night-sky-nav-assessment/`: `1-phone.png` (today, proposed, proposed at 320 px, Night sky page) · `2-tablet.png` (today, proposed, Night sky page) · `3-landscape-phone.png` · `4-desktop-1366.png`. The globe is missing in them because the test browser had no access to the globe library.
+### Earth now
 
-## 2. Why not just add a tab
+**Fix, only when the window is at most 720 px wide and 440 px high.** The page scrolls, the header goes with it, the globe is the window height less 60 px (never under 200 px), and the readings follow in full. The 60 px leaves a strip to scroll past the globe. Everywhere else the layout is as in rev 1.
 
-Eight tabs with today's styles **fit when the site's fonts load**. When they don't, wider stand-in letters are used and the row overflows, by up to:
+**Why 440 px:** the largest common phone on its side is about 430 px high, and the smallest common phone upright is about 450 px or more. Those sizes are from general knowledge, not measured here.
 
-| Width | 320 | 360 | 401 | 481 | 721 | 801 | 901 | 960 |
-|---|---|---|---|---|---|---|---|---|
-| **Too wide by** | 52 px | 54 px | 63 px | 36 px | 63 px | 71 px | 61 px | 2 px |
+| Window | First reading visible at once: today | Rev 1 | Rev 2 | Globe height: today | Rev 1 | Rev 2, real globe |
+|---|---|---|---|---|---|---|
+| 320 × 256 | 34 of 222 px | 30 | **all** | 78 px | 56 | **200** |
+| 360 × 330 | 73 of 222 | 49 | **all** | 113 | 91 | **270** |
+| 640 × 400 | 109 of 206 | 109 | **all** | 147 | 147 | 340 (by rule) |
+| 667 × 375 | 96 of 206 | 96 | **all** | 135 | 135 | **315** |
+| 700 × 440 | 130 of 206 | 130 | **all** | 166 | 166 | 380 (by rule) |
+| 320 × 440, at the limit | 130 of 222 | 106 | **all** | 166 | 144 | 380 (by rule) |
+| 320 × 441, just above | 130 of 222 | 107 | 107, scrolls inside its box | 167 | 144 | 144 |
 
-The site's rule has been that the header must work with both. At 320 px the labels are already 10 px, so shrinking them further is ruled out by Chad's instruction and by common sense.
+Rev 1's figure of 30 px at 320 × 256 was the box including its padding. GPT's 11 px is right: only 10 px of that box is inside the window.
 
-**Other options considered**
+**In rev 2, at every short size tested:** a reading's switch can be tapped; the sheet opens and closes; Key and Layers open and their last entries can be reached; the tabs and Menu are there at the top; and none of the first 45 keyboard stops is hidden. This holds with the "globe needs 3-D graphics" message too, which today spills over the Readings handle.
 
-| Option | Why not |
-|---|---|
-| Smaller labels | Ruled out by Chad |
-| A sideways-scrolling row | Some tabs would be off screen. That is the same problem again |
-| A "More" tab | Hides subjects behind an extra tap |
-| Logo instead of the name on tablets | Keeps one row, but drops "Mother Earth" from the header. It is the fallback if the extra 38 px is unwelcome |
+**With the real globe,** on the live page in the built-in browser, with trial styles in that tab only:
 
-## 3. What was measured
+- At 320 × 256 the globe draws at 320 × 200 and turns when dragged. Key and Layers open.
+- The **zoom-out view** opens at 360 × 330, where today it says the screen is too small. All six controls can be reached. Closing it returns you to the same button. It also works at 667 × 375.
+- At 320 × 256 it still says the screen is too small, and you keep your place.
+- One run at 640 × 400 ran past the tool's time limit, so there is no zoom-out result for that size.
 
-Desktop Chromium, all eight shared pages, 37 widths from 320 to 1920 px, real and stand-in fonts, today and proposed: **1,184 page loads**.
+**Trade-off:** in this mode, switching on a layer from the readings means scrolling back up to see it. The Layers button avoids that. Tablets already work this way.
 
-- **The proposal adds no overflow, clipping or overlap.** The same ten faults appear before and after: Sources is slightly too wide at 320 to 341 px because of its content, and the title is clipped at 320 px with stand-in fonts on six pages.
-- **Narrowest tab on a phone:** 67 px wide and 44 px tall, up from 27 px wide.
-- **The promise line on Earth now** ("See what was observed…") disappeared at 1366 px in the first version. Tighter spacing around the labels from 1366 to 1439 px brings it back, with labels still 14 px. Checked at 12 widths from 1200 to 1500 px.
-- **Today's navigation test:** `signals-nav` 3,886 passed, 0 failed on main.
+### Sticky headers
 
-**What the taller header costs on Earth now**
+Five pages have one: **Timeline, Moon, Sun, Tides and Signals.** Two changes, both in `style.css`:
 
-| Screen | Globe area today → proposed | Readings area |
+- **Up to 1023 px wide and 440 px high,** the header scrolls away. The rule is written to win over the separate Tides and Signals style sheets, so those files do not change.
+- **Up to 1023 px wide at any height,** jumps and keyboard focus stop 12 px below the header. The present fixed allowance of 72 px is less than today's 94 px phone header.
+
+| Heading after a jump, at 390 × 844 | Today | Rev 1 | Rev 2 |
+|---|---|---|---|
+| Timeline, Sun, Signals | 22 px under the header | 68 px under | **12 px clear** |
+| Moon, Tides | 94 px under | 140 px under | **12 px clear** |
+
+Nine sizes were tested, including 440 and 441 px high, 1023 and 1024 px wide. Rev 2 is 12 px clear at every size below 1024 px, and no keyboard stop is hidden there. At 1024 px and up nothing changes, so Moon and Tides keep a 56 px overlap that exists today. It is recorded, not fixed.
+
+**Signals:** the subject bar lands 34 to 62 px below the header, as today. After opening the satellite picture, the whole picture is visible at all seven sizes tested. `signals-tiles.js` does not change.
+
+## 4. R3: evidence corrected
+
+**Closed header:** nine pages, 45 widths, both fonts, nothing left out: 1,620 layouts.
+
+- **No new fault, and no label smaller than today.**
+- **Faults that exist today and stay:** with the site's fonts, 3 (Sources at 320, 340 and 341 px, by 15 to 36 px). With stand-in fonts, 8 page-and-width cases (the same three, plus a clipped title at 320 px on six pages, one of them Sources again). Rev 1 said ten because its script left out Sources at 320 px.
+- **Fonts were really loaded:** four faces on each shared page, none in the stand-in runs, none ever on Night sky.
+- **Narrowest tab, stand-in fonts:** 67 px in the two-row range, as in rev 1, and 50 px at 540 px. With the site's fonts the narrowest anywhere is 30 px wide and 36 px tall, at 1200 px. Today's narrowest there is 32 px.
+- **Promise line:** every width from 1190 to 1800 px, plus 1920 and 2560, both fonts, clock empty and running: 2,452 checks. It never disappears where it shows today. This needed tighter spacing than rev 1: 5 px each side at 1200 to 1279 and 1366 to 1699 px. Labels keep their size.
+- **Fractional widths are not proved.** The test frame rounds to whole pixels. The rules leave no gap between whole widths, but real browser zoom at the breakpoints belongs to the candidate.
+
+**Night sky page:** 14 checks passed. Four requests, none to another site. The tabs work with scripts off and with storage blocked. In high contrast only the current tab is underlined, and focus has an outline.
+
+**Notes:** added notes survive leaving by a tab, by the Menu and by "Back to Earth now". Half-typed text comes back with the browser's Back button, but is lost if you return by a link, as today. **New:** clicking Night sky while already on it no longer reloads the page, which would have lost that text.
+
+## 5. The test list, corrected
+
+The real suites were run on main and on a throwaway copy with the mock-up. Figures are passed / failed.
+
+| Suite | Main | Mock-up | What to do |
+|---|---|---|---|
+| `signals-nav` | 3,886 / 0 | 3,094 / 792 | Seven tabs, eight Menu items, 56 px header. Becomes the dated seven-tab record. `nightsky-nav` replaces it |
+| `timeline-ui` | 587 / 7 | 575 / 19 | 12 new, all tab and Menu order. Update those lines. The 7 are carried |
+| `desktop-overflow` | 286 / 0 | 276 / 10 | 10 new, all "header 56 px" from 721 to 901 px. Update to 94 px below 1024. **Missed in rev 1** |
+| `timeline-mixed-assets` | 7 / 11 | 7 / 11 | Already failing on main. Set aside the new block, found exactly once, as for Tides and Signals. Keep its mixed-build guard and its break. Give the new block's effects their own checks |
+| `brand-ui` | 2,204 / 0 | 2,204 / 0 | Keep unchanged |
+| `timeline-changes-ui` | 173 / 0 | 173 / 0 | Keep unchanged |
+| `signals-ui` | 66 / 0 | 66 / 0 | Keep unchanged |
+| Night sky `page.test` | 188 / 0 | 188 / 0 | Keep unchanged |
+| Night sky `site.test` | 30 / 6 | stops at its first check | Rewrite the scoped parts, below. Keep the old one as release proof |
+| `tides-ui` | not run | not run | **T1d** seven tabs: update. **T1a** is a dated list of files allowed on the Tides branch, which omits `signals.html` and `night-sky.html`: keep as a dated record |
+| `tides-nav` | not run | not run | The dated six-tab suite. Leave alone |
+| `animals-tab-ui` | not run | not run | **1h** and **1j** hard-code the seven tabs: update. **13c1** (one Animals tab and Menu link on seven other pages), **13c2**, the assessment-card checks and the fault controls stay active and should pass. `RETIRED_13` stays retired: no re-pinning, reviving or waiving |
+| `tides-viewer`, Night sky `access.test` | not run | not run | Run unchanged on the candidate |
+
+**Not run here:** `tides-ui`, `tides-viewer` and `animals-tab-ui` need the globe library, and `access.test` needs the accessibility library. Neither is in this workspace. `tides-nav` was left out as history. Their rows come from reading the source.
+
+**`site.test` rewrite:**
+
+- Separate checks for the orbital-card link, the tab, the Menu item, the real "Back to Earth now" link and the Sources links. Breaking the orbital link alone must fail, so the new tab cannot hide it.
+- **Rollback, corrected:** reverting returns seven tabs, the old Menu and **a working Night sky page** with its old header. Night sky does not disappear, and notes stay.
+- **Cache keys:** one new, never-used style key on all eight shared pages. Animals has a different key today and joins the others. **Night sky's key stays the same,** because its script, style and data do not change. A check ties that key to their exact hashes.
+- Cold, cached, refreshed and mixed old and new copies.
+
+**Try-it copy:** the real builder, amended in the throwaway copy, produced **87,933 B, `e50b3fa5…7f17`**, the same as today, and refused a broken end marker.
+
+## 6. Files and size
+
+| File | Change | Limit in rev 1 | **Limit now** |
+|---|---|---|---|
+| Eight shared pages | One tab, one Menu item, new style key, the Menu script | +200 B each | **+650 B each** (measured +597) |
+| `style.css` | One marked block at the end | +1,800 B | **+3,400 B** (measured +3,051) |
+| `night-sky.html` | One marked block in place of the old header | 9,500 B | **10,000 B** (measured 9,580) |
+| `phase1/night-sky/build-single.mjs` | Swap the block back | Not served | Not served |
+
+**Still ten served files, none added, 218 paths.** The three limits rise because of R1 and R2. No hub, account, collector, storage or running cost.
+
+## 7. Proof before release
+
+1. **`nightsky-nav`**, new: eight tabs and nine Menu entries, with labels, addresses and order, on nine pages. Sources has no current tab and one current Menu item. Both sides of every breakpoint: 539/540, 720/721, 1023/1024, 1199/1200, 1279/1280, 1365/1366, 1699/1700 wide, 440/441 high.
+2. **The Menu, short-screen, jump and Night sky checks above,** as permanent tests, with the globe loaded and without.
+3. **Deliberate faults that must fail:** last Menu item cut off, readings out of reach, orbital link missing, wrong current page, Menu order wrong, one page missed, header block removed, Try-it swap broken.
+4. **Real browser zoom** at 200% and 400%, kept separate from resized windows.
+5. **Accessibility:** skip link first, automated audit, visible focus, high contrast.
+6. **Night sky unchanged:** script, style and data hashes, notes, export, reopen, four requests.
+7. **Firefox and WebKit** for the header, Menu and short-screen layout.
+8. **Release:** 218-path manifest, unchanged live verifier, short live pass, rollback on Chad's separate line.
+
+Failures are reported in three groups: already on main, new and expected, new and unexpected.
+
+**Needed for the candidate:** the globe library (`globe.gl` 2.45.0, already used by the site) and `axe-core` in the test workspace, plus Firefox and WebKit test browsers. Installing them needs Chad's approval.
+
+## 8. Decisions, as agreed
+
+| | Agreed | In rev 2 |
 |---|---|---|
-| 390 × 844, phone | 360 → 338 px tall | 340 → 316 px |
-| 375 × 667, small phone | 275 → 253 | 248 → 224 |
-| 320 × 568 | 228 → 205 | 196 → 173 |
-| 768 × 1024, tablet | 573, same; starts 38 px lower | |
-| 844 × 390, phone on its side | 320, same; starts 38 px lower | |
-| 640 × 400 (1280 × 800 at 200% zoom) | 147, same | same |
-| **320 × 256 (1280 × 1024 at 400% zoom)** | **78 → 56** | 34 → 30 |
+| **D1** | The layout, subject to R1 and R2 | Sections 2 and 3 |
+| **D2** | Night sky keeps its own fonts, header block and Back link | Unchanged |
+| **D3** | Tighter tab spacing, same label sizes | Now also 1200 to 1279 and up to 1699 px |
+| **D4** | Fix short screens properly, all sticky pages included | Section 3. The limit is 440 px high |
+| **D5** | No autosave. Do not lose work by reloading the current page | Done in the mock-up. The Add and Keep it wording is unchanged and stays for a later Night sky change |
+| **D6** | Decide a ninth subject's place when one is selected | Unchanged |
 
-The last row is already cramped today and gets worse. See D4.
+## 9. Risks and limits
 
-## 4. The Night sky page itself
-
-It has its own style, no web fonts and no requests to other sites. **Loading the shared style sheet would break that**, so the page gets its own copy of the header.
-
-- **One marked block in `night-sky.html`** holds the header, tabs, Menu, their styles and the short Menu script. It replaces the present one-line header.
-- **No new file or request.** Four requests after the page, none to another site, as now.
-- **`night-sky.js`, `night-sky.css` and the data stay byte for byte the same.** The script has only 7 bytes left under its limit, so the Menu code cannot go there.
-- **Night sky is marked as the current page** in both the tabs and the Menu. **"Back to Earth now" stays**, just under the header, beside the Earth now tab as a second way back.
-- **Letters:** the page uses the device's own font, so its tabs look slightly different from the other pages. Matching exactly would need a hosted font file.
-- **No live clock,** the same as Tides and Signals. This is a dated investigation.
-
-**Try-it copy:** the builder would swap the marked block back to the old header. In the mock-up the swap returned the original page exactly, so the rebuilt copy should equal today's file: 87,933 B, `e50b3fa5…7f17`. That equality is an acceptance check. The builder itself was not run.
-
-**Notes:** a made-up note was still there after leaving by a tab, by the Menu and by "Back to Earth now".
-
-**Found, not caused by this:** words typed into the note box but not yet added are lost when you leave the page. That is so today through "Back to Earth now". More ways out make it a little more likely. See D5.
-
-## 5. Files and size
-
-| File | Change | Limit proposed |
-|---|---|---|
-| `index`, `timeline`, `moon`, `sun`, `tides`, `animals`, `signals`, `sources` (`.html`) | One tab, one Menu item, new style key | +200 B each (measured +167 B) |
-| `style.css` | One marked block at the end | +1,800 B (measured +1,096 B before comments and D4) |
-| `night-sky.html` | The marked block | 9,500 B in total (mock-up 8,935 B; now 4,722 B) |
-| `phase1/night-sky/build-single.mjs` | Swap the block back | Not served |
-
-**Ten served files change, none is added; the manifest stays at 218 paths.** The Orbital objects link, the Sources section, the hub, the collectors, accounts and running costs are untouched.
-
-## 6. Risks
-
-| Risk | Handling |
-|---|---|
-| **Old and new files mixed in a browser's cache** | One new style key on all eight pages. The Night sky header travels inside its own page, so it cannot mix |
-| **Fixed-height layouts** | Earth now, Timeline's sticky header and side panel follow one header-height value. SIGNALS measures the header live. Each gets a check |
-| **Menu code copied once more** | Existing practice: each page has its own copy. The new one must behave the same: arrows, Escape, click outside |
-| **Older tests that expect seven tabs** | Expected to fail for that reason: `signals-nav`, `tides-ui` T1d, `timeline-ui` tabs, `animals-tab-ui` 1h, and Animals checks that hold the shared pages to older versions. `site.test.cjs` compares Earth now with the release before Night sky. Each is updated narrowly or kept as a dated record, and listed. Pins are not regenerated to make a check pass |
-| **Other branches** | `earth-from-space-rc` adds its own tab, and `widths-preview-rc` changes `style.css`. Both will need reconciling if resumed. `precip-dated-preview` changes `index.html` but not its tab, Menu or style-key lines. No branch is touched here |
-| **A ninth subject** | Two rows of four are full at eight. Earth from Space would be the ninth. See D6 |
-
-**Rollback:** revert the merge, on Chad's separate exact line. Notes in a visitor's browser are not affected.
-
-## 7. How it will be proved
-
-1. **New test, `nightsky-nav`:** all nine pages, both fonts, the same widths, with the breakpoints on either side (539/540, 1023/1024, 1365/1366, 1439/1440). Order, current page, no overflow, no label smaller than today, tabs at least 44 px tall below 1024 px, header height, promise line.
-2. **Deliberate breaks that must fail:** the new block removed; Night sky not marked current; Menu order wrong; one page missed.
-3. **Keyboard:** Tab order, Menu arrows and Escape, visible focus, the skip link still first on Night sky.
-4. **Zoom and screen shape:** 200% and 400%, phones on their side, Timeline's sticky header.
-5. **Accessibility:** automated audit on Night sky; tab and Menu names; high-contrast mode, where the current tab is shown by colour and could vanish.
-6. **Night sky:** its own suites, notes, export and reopen; script, style and data unchanged; the Try-it copy byte-identical.
-7. **Other engines:** Firefox and WebKit for the header only.
-8. **Release:** manifest, unchanged live verifier, short live pass.
-
-**Untested so far:** everything outside desktop Chromium. Real phones, Safari itself, a screen reader and true browser zoom stay under ME-014 unless Chad chooses otherwise.
-
-## 8. Decisions for Chad, after GPT's review
-
-| | Question | Recommendation |
-|---|---|---|
-| **D1** | The layout in section 1? It costs 46 px of height on phones and 38 px on tablets | **Yes** |
-| **D2** | Night sky keeps its own fonts and carries its own header block? | **Yes.** Keeps the page private and self-contained |
-| **D3** | Tighter tab spacing at 1366 to 1439 px, to keep the promise line? | **Yes** |
-| **D4** | On very short, narrow screens (400% zoom), let Timeline's header scroll away instead of sticking? | **Yes,** one line. Without it the header would cover 140 of 256 px. Earth now's squeeze is recorded, not solved |
-| **D5** | Half-typed notes lost on leaving | **Leave out.** Record it for a later Night sky change |
-| **D6** | Where a ninth subject goes | **Not now.** Decide when one is selected |
-
-## 9. Limits of this step
-
-Assessment only. No preview, candidate, merge or deployment. No wider redesign or further Bridge Programme work. **Rain (ME-002): preparation only, unarmed, `T0` null; no readiness checks or tests yet.** ME-017 is private and unapplied.
+- **The browser's toolbar** can change the window height while scrolling. If that crosses 440 px, the layout would switch. The limit was chosen to avoid common sizes, but real phones have not been checked.
+- **Everything here is desktop Chromium,** with emulated touch and resized windows. No real phone, Safari, Firefox, screen reader or true zoom. Those stay under ME-014 except where section 7 brings them forward.
+- **The jump fix reaches ordinary phones and tablets,** not only short ones. It is included because the taller header would otherwise hide headings completely.
+- **Other branches:** `earth-from-space-rc` and `widths-preview-rc` change the same header or style sheet and will need reconciling if resumed.
+- **Assessment only.** No preview, candidate, merge or deployment. **Rain (ME-002): preparation only, unarmed, `T0` null; no readiness checks or tests.** ME-017 is private and unapplied.

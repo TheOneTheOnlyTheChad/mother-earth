@@ -1,0 +1,33 @@
+
+today  (gap below header: negative = hidden under it)
+320x256   timeline -22 left 162 focus-under 2 | moon -94 left 162 focus-under 0 | sun -22 left 162 focus-under 5 | tides -94 left 162 focus-under 11 | signals -22 left 162 focus-under 6 skip-bar 60
+640x400   timeline -22 left 306 focus-under 8 | moon -94 left 306 focus-under 4 | sun -22 left 306 focus-under 5 | tides -94 left 306 focus-under 9 | signals -22 left 306 focus-under 4 skip-bar 34
+844x390   timeline 16 left 334 focus-under 2 | moon -56 left 334 focus-under 2 | sun 16 left 334 focus-under 4 | tides -56 left 334 focus-under 9 | signals 16 left 334 focus-under 3 skip-bar 34
+320x440   timeline -22 left 346 focus-under 4 | moon -94 left 346 focus-under 1 | sun -22 left 346 focus-under 4 | tides -94 left 346 focus-under 6 | signals -22 left 346 focus-under 3 skip-bar 60
+320x441   timeline -22 left 347 focus-under 5 | moon -94 left 347 focus-under 1 | sun -22 left 347 focus-under 4 | tides -94 left 347 focus-under 6 | signals -22 left 347 focus-under 3 skip-bar 60
+390x844   timeline -22 left 750 focus-under 3 | moon -94 left 750 focus-under 1 | sun -22 left 750 focus-under 1 | tides -94 left 750 focus-under 0 | signals -22 left 750 focus-under 2 skip-bar 60
+768x1024  timeline 16 left 968 focus-under 3 | moon -56 left 968 focus-under 0 | sun 16 left 968 focus-under 2 | tides -56 left 968 focus-under 0 | signals 16 left 968 focus-under 1 skip-bar 34
+1023x800  timeline 16 left 744 focus-under 2 | moon -56 left 744 focus-under 3 | sun no target focus-under 1 | tides -56 left 744 focus-under 0 | signals 16 left 744 focus-under 0 skip-bar 34
+1024x800  timeline 16 left 744 focus-under 2 | moon -56 left 744 focus-under 3 | sun no target focus-under 1 | tides -56 left 744 focus-under 0 | signals 16 left 744 focus-under 0 skip-bar 34
+
+rev1  (gap below header: negative = hidden under it)
+320x256   timeline -68 left 116 focus-under 16 | moon -140 left 116 focus-under 15 | sun -68 left 116 focus-under 14 | tides -140 left 116 focus-under 13 | signals -68 left 116 focus-under 7 skip-bar 60
+640x400   timeline -22 left 306 focus-under 9 | moon -94 left 306 focus-under 4 | sun -22 left 306 focus-under 4 | tides -94 left 306 focus-under 4 | signals -22 left 306 focus-under 5 skip-bar 34
+844x390   timeline -22 left 296 focus-under 8 | moon -94 left 296 focus-under 6 | sun -22 left 296 focus-under 4 | tides -94 left 296 focus-under 4 | signals -22 left 296 focus-under 5 skip-bar 34
+320x440   timeline -68 left 300 focus-under 4 | moon -140 left 300 focus-under 1 | sun -68 left 300 focus-under 6 | tides -140 left 300 focus-under 7 | signals -68 left 300 focus-under 6 skip-bar 60
+320x441   timeline -68 left 301 focus-under 5 | moon -140 left 301 focus-under 1 | sun -68 left 301 focus-under 6 | tides -140 left 301 focus-under 7 | signals -68 left 301 focus-under 6 skip-bar 60
+390x844   timeline -68 left 704 focus-under 4 | moon -140 left 704 focus-under 2 | sun -68 left 704 focus-under 2 | tides -140 left 704 focus-under 0 | signals -68 left 704 focus-under 3 skip-bar 60
+768x1024  timeline -22 left 930 focus-under 3 | moon -94 left 930 focus-under 3 | sun -22 left 930 focus-under 2 | tides -94 left 930 focus-under 0 | signals -22 left 930 focus-under 2 skip-bar 34
+1023x800  timeline -22 left 706 focus-under 2 | moon -94 left 706 focus-under 5 | sun no target focus-under 1 | tides -94 left 706 focus-under 0 | signals -22 left 706 focus-under 0 skip-bar 34
+1024x800  timeline 16 left 744 focus-under 2 | moon -56 left 744 focus-under 3 | sun no target focus-under 1 | tides -56 left 744 focus-under 0 | signals 16 left 744 focus-under 0 skip-bar 34
+
+rev2  (gap below header: negative = hidden under it)
+320x256   timeline 12 left 256 focus-under 0 | moon 12 left 256 focus-under 0 | sun 12 left 256 focus-under 0 | tides 12 left 256 focus-under 0 | signals 12 left 256 focus-under 0 skip-bar 62
+640x400   timeline 12 left 400 focus-under 0 | moon 12 left 400 focus-under 0 | sun 12 left 400 focus-under 0 | tides 12 left 400 focus-under 0 | signals 12 left 400 focus-under 0 skip-bar 36
+844x390   timeline 12 left 390 focus-under 0 | moon 12 left 390 focus-under 0 | sun 12 left 390 focus-under 0 | tides 12 left 390 focus-under 0 | signals 12 left 390 focus-under 0 skip-bar 36
+320x440   timeline 12 left 440 focus-under 0 | moon 12 left 440 focus-under 0 | sun 12 left 440 focus-under 0 | tides 12 left 440 focus-under 0 | signals 12 left 440 focus-under 0 skip-bar 62
+320x441   timeline 12 left 301 focus-under 0 | moon 12 left 301 focus-under 0 | sun 12 left 301 focus-under 0 | tides 12 left 301 focus-under 0 | signals 12 left 301 focus-under 0 skip-bar 60
+390x844   timeline 12 left 704 focus-under 0 | moon 12 left 704 focus-under 0 | sun 12 left 704 focus-under 0 | tides 12 left 704 focus-under 0 | signals 12 left 704 focus-under 0 skip-bar 60
+768x1024  timeline 12 left 930 focus-under 0 | moon 12 left 930 focus-under 0 | sun 12 left 930 focus-under 0 | tides 12 left 930 focus-under 0 | signals 12 left 930 focus-under 0 skip-bar 34
+1023x800  timeline 12 left 706 focus-under 0 | moon 12 left 706 focus-under 0 | sun no target focus-under 0 | tides 12 left 706 focus-under 0 | signals 12 left 706 focus-under 0 skip-bar 34
+1024x800  timeline 16 left 744 focus-under 2 | moon -56 left 744 focus-under 3 | sun no target focus-under 1 | tides -56 left 744 focus-under 0 | signals 16 left 744 focus-under 0 skip-bar 34

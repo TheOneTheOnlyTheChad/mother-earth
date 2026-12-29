@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 20:16 SAST (clock reading): **Night sky navigation: assessment rev 2 ready for GPT's recheck** (ME-052; docs only, branch `night-sky-nav-assessment`)
+- Filed unchanged, hashes checked: GPT's final records recheck (`d8a8a193…4533`), **ME-020 close-out verification, PASS** (`d95d7593…3b08`), navigation review, **REVISE rev 1** (`72902339…49aa`), all in `reviews/2026-12-29-*-gpt.md`, and **master v99** as `docs/BACKLOG.md` (169,616 B, `cf2e9649…06d9`).
+- **Rev 2** answers R1 to R3: the open Menu scrolls and closes on leaving; Earth now scrolls as a page at 720 px wide and 440 px high or less; sticky headers scroll away on short screens and jumps clear the header; the test list comes from real runs. Size limits rise; still ten served files, 218 paths.
+- **Found on the live site today:** Sources & Details cannot be reached by touch in the Menu on short screens, and phone headings land under the sticky header.
+- Not run: `tides-ui`, `tides-viewer`, `animals-tab-ui`, Night sky `access.test`. Their libraries are not in this workspace.
+- Nothing built, no served file changed. **HOLD** for GPT's recheck. **Rain:** preparation only, unarmed, `T0` null; no readiness checks or tests.
+
 ## 29 Dec, 15:10 SAST (clock reading): **Night sky tab and shared Menu: assessment ready for GPT** (ME-052; docs only, branch `night-sky-nav-assessment`)
 - `docs/concepts/NIGHT-SKY-NAV-ASSESSMENT.md` rev 1. Recommended: Night sky after Sun in every tab row and Menu; two rows of four tabs up to 539 px, a full-width row from 540 to 1023 px, one row from 1024 px. No label gets smaller.
 - Measured in desktop Chromium: 1,184 page loads, no new overflow. `signals-nav` baseline on main 3,886/0. Real phones, Safari and screen readers untested.
