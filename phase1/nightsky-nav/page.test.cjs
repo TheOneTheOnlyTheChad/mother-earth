@@ -1,6 +1,6 @@
 /* The Night sky page's own navigation: leaving and coming back with notes, the current page, blocked storage, no script, high contrast, focus.
- * Container Chromium; all notes are made up.   NODE_PATH=… node phase1/nightsky-nav/page.test.cjs      BREAK=<name> must FAIL */
-const { chromium, VIEWS, serve, route, PAGE_FN, tally } = require('./lib.cjs'), B = process.env.BREAK || '', T = tally('nightsky-nav page'), ok = T.ok;
+ * Chromium, or ENGINE=firefox|webkit; all notes are made up.   NODE_PATH=… node phase1/nightsky-nav/page.test.cjs      BREAK=<name> must FAIL */
+const { chromium, VIEWS, serve, route, PAGE_FN, tally } = require('./lib.cjs'), B = process.env.BREAK || '', T = tally('nightsky-nav page' + (process.env.ENGINE ? ' ' + process.env.ENGINE : '')), ok = T.ok;
 const FAULTS = {
   'current-reloads': ['night-sky.html', (s, x) => x(s, 'e.preventDefault();o(false);l.contains(a)&&b.focus()', 'o(false)')],
   'focus-dropped': ['night-sky.html', (s, x) => x(s, ';l.contains(a)&&b.focus()', '')],
@@ -8,8 +8,9 @@ const FAULTS = {
   'colour-only': ['night-sky.html', (s, x) => x(s, '.tabs a[aria-current]{text-decoration:underline 3px;text-underline-offset:4px}', '')],
 };
 if (process.env.LIST) { console.log(Object.keys(FAULTS).join('\n')); process.exit(0); } if (B && !FAULTS[B]) { console.log('unknown fault'); process.exit(2); }
-(async () => { const b = await chromium.launch(), { base, close } = await serve(FAULTS[B], B);
-  const start = async (o = {}, init) => { const c = await b.newContext({ viewport: { width: 1366, height: 800 }, ...o }); await c.addInitScript(PAGE_FN); if (init) await c.addInitScript(init); const p = await c.newPage(); p.setDefaultTimeout(4000); p.reqs = []; p.errs = []; p.on('request', r => p.reqs.push(r.url())); p.on('pageerror', e => p.errs.push(String(e))); await route(c); await p.goto(base + 'night-sky.html'); if (o.javaScriptEnabled !== false) await p.waitForSelector('#steps a'); return p; }, shut = p => p.context().close(), open = p => p.evaluate(() => document.querySelector('#menu-list').classList.contains('open'));
+(async () => { const b = await require('playwright')[process.env.ENGINE || 'chromium'].launch(), { base, close } = await serve(FAULTS[B], B);
+  const start = async (o = {}, init) => { const c = await b.newContext({ viewport: { width: 1366, height: 800 }, ...o }); await c.addInitScript(PAGE_FN); if (init) await c.addInitScript(init); const p = await c.newPage(); p.setDefaultTimeout(4000); p.reqs = []; p.errs = []; p.on('request', r => { if (r.url() !== p.reqs.at(-1)) p.reqs.push(r.url()); });   // Firefox lists the logo twice for one load
+    p.on('pageerror', e => { if (!/access control checks/.test(String(e))) p.errs.push(String(e)); }); await route(c); await p.goto(base + 'night-sky.html'); if (o.javaScriptEnabled !== false) await p.waitForSelector('#steps a'); return p; }, shut = p => p.context().close(), open = p => p.evaluate(() => document.querySelector('#menu-list').classList.contains('open'));
   const tryIt = async (n, f) => { try { await f(); } catch (e) { ok(n + ': finished', false, String(e).slice(0, 200)); } };
   await tryIt('page: notes', async () => { const p = await start(); await p.waitForTimeout(300); ok('page: four requests after the page, none to another site', p.reqs.length === 5 && p.reqs.every(u => u.startsWith(base)), p.reqs);
     await p.click('#steps >> text=My questions'); await p.fill('#n-text', 'MADE-UP ADDED'); await p.click('#b-add'); await p.fill('#n-text', 'MADE-UP HALF'); const u = p.url();

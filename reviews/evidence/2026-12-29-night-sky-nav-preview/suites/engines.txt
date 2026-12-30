@@ -1,0 +1,9 @@
+gtk:   WebKitGTK 2.52.6 nightsky-nav gtk: 705 passed, 0 failed 
+gtk menu-cut-off: nightsky-nav gtk [BREAK=menu-cut-off]: 689 passed, 16 failed
+gtk place-lost: nightsky-nav gtk [BREAK=place-lost]: 699 passed, 6 failed
+firefox clean: nightsky-nav firefox: 711 passed, 0 failed 
+firefox menu-cut-off: FAIL menu: index 320×256: opens, fits the window, and Sources can be reached {"open":true,"fits":false,"last":false,"y" nightsky-nav firefox [BREAK=menu-cut-off]: 695 passed, 16 failed 
+firefox place-lost: FAIL short: 320: 440 to 441: the line being read is still in sight, focus and globe right {"m":0,"foc":"tgl-ships","fit" nightsky-nav firefox [BREAK=place-lost]: 705 passed, 6 failed 
+webkit clean: nightsky-nav webkit: 711 passed, 0 failed 
+webkit menu-cut-off: FAIL menu: index 320×256: opens, fits the window, and Sources can be reached {"open":true,"fits":false,"last":false,"y" nightsky-nav webkit [BREAK=menu-cut-off]: 695 passed, 16 failed 
+webkit place-lost: FAIL short: 320: 440 to 441: the line being read is still in sight, focus and globe right {"m":0,"foc":"tgl-ships","fit" nightsky-nav webkit [BREAK=place-lost]: 705 passed, 6 failed 

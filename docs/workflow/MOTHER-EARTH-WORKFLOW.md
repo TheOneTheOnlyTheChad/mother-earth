@@ -1,6 +1,6 @@
 # Mother Earth workflow standard
 
-**Version 1.3, 11 Dec 2026** (v1.0: Chad's instruction at the lean-Project close-out; v1.1: Chad's instruction at the C8 close-out; v1.2: Chad's instruction of 11 Dec on repository attachment; v1.3: Chad's instruction of 11 Dec on bounded cleanup). This file is the project standard for how work moves from an idea to a released, recorded feature. Standing rules (roles, access wording, privacy, testing principles) are in `docs/WORKING-RULES.md`. Templates: `docs/workflow/THREAD-OPENER-TEMPLATE.md` and `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md`.
+**Version 1.4, 30 Dec 2026** (v1.0: Chad's instruction at the lean-Project close-out; v1.1: Chad's instruction at the C8 close-out; v1.2: Chad's instruction of 11 Dec on repository attachment; v1.3: Chad's instruction of 11 Dec on bounded cleanup; v1.4: Chad's instruction of 30 Dec on messages for GPT). This file is the project standard for how work moves from an idea to a released, recorded feature. Standing rules (roles, access wording, privacy, testing principles) are in `docs/WORKING-RULES.md`. Templates: `docs/workflow/THREAD-OPENER-TEMPLATE.md` and `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md`.
 
 **Precedence.** A feature spec supplies its own requirements, acceptance checks and caps. **A spec does not change this workflow.** If a spec or a thread needs the workflow to work differently, that is raised with Chad, agreed explicitly, and recorded as a new version of this file (change log at the end). Until then this version applies. What Chad says in the thread overrides both.
 
@@ -53,6 +53,10 @@ As 1a, plus the tests prove what they claim (controls that fail, results recorde
     - Clean **only identified project scratch paths**: name each path before removing it, remove it by name, and never sweep `/tmp` or another shared directory with a wildcard.
     - **Preserve environment tooling**, including `/tmp/code-sign` (the session's commit-signing link); confirm it is still present after cleanup.
     - **Probe only scoped cleanup folders** (Mother Earth, Downloads, or another folder actually being cleaned). Never write a probe into GPT's folder, `~/mother-earth` or any folder not being cleaned.
+14. **Messages for GPT are copy-and-paste blocks.** Chad relays them, often from his phone.
+    - Give each one as **a single fenced code block**, complete and ready to send, with nothing to assemble and no edits listed separately. If it changes, give the whole block again.
+    - It holds: the exact head and main, the Mac packet path and the file to start with, any GPT file filed with its bytes and hash, what GPT is asked to check, and what is not authorised.
+    - It points to files rather than carrying their contents. Notes for Chad stay outside the block.
 
 ## 3. Thread types
 - **Programme thread:** runs one item through the stages above, then closes out with `THREAD-CLOSEOUT-TEMPLATE.md`.
@@ -62,6 +66,7 @@ As 1a, plus the tests prove what they claim (controls that fail, results recorde
 ## Change log
 | Version | Date | Change | Agreed by |
 |---|---|---|---|
+| 1.4 | 30 Dec 2026 | Practice 14: every message for GPT is one complete copy-and-paste block. `docs/WORKING-RULES.md` §1 and the opener template follow | Chad (instruction of 30 Dec 2026) |
 | 1.3 | 11 Dec 2026 | Practice 13 bounded cleanup: clean only identified project scratch paths; preserve environment tooling including `/tmp/code-sign`; probe only scoped cleanup folders. Close-out template §0 and §5 and the opener template follow | Chad (instruction of 11 Dec 2026, after the C13 close-out) |
 | 1.2 | 11 Dec 2026 | Practice 1: repository attachment (`TheOneTheOnlyTheChad/mother-earth`, read and push) discovered and made proactively at initial setup under Chad's standing authorization, verified without remote changes; folder and delete capabilities checked up front with batched grants; a blocked attachment or grant reported with the actual rejection and the step needed from Chad, without repeating the question; production still needs Chad's exact-candidate Approve line | Chad (instruction of 11 Dec 2026) |
 | 1.1 | 10 Dec 2026 | Delete capability discovered and evidenced up front, with one batched session grant (practice 1); reviews looked up at exact paths before being called missing (practice 11); access failures recorded as access failures, checking errors as checking errors (practice 12); stage 7 notes the Deployments page when the API path is refused | Chad (C8 close-out instruction of 10 Dec 2026), following GPT's post-release review |

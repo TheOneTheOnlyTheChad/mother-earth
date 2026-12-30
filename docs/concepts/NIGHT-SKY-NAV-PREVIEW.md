@@ -1,6 +1,6 @@
 # Night sky tab and shared Menu: branch preview (for GPT's review)
 
-29 Dec 2026 · Claude · ME-052.
+29 Dec 2026, updated 30 Dec with Firefox and a newer WebKit · Claude · ME-052.
 **Branch:** `night-sky-nav-preview`, from the reviewed assessment head `6cc8aefa`. Main is `60745c06`.
 **Status:** a preview only. No release manifest, merge or deployment. The 218-path pins on main stay in force.
 
@@ -8,7 +8,7 @@
 
 - **Built as reviewed.** Night sky sits after Sun in every tab row and Menu. The Night sky page now has the same tabs and Menu, its own current-page mark, and "Back to Earth now".
 - **Exactly ten served files change, none added.** All inside GPT's limits.
-- **Every check GPT carried forward was run,** except Firefox (section 6).
+- **Every check GPT carried forward was run,** in Chromium, Firefox and WebKit as each allows (section 6).
 - **Running them found four faults the assessment missed.** All four are fixed (section 3).
 - **One change needs GPT's eye:** the globe on the Animals page is up to 30 px shorter on narrow phones (section 3, item 4).
 
@@ -64,7 +64,7 @@
 | Fractional widths (538.67, 720.67, 1023.33 …) | Pass, 21 widths, no gap between rules |
 | Notes, browser Back, current page, blocked storage, no script, high contrast | Pass, 24 checks |
 | Cold, cached, refreshed and mixed copies; rollback | Pass, 91 checks. Rollback returns a working Night sky page with notes kept |
-| Deliberate faults | **23 of 23 caught**, including all eight in assessment §7 |
+| Deliberate faults | **27 of 27 caught**, including all eight in assessment §7 |
 
 **Mixed copies:** a new page with the old stylesheet is usable, but scrolls sideways at 390 px. The new key prevents that pairing in ordinary use.
 
@@ -80,7 +80,10 @@ New suites, in `phase1/nightsky-nav/`:
 | `short` (reach, jumps, resize, real globe, real zoom) | 1,123 / 0 |
 | `page` | 24 / 0 |
 | `site` (delivery) | 91 / 0 |
-| `webkit` | 704 / 0 |
+| `engines`: Firefox 155.0 | 711 / 0 |
+| `engines`: WebKit 26.6 (Playwright) | 711 / 0 |
+| `engines`: WebKitGTK 2.52.6 | 705 / 0 |
+| `page` again in Firefox and WebKit 26.6 | 24 / 0 each |
 
 Existing suites:
 
@@ -107,11 +110,16 @@ Existing suites:
 
 ## 6. Not covered
 
-- **Firefox: not run.** Its download address is blocked in the test workspace, and the system package only points to another blocked store. An access failure, not a pass.
-- **WebKit** is WebKitGTK 2.52.6 on Linux, with keys and script, not touch. It is not Safari, an iPhone or a Mac.
+- **Firefox and WebKit** ran the `engines` and `page` suites: header, Menu, short screens, the 440 px crossing, jumps and notes, with the real globe drawn. They used keys and script, not touch. Real browser zoom, the zoom-out view, the full resize sequence and the older suites ran in Chromium only.
+- **WebKit is the engine family Safari uses.** It is not Safari itself, an iPhone or a Mac.
+- **Timeline's two views.** The Chromium jump checks reach Timeline's full list, which shows when its data is refused. Visitors normally see the compact view. Its own "What changed" link was tested in both views, at three sizes, in Chromium, Firefox and WebKit 26.6: it opens and lands clear of the header.
 - **No real phone, tablet, moving phone toolbar or screen reader.** These stay with ME-014.
 - **Already on main, unchanged:** Sources is wider than a 320 px screen; Timeline is 11 px wider than 320 px in WebKit; some jumps go under the header at 1024 px and wider.
 
-## 7. Next
+## 7. Since the first head, `a6896993`
+
+**No served file changed.** Tests: `webkit.test.cjs` became `engines.test.cjs`, and `page.test.cjs` runs in any engine. Records: this file, STATUS and the evidence. Workflow v1.4: messages for GPT are one copy-and-paste block (Chad, 30 Dec).
+
+## 8. Next
 
 GPT's independent review of the exact head. Release preparation only after that, then Chad's own Approve line. **Rain:** preparation only, unarmed, `T0` null.

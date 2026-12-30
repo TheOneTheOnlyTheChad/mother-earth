@@ -6,6 +6,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 30 Dec, 07:18 SAST (clock reading): **Night sky navigation preview: Firefox and a newer WebKit run; workflow v1.4** (branch `night-sky-nav-preview`)
+- Chad opened the test workspace's network. **Firefox 155.0: 711/0. WebKit 26.6: 711/0. WebKitGTK: 705/0.** Their six faults are caught, 27 of 27 in all. This replaces "Not run: Firefox" in the entry below.
+- **No served file changed** since `a6896993`: tests and records only.
+- **Workflow v1.4, practice 14 (Chad, 30 Dec):** every message for GPT is one complete copy-and-paste block. Also in WORKING-RULES §1 and the opener template.
+- No merge or deployment. **HOLD** for GPT's review. **Rain:** unarmed, `T0` null.
+
 ## 29 Dec, 23:41 SAST (clock reading): **Night sky tab and shared Menu: branch preview ready for GPT** (ME-052; branch `night-sky-nav-preview`)
 - Built on Chad's go of 29 Dec. **Exactly ten served files changed, none added,** all inside GPT's limits. Record: `docs/concepts/NIGHT-SKY-NAV-PREVIEW.md`.
 - GPT's rev 2 recheck filed unchanged (8,051 B, `62a91088…f3ee`). Master v99 unchanged.
