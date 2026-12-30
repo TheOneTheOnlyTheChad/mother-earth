@@ -1,0 +1,8 @@
+webkit: version | steps | less than half in sight | of those, nothing in sight | of those, more than 1 px beyond the edge
+  main | 1220 | 0 | 0 | 0
+  old-RC | 1220 | 0 | 0 | 0
+  revision | 1220 | 0 | 0 | 0
+firefox: version | steps | less than half in sight | of those, nothing in sight | of those, more than 1 px beyond the edge
+  main | 1410 | 12 | 2 | 0
+  old-RC | 1410 | 13 | 1 | 0
+  revision | 1410 | 16 | 5 | 0

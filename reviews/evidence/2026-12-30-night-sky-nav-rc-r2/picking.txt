@@ -1,0 +1,12 @@
+Opening one made-up record on the globe, container Chromium with software drawing, 30 Dec 2026. Not a phone. "old RC" is 9bacfa23.
+
+mouse                          main            old RC          revision
+  320x568 instant click        3/4             1/4             2/4
+  390x824 instant click        1/4             2/4             2/4
+  600x960 instant click        2/4             2/4             1/4
+  move, wait, click (all 3)    12/12           12/12           12/12
+emulated finger tap
+  390x844                      3/10            5/10            4/10
+  600x960                      6/10            4/10            4/10
+
+A click or tap with no pointer movement before it often misses, on main as well. Whether a real phone does this is not known. For ME-013.

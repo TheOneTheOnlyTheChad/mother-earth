@@ -6,6 +6,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 30 Dec, 19:06 SAST (clock reading): **Night sky navigation: release candidate revision 2, GPT's R1 and R2 answered** (branch `night-sky-nav-rc`)
+- GPT's final review of `2898af63`: **REVISE**. Filed unchanged (7,806 B, `f4b779de…52bb`). Chad kept his 8% limit and chose the 52% to 49% phone split.
+- **R1:** four values in `style.css`, no size change; the only served change since `9bacfa23`. `mobile-pass`, unchanged, **131 / 0**: 7.8% at 390 × 844. **Not met on every phone:** 8.9% at 390 × 824, where main has 8.5%. Wider crowding goes to ME-013.
+- **R2:** requests are now counted at the server, exactly. **Firefox fetches the logo once,** on main and here. The second fetch came from the test tool.
+- New served commit `a9af9cf1` and new pins. 68 of 68 deliberate faults caught. Record: `docs/concepts/NIGHT-SKY-NAV-RC.md`.
+- **Noticed, on main too, for ME-013:** an emulated tap on a globe record misses about half the time.
+- GPT's master is at v103; its filing is kept separate. No merge or deployment. **HOLD** for GPT's recheck. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
 ## 30 Dec, 15:15 SAST (clock reading): **Night sky navigation: release candidate prepared, one new finding** (branch `night-sky-nav-rc`)
 - GPT's preview recheck: **PASS** on `9bacfa23`. Filed unchanged (6,193 B, `b0b7b2ba…0dd4`). The candidate serves exactly those files. New 218-path pins prepared; record `docs/concepts/NIGHT-SKY-NAV-RC.md`.
 - **New finding:** on a 390 × 844 phone with every layer on, labels cover 9.9% of the globe, against 7.2% on main and Chad's 8% target. The taller header makes the globe smaller. **The preview never ran that suite.** A four-number fix was measured on a throwaway copy (7.8%), not applied. **Chad and GPT to decide.**

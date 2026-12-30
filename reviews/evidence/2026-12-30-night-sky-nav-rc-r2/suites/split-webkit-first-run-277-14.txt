@@ -1,0 +1,60 @@
+FAIL split 320×568: keyboard focus in Readings stays in sight both ways [120,["Tab tgl-sky","Tab NOAA OSMC"]]
+FAIL split 360×640: keyboard focus in Readings stays in sight both ways [117,["Tab What this is and is ","Tab tgl-airdots","Tab What this shows and ","Tab LANCE","Shift+Tab tgl-airdots"]]
+FAIL split 360×780: keyboard focus in Readings stays in sight both ways [113,["Tab tgl-firms","Tab Details","Tab What this is and is ","Tab What this is and is ","Tab Rocket bodies","Tab NASA GIBS"]]
+FAIL split 390×441: keyboard focus in Readings stays in sight both ways [117,["Tab tgl-airdots","Tab tgl-nl","Shift+Tab Payloads","Shift+Tab tgl-air","Shift+Tab tgl-glotec"]]
+FAIL split 390×780: keyboard focus in Readings stays in sight both ways [119,["Tab What this is and is ","Shift+Tab tgl-soil","Shift+Tab Details"]]
+FAIL split 390×844: keyboard focus in Readings stays in sight both ways [121,["Tab NASA GIBS"]]
+FAIL split 539×900: keyboard focus in Readings stays in sight both ways [117,["Tab details","Tab What this is and is ","Tab NOAA Coral Reef Watc","Shift+Tab tgl-arts","Shift+Tab What this is and is "]]
+FAIL split 540×900: keyboard focus in Readings stays in sight both ways [118,["Tab Details","Tab tgl-wind","Tab What this is and is ","Shift+Tab tgl-arts"]]
+FAIL split 600×960: keyboard focus in Readings stays in sight both ways [119,["Shift+Tab Compare two nights f","Shift+Tab What this is and is ","Shift+Tab tgl-soil"]]
+FAIL split 712×1138: keyboard focus in Readings stays in sight both ways [120,["Shift+Tab Rocket bodies","Shift+Tab Details"]]
+FAIL split 720×441: keyboard focus in Readings stays in sight both ways [116,["Tab Global Nature Watch","Shift+Tab Resource Watch","Shift+Tab What this is and is ","Shift+Tab What this is and is ","Shift+Tab exp-btn","Shift+Tab Details"]]
+FAIL split 720×1000: keyboard focus in Readings stays in sight both ways [118,["Tab tgl-wind","Tab What this is and is ","Tab What this is and is ","Shift+Tab details"]]
+FAIL split 720×1280: keyboard focus in Readings stays in sight both ways [121,["Tab tgl-night"]]
+FAIL same 768×1024: all 934 elements where they were [932,["DIV,,0,94,768,5441.7","SECTION,,0,1051.2,768,659.6","DIV,card-usgs,12,1064.2,365.5,257.3","DIV,card-firms,389.5,1064.2,365.5,257.3"]]
+  split 320×568: 16 passed, 1 failed
+  split 320×568, reopened by keyboard: 1 passed, 0 failed
+  split 360×640: 16 passed, 1 failed
+  split 360×640, reopened by keyboard: 1 passed, 0 failed
+  split 360×780: 16 passed, 1 failed
+  split 360×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×441: 16 passed, 1 failed
+  split 390×441, reopened by keyboard: 1 passed, 0 failed
+  split 390×780: 16 passed, 1 failed
+  split 390×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×824: 17 passed, 0 failed
+  split 390×824, reopened by keyboard: 1 passed, 0 failed
+  split 390×844: 16 passed, 1 failed
+  split 390×844, reopened by keyboard: 1 passed, 0 failed
+  split 430×932: 17 passed, 0 failed
+  split 430×932, reopened by keyboard: 1 passed, 0 failed
+  split 539×900: 16 passed, 1 failed
+  split 539×900, reopened by keyboard: 1 passed, 0 failed
+  split 540×900: 16 passed, 1 failed
+  split 540×900, reopened by keyboard: 1 passed, 0 failed
+  split 600×960: 16 passed, 1 failed
+  split 600×960, reopened by keyboard: 1 passed, 0 failed
+  split 712×1138: 16 passed, 1 failed
+  split 712×1138, reopened by keyboard: 1 passed, 0 failed
+  split 720×441: 16 passed, 1 failed
+  split 720×441, reopened by keyboard: 1 passed, 0 failed
+  split 720×1000: 16 passed, 1 failed
+  split 720×1000, reopened by keyboard: 1 passed, 0 failed
+  split 720×1280: 16 passed, 1 failed
+  split 720×1280, reopened by keyboard: 1 passed, 0 failed
+  cross 390×440 → 390×441: 2 passed, 0 failed
+  cross 390×441 → 390×440: 2 passed, 0 failed
+  cross 539×900 → 540×900: 2 passed, 0 failed
+  cross 540×900 → 539×900: 2 passed, 0 failed
+  cross 720×1000 → 721×1000: 2 passed, 0 failed
+  cross 721×1000 → 720×1000: 2 passed, 0 failed
+  same 390×440: 1 passed, 0 failed
+  same 539×440: 1 passed, 0 failed
+  same 720×440: 1 passed, 0 failed
+  same 721×441: 1 passed, 0 failed
+  same 721×1000: 1 passed, 0 failed
+  same 768×1024: 0 passed, 1 failed
+  same 820×1180: 1 passed, 0 failed
+  same 1024×768: 1 passed, 0 failed
+  same 1366×800: 1 passed, 0 failed
+nightsky-nav split webkit: 277 passed, 14 failed
