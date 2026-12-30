@@ -1,0 +1,70 @@
+mobile-pass exit 1 0s | Node.js v22.24.0
+orbital-ui MISSING
+orbital-browser exit 1 0s | Node.js v22.24.0
+timeline-ui exit 1 57s | timeline-ui: 587 pass, 7 fail
+desktop-overflow exit 0 25s | desktop-overflow: 286 pass, 0 fail
+timeline-mixed-assets exit 1 51s | timeline-mixed-assets: 7 pass, 11 fail
+brand-ui exit 0 113s | brand-ui: 2204 passed, 0 failed
+timeline-changes-ui exit 0 39s | timeline-changes-ui: 173 pass, 0 fail
+signals-ui exit 0 26s | signals-ui: 66 passed, 0 failed
+layer-switches-ui exit 0 6s | layer-switches-ui: 68 passed, 0 failed
+skycraft-ui exit 0 33s | PASS  skycraft-ui: 88 passed, 0 failed
+me013-ux-tidy exit 1 391s | ME-013 focused checks: 112 passed, 10 failed
+me015-fixes-ui exit 0 152s | 203 passed, 0 failed
+tides-ui exit 1 151s | failed: T1a besides new files, this branch changes only the navigation files (headers, stylesheet, the suites that count tabs)
+tides-viewer exit 1 315s | failed: A14 | A17
+_af exit 1 339s | animals-tab-ui: 314 passed, 1 failed
+animals-viewer exit 1 460s | failed sections: A13L A22
+sky-ui exit 0 35s | sky-ui: 79 passed, 0 failed
+sky-moon-texture-ui exit 1 197s | FAILED  195 passed, 2 failed
+terminator-ui exit 1 12s |   Separately: the geometric boundary is ~0.83° from an observed sunrise (refraction + solar disc).
+terminator-behaviour exit 1 94s |   Separately: the geometric boundary is ~0.83° from an observed sunrise (refraction + solar disc).
+wind-ui exit 0 167s | ok  wind-ui: 92 passed, 0 failed
+soil-ui exit 0 133s | soil-ui: 47 passed, 0 failed
+place-ui exit 0 9s | place-ui: 36 passed, 0 failed
+search-ui exit 1 8s | 113 passed, 4 failed
+kept-ui exit 1 3s | kept-ui: 18 passed, 3 failed
+ux-round1 exit 1 5s | 33 passed, 1 failed
+bare-earth-ui exit 0 30s | bare-earth-ui: 190 passed, 0 failed
+backdrop-layer exit 0 16s | backdrop-layer: 27 passed, 0 failed
+arts-ui exit 0 30s | arts-ui: 90 passed, 0 failed
+glotec-ui exit 0 150s | glotec-ui: 102 passed, 0 failed
+nature-context-ui exit 0 67s | nature-context-ui: 78 passed, 0 failed
+night-lights-ui exit 0 147s | night-lights ui: 152 passed, 0 failed
+oceanheat-ui exit 1 0s | FAIL  setup: OH_SNAPSHOT_DIR unset or missing: undefined
+dustrgb-ui exit 0 85s | dustrgb-ui: 67 passed, 0 failed
+drifters-ui exit 1 15s | 24 passed, 1 failed
+buoy-temp-ui exit 1 8s |     at /home/claude/wt-rc/phase1/buoy-temp-ui.test.cjs:134:6
+plastic-ui exit 0 12s | 29 passed, 0 failed
+legend-active-ui exit 0 74s | legend-active-ui: 548 passed, 0 failed
+key-drawn-ui exit 0 71s | key-drawn-ui: 70 passed, 0 failed
+status-notes-ui exit 0 13s | status-notes-ui: 17 passed, 0 failed
+freshness-wording-ui exit 0 62s | freshness-wording-ui: 156 passed, 0 failed
+fire-status-ui exit 0 42s | fire-status-ui: 279 passed, 0 failed
+fires-wording-ui exit 0 14s | fires-wording-ui: 35 passed, 0 failed
+optional-layers-status-ui exit 0 51s | optional-layers-status-ui: 230 passed, 0 failed
+quakes-ships-status-ui exit 0 36s | quakes-ships-status-ui: 124 passed, 0 failed
+osmc-reliability-ui exit 0 25s | osmc-reliability-ui: 42 passed, 0 failed
+ships-retain-ui exit 0 43s | ships-retain-ui: 42 passed, 0 failed
+cell-perf-ui exit 0 151s | 43 passed, 0 failed
+smoke-fixes exit 1 0s | smoke-fixes: 19 passed, 1 failed (stopped by the run-lane guard)
+timeline-travel-ui exit 0 77s | timeline-travel-ui: 209 pass, 0 fail
+animals-assessment-ui exit 0 15s | animals-assessment-ui: 51 passed, 0 failed
+animals-census-ui exit 1 38s | animals-census-ui: 13 passed, 2 failed
+animals-context-ui exit 1 32s | 1 passed, 2 failed
+animals-corridor-ui exit 1 34s | animals-corridor-ui: 1 passed, 4 failed
+signals-overview-ui exit 0 24s | signals-overview-ui: 46/46 passed
+signals-radio-ui exit 0 12s | signals-radio-ui: 35 passed, 0 failed
+signals-radioastro-ui exit 0 50s | signals-radioastro-ui: 57/57 passed
+signals-bandplan-ui exit 0 23s | signals-bandplan-ui: 81 passed, 0 failed
+signals-iono-ui exit 0 43s | signals-iono-ui: 38 passed, 0 failed
+signals-iono-activated exit 0 128s | signals-iono-activated: 55 passed, 0 failed
+moon-tiles-preview exit 0 162s | 192 passed, 0 failed
+sun-tiles-preview exit 0 151s | 173 passed, 0 failed
+timeline-tiles-preview exit 0 92s | PASS  timeline-tiles-preview: 317 passed, 0 failed
+signals-tiles-proof exit 0 225s | 550 passed, 0 failed
+sky-zoom-ui exit 0 789s | sky-zoom-ui: 351 passed, 0 failed
+_sn exit 1 165s | signals-nav: 3094 passed, 792 failed
+mobile-pass exit 1 121s | 130 passed, 1 failed
+orbital-browser exit 0 69s | 113 passed, 0 failed  · 68 s
+orbital-ui exit 0 | 38 passed, 0 failed

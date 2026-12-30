@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 30 Dec, 15:15 SAST (clock reading): **Night sky navigation: release candidate prepared, one new finding** (branch `night-sky-nav-rc`)
+- GPT's preview recheck: **PASS** on `9bacfa23`. Filed unchanged (6,193 B, `b0b7b2ba…0dd4`). The candidate serves exactly those files. New 218-path pins prepared; record `docs/concepts/NIGHT-SKY-NAV-RC.md`.
+- **New finding:** on a 390 × 844 phone with every layer on, labels cover 9.9% of the globe, against 7.2% on main and Chad's 8% target. The taller header makes the globe smaller. **The preview never ran that suite.** A four-number fix was measured on a throwaway copy (7.8%), not applied. **Chad and GPT to decide.**
+- 39 of 39 deliberate faults caught. Verifier and rollback rehearsed locally. US approval list read at 11:40: no change.
+- Two tests corrected (`terminator-behaviour`, Night sky page in Firefox). No served file changed.
+- No merge or deployment. **HOLD** for GPT's final review. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
 ## 30 Dec, 09:58 SAST (clock reading): **Night sky navigation preview revised for GPT's R1 and R2** (branch `night-sky-nav-preview`)
 - GPT's review of `2f172e1f`: **REVISE**, two findings. Filed unchanged (8,377 B, `3df40bd5…31f6`). Design, the Animals exception and workflow v1.4 accepted.
 - **R1:** the main-side audit file had stopped after 25 cases, so the record claimed more than it showed. Now 51 cases and three N/A on main, 54 on the preview, and cut-short runs are refused. **No regression:** the flagged items lie under the open Menu only.

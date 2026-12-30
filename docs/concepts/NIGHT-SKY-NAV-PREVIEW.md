@@ -75,7 +75,7 @@
 - **A readings control with focus, in sight:** kept whole, unobscured, outlined and working. After eleven changes in a row the page ends where it began.
 - **Nothing in focus:** best effort. The element at the window's lower edge when you last scrolled stays at least partly in sight. **Keeping the exact line is not proved.** Six repeat crossings do not creep. Eleven varied changes, a different sequence, drifted up to 264 px.
 - **Limits:** if that edge falls in the 10 px gap between two cards and nothing is in focus, the place can be lost. Turning to a layout wider than 720 px loses it, as on main.
-- **Menu open, Sources in focus:** whole across 440/441 px. After a bigger drop, such as 440 to 300 px, it is cut off until the next arrow key.
+- **Menu open, Sources in focus:** whole across 440/441 px. **After 440 to 300 px it can be entirely hidden** (y 377 to 421 against a visible list of 52 to 288). Arrow Up then Arrow Down brings it back; Escape returns to Menu. *(Corrected 30 December after GPT's recheck: this said "cut off until the next arrow key".)*
 
 ## 5. Suites, main against preview (passed / failed)
 
@@ -113,7 +113,8 @@ Existing suites. On this revision only `sky-zoom-ui` and `layer-switches-ui` wer
 | `me013-ux-tidy` | 121 / 1 | 112 / **10** | Five-file release gates, plus "identical to main" at 900 px. That is the header only: see below |
 | Night sky `site` | 30 / 6 | stops | Left as the 29 December release's proof. The new `site` suite replaces it |
 
-- **Nothing new is unexplained.** The carried failures in `timeline-ui`, `timeline-mixed-assets` and `animals-tab-ui` are the same assertions on both sides, listed in `suites/carried-failures.txt`.
+- **Added 30 December, from release preparation: `mobile-pass` and `terminator-behaviour` were not run for this preview.** The first shows a new phone finding, the second a test fault. See `docs/concepts/NIGHT-SKY-NAV-RC.md`, sections 3 and 4.
+- **Nothing new is unexplained** in the suites listed here. The carried failures in `timeline-ui`, `timeline-mixed-assets` and `animals-tab-ui` are the same assertions on both sides, listed in `suites/carried-failures.txt`.
 - **Page contents, 721 to 1023 px:** on seven pages at five widths, every one of 14,491 elements sits exactly 38 px lower and none changed size.
 - **Accessibility audit:** complete on both exact trees. **Main: 51 cases and three N/A** (the old Night sky page has no Menu). **Preview: 54.** No kind of finding that main lacks. Details in section 7. **This replaces the earlier claim, whose main file stopped after 25 cases.**
 
