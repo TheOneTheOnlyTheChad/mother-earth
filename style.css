@@ -234,7 +234,7 @@ body.doc{overflow:auto}
   .top{padding:0 12px;gap:10px} .top .promise{display:none} .top h1{font-size:20px} .top .clock{font-size:16px}
   .stage{display:block;position:relative}
   .centre{position:absolute;inset:0;height:auto;min-height:0}
-  .sheet{position:absolute;left:0;right:0;bottom:0;height:52%;display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line-strong);transition:height .2s}
+  .sheet{position:absolute;left:0;right:0;bottom:0;height:49%;display:flex;flex-direction:column;background:var(--panel);border-top:1px solid var(--line-strong);transition:height .2s}
   .sheet.collapsed{height:48px}
   .sheet>button{all:unset;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font:600 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
   .sheet>button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -245,7 +245,7 @@ body.doc{overflow:auto}
   .col{display:contents}
   .col.left,.col.right{border:0;padding:0}
   .centre{display:block;padding:0}
-  #globe{position:absolute;inset:0;bottom:52%;height:auto;min-height:0}
+  #globe{position:absolute;inset:0;bottom:49%;height:auto;min-height:0}
   .stage:has(.sheet.collapsed) #globe{bottom:48px}
   .legend{position:absolute;bottom:auto;top:12px;right:12px;margin:0;font-size:10.5px;max-width:min(230px,52%);padding:6px 8px}
   .legend .cov{display:none}
@@ -316,7 +316,7 @@ details.cd>.cav{margin-top:2px}
   .keybtn[aria-expanded="true"]{border-color:var(--accent)}
   .keybtn[aria-expanded="true"]::after{content:'▾'}
   .keybtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .persist{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;position:absolute;top:auto;bottom:calc(52% + 8px);left:12px;right:12px;z-index:14;font-size:10.5px;line-height:1.4;color:var(--dim);pointer-events:none}
+  .persist{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;position:absolute;top:auto;bottom:calc(49% + 8px);left:12px;right:12px;z-index:14;font-size:10.5px;line-height:1.4;color:var(--dim);pointer-events:none}
   .stage:has(.sheet.collapsed) .persist{bottom:56px}
   .persist>*{pointer-events:auto}
   .persist>*{background:rgba(7,10,15,.8);border:1px solid var(--line);padding:3px 7px}
@@ -921,7 +921,7 @@ body.sky-zoom #layers-btn,body.sky-zoom #bare-hint,body.sky-zoom #layers-panel{v
 @media (max-width:720px){
   /* phone: the line sits below the globe, in the strip the persistent notes use once layers are on (the two are never
      shown together), and carries no button of its own — the Layers button above is the single way in */
-  .bare-hint{top:auto;bottom:calc(52% + 8px);padding:6px 10px;font-size:12px;max-width:calc(100% - 24px)}
+  .bare-hint{top:auto;bottom:calc(49% + 8px);padding:6px 10px;font-size:12px;max-width:calc(100% - 24px)}
   .stage:has(.sheet.collapsed) .bare-hint{bottom:56px}
   .bare-hint .bh-b{display:none}
   .layers-panel{top:auto;bottom:0;left:0;width:100%;max-height:70vh;border-left:0;border-right:0;border-bottom:0}
