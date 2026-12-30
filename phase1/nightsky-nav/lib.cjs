@@ -13,18 +13,21 @@ const PAGES = ['index', 'timeline', 'moon', 'sun', 'night-sky', 'tides', 'animal
 const VIEWS = [['index.html', 'Earth now'], ['timeline.html', 'Timeline'], ['moon.html', 'Moon'], ['sun.html', 'Sun'], ['night-sky.html', 'Night sky'], ['tides.html', 'Tides'], ['animals.html', 'Animals'], ['signals.html', 'Signals']];
 const once = (s, a, b, n) => { if (s.split(a).length !== 2) { console.log(`fault "${n}": its anchor is not in the file exactly once`); process.exit(2); } return s.split(a).join(b); };
 /* a fault edits the served copy only: [file, fn]. A fault that does not apply stops the run (exit 2), so it cannot pass by accident. */
-function serve(fault, name) { return new Promise(res => { const applied = new Set(); const s = http.createServer((q, r) => { const f = decodeURIComponent(q.url.split('?')[0]).slice(1) || 'index.html', p = path.join(ROOT, f);
-  if (!p.startsWith(ROOT) || !fs.existsSync(p) || !fs.statSync(p).isFile()) { r.writeHead(404); return r.end(); }
-  let b = fs.readFileSync(p); if (fault && fault[0] === f) { b = Buffer.from(fault[1](b.toString(), (x, a, z) => once(x, a, z, name))); applied.add(f); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(b); });
-  s.listen(0, '127.0.0.1', () => res({ base: `http://127.0.0.1:${s.address().port}/`, close: () => s.close(), applied })); }); }
+/* `log` keeps every request that really reached the server, in order. `root` serves another checkout; `cache` sets a cache header. */
+function serve(fault, name, { root = ROOT, cache } = {}) { return new Promise(res => { const applied = new Set(), log = []; const s = http.createServer((q, r) => { log.push(q.method + ' ' + q.url); const f = decodeURIComponent(q.url.split('?')[0]).slice(1) || 'index.html', p = path.join(root, f);
+  if (!p.startsWith(root) || !fs.existsSync(p) || !fs.statSync(p).isFile()) { r.writeHead(404); return r.end(); }
+  let b = fs.readFileSync(p); if (fault && fault[0] === f) { b = Buffer.from(fault[1](b.toString(), (x, a, z) => once(x, a, z, name))); applied.add(f); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream', ...(cache ? { 'cache-control': cache } : {}) }); r.end(b); });
+  s.listen(0, '127.0.0.1', () => res({ base: `http://127.0.0.1:${s.address().port}/`, close: () => s.close(), applied, log })); }); }
 const NOW = new Date(Date.now() - 60e3).toISOString();
 const hub = p => p === '/snapshot/usgs' ? { layer: 'usgs', retrieved_at: NOW, source_generated_at: NOW, source_age_s: 1, stale_after_s: 900, quantity: 'q', record_format: 'rows', record_fields: ['id', 'lat', 'lng', 'depth_km', 'mag', 'mag_type', 'observed_at', 'title', 'src'], records: [['made-up', 10, 10, 10, 5, 'mb', NOW, 'MADE-UP TEST RECORD', '']] }
   : p === '/cells/usgs' ? { layer: 'usgs', retrieved_at: NOW, source_generated_at: NOW, source_age_s: 1, stale_after_s: 900, quantity: 'q', cells: { '25_47': { count: 1, coverage: { grade: 'adequate', evidence: 'e', observed_fraction: 1 } } } } : null;
 const SKY = { '/catalogue/sky/sky-2026-11-R1': 'phase1/sky/catalogue/sky-2026-11-R1.json', '/catalogue/sky/sky-scene-2026-11-R1': 'phase1/sky/catalogue/sky-scene-2026-11-R1.json' };   // the hub's own published catalogues, from this repository
 /* fonts 'real' | 'fallback'; globe true serves the pinned library, false refuses it (the page then shows its own failure message) */
-async function route(c, { fonts = 'fallback', globe = false } = {}) {
+const EARTH = () => { const { PNG } = require('pngjs'), p = new PNG({ width: 64, height: 32 }); for (let i = 0; i < p.data.length; i += 4) p.data.set([30, 60, 110, 255], i); return PNG.sync.write(p); };   // plain blue: the day/night layer needs a picture on the globe
+async function route(c, { fonts = 'fallback', globe = false, imagery = false } = {}) {
   await c.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname), r => { const u = new URL(r.request().url());
     if (u.host === 'fonts.googleapis.com' && fonts === 'real') return r.fulfill({ contentType: 'text/css', body: FACES });
+    if (u.host === 'gibs.earthdata.nasa.gov' && imagery) return r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: EARTH() });
     if (u.host === 'unpkg.com' && globe) return r.fulfill({ contentType: 'application/javascript', body: GLOBE });
     if (u.host === HUB && globe) { if (SKY[u.pathname]) return r.fulfill({ contentType: 'application/json', body: fs.readFileSync(path.join(ROOT, SKY[u.pathname])) }); const j = hub(u.pathname); return j ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(j) }) : r.fulfill({ status: 404, contentType: 'application/json', body: '{}' }); }
     return r.abort(); }); }
@@ -36,4 +39,15 @@ const PAGE_FN = () => { window.vis = e => { const r = e.getBoundingClientRect();
   window.outlined = () => { const c = getComputedStyle(document.activeElement); return c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0; }; };
 function tally(title) { const t = { pass: 0, fail: 0, by: {} }; t.ok = (n, c, d) => { const g = n.split(':')[0]; t.by[g] ??= [0, 0]; if (c) { t.pass++; t.by[g][0]++; } else { t.fail++; t.by[g][1]++; if (t.fail <= 40) console.log('FAIL', n, d === undefined ? '' : JSON.stringify(d).slice(0, 380)); } return !!c; };
   t.end = brk => { console.log(Object.entries(t.by).map(([g, [a, b]]) => `  ${g}: ${a} passed, ${b} failed`).join('\n')); console.log(`${title}${brk ? ` [BREAK=${brk}]` : ''}: ${t.pass} passed, ${t.fail} failed`); process.exit(t.fail ? 1 : 0); }; return t; }
-module.exports = { chromium, fs, path, ROOT, PAGES, VIEWS, serve, route, GL, PAGE_FN, tally };
+/* One cold load of the Night sky page (GPT R2, 30 Dec 2026): what the browser reported, in full and in order, against what reached the server.
+ * The logo is both the tab icon and a picture. Firefox reports it twice for one request; nothing is merged here, and the server's count decides.
+ * A fresh browser and no interception: Playwright's routing turns off Firefox's cache, and the page then really fetches the logo twice. */
+const NS_FILES = ['night-sky.html', 'night-sky.css?v=202612291230', 'night-sky.js?v=202612291230', 'assets/brand/me-mark-small.svg', 'assets/night-sky/investigation.json?v=202612291230'];
+async function coldLoad(ok, k, engine, S, show) { const b = await require('playwright')[engine].launch(), p = await (await b.newContext({ viewport: { width: 1366, height: 800 } })).newPage(), events = [], { log, base } = S; p.on('request', r => events.push(r.url()));
+  log.length = 0; await p.goto(base + 'night-sky.html'); await p.waitForSelector('#steps a'); await p.waitForTimeout(700); await b.close(); const s = u => u.replace(base, '').replace('GET /', '').split('/').pop();
+  if (show) console.log(`  ${k}\n    reported ${events.length}: ${events.map(s).join(' · ')}\n    reached the server ${log.length}: ${log.map(s).join(' · ')}`);
+  const want = NS_FILES.map(f => 'GET /' + f).sort().join(' '), n = f => events.filter(u => u === base + f).length, logo = n(NS_FILES[3]);
+  ok(`${k}: the server got exactly the five expected requests, once each`, [...log].sort().join(' ') === want, log);
+  ok(`${k}: the browser reported only those five addresses, none on another site`, events.every(u => NS_FILES.some(f => u === base + f)), events);
+  ok(`${k}: each reported once${engine === 'firefox' ? ' (the logo once or twice)' : ''}`, NS_FILES.every((f, i) => n(f) === 1 || (i === 3 && engine === 'firefox' && logo === 2)), events); }
+module.exports = { coldLoad, NS_FILES, chromium, fs, path, ROOT, PAGES, VIEWS, serve, route, GL, PAGE_FN, tally };
