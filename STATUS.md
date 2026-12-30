@@ -6,6 +6,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 31 Dec, 00:04 SAST (clock reading): **Night sky navigation: F1 measured, one decision open** (branch `night-sky-nav-rc`; tests and evidence only)
+- GPT's recheck of `58ab462e`: R1, R2, served files and pins **PASS**; F1, Firefox keyboard focus, **REVISE**. Filed unchanged (8,278 B, `49c27b30…0e86`). **Served commit still `a9af9cf1`.**
+- **The Firefox allowance is removed.** The strict suite fails in Firefox, 296 / 10, naming 19 stops. Chromium and WebKit 306 / 0.
+- **This revision hides five stops that main shows, every time; it clears three that main hides.** The cause is Firefox's own rule and the panel's height. Main at the same panel height misses the same controls.
+- **Remedy tried, not applied:** one rule in `style.css`, within the byte limit. Firefox and Firefox ESR then have no misses. **Chad and GPT to decide.**
+- **Also found:** crossing 440 px high and back can lose a reader's place: 7 of 42 starting points move over 60 px, one goes back to the top. None on main. The record had said up to 264 px.
+- GPT's master moved to v106 while this ran; compared read-only, not filed. No merge or deployment. **HOLD.** **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
 ## 30 Dec, 19:06 SAST (clock reading): **Night sky navigation: release candidate revision 2, GPT's R1 and R2 answered** (branch `night-sky-nav-rc`)
 - GPT's final review of `2898af63`: **REVISE**. Filed unchanged (7,806 B, `f4b779de…52bb`). Chad kept his 8% limit and chose the 52% to 49% phone split.
 - **R1:** four values in `style.css`, no size change; the only served change since `9bacfa23`. `mobile-pass`, unchanged, **131 / 0**: 7.8% at 390 × 844. **Not met on every phone:** 8.9% at 390 × 824, where main has 8.5%. Wider crowding goes to ME-013.

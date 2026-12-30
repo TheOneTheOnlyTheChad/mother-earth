@@ -1,0 +1,56 @@
+FAIL split 320×568: every keyboard stop in Readings is at least half in sight [151,4,"Tab | 4 | tgl-firms | partial | 19.72 of 44 px | the Readings box 24.28","Tab | 8 | tgl-forest | partial | 19.62 of 44 px | the Readings box 24.38","Tab | 51 | Space-Track.org | barely | 1.1 of 14 px | the Readings box 12.90","Shift+Tab | 10 | NOAA OSMC | barely | 2.42 of 14 px | the Readings box 11.58"]
+FAIL split 360×780: every keyboard stop in Readings is at least half in sight [151,1,"Tab | 54 | Resource Watch | partial | 6.52 of 14 px | the Readings box 7.48"]
+FAIL split 390×441: no keyboard stop in Readings is wholly hidden, both ways [151,4,"Tab | 45 | USGS | hidden | 0 of 14 px | the Readings box 14.00","Tab | 46 | NASA FIRMS | hidden | 0 of 14 px | the Readings box 14.00","Tab | 47 | NOAA SWPC | hidden | 0 of 14 px | the Readings box 14.00","Tab | 48 | NOAA GML | hidden | 0 of 14 px | the Readings box 14.00"]
+FAIL split 390×441: every keyboard stop in Readings is at least half in sight [151,7,"Tab | 45 | USGS | hidden | 0 of 14 px | the Readings box 14.00","Tab | 46 | NASA FIRMS | hidden | 0 of 14 px | the Readings box 14.00","Tab | 47 | NOAA SWPC | hidden | 0 of 14 px | the Readings box 14.00","Tab | 48 | NOAA GML | hidden | 0 of 14 px | the Readings box 14.00","Tab | 61 | LANCE | barely | 1.4 of 14 px | the Readings box 12.60"]
+FAIL split 390×780: every keyboard stop in Readings is at least half in sight [151,1,"Tab | 54 | Resource Watch | partial | 6.12 of 14 px | the Readings box 7.88"]
+FAIL split 390×824: every keyboard stop in Readings is at least half in sight [151,2,"Shift+Tab | 8 | Resource Watch | barely | 3.48 of 14 px | the Readings box 10.52","Shift+Tab | 41 | tgl-night | partial | 18.97 of 44 px | the Readings box 25.03"]
+FAIL split 430×932: every keyboard stop in Readings is at least half in sight [151,1,"Shift+Tab | 28 | tgl-nl | partial | 18.42 of 44 px | the Readings box 25.58"]
+FAIL split 539×900: every keyboard stop in Readings is at least half in sight [151,1,"Tab | 58 | EUMETSAT | partial | 4.78 of 14 px | the Readings box 9.22"]
+FAIL split 720×1280: no keyboard stop in Readings is wholly hidden, both ways [151,1,"Tab | 55 | NASA GIBS | hidden | 0 of 14 px | the Readings box 14.00"]
+FAIL split 720×1280: every keyboard stop in Readings is at least half in sight [151,2,"Tab | 55 | NASA GIBS | hidden | 0 of 14 px | the Readings box 14.00","Shift+Tab | 54 | tgl-forest | partial | 19.05 of 44 px | the Readings box 24.95"]
+  split 320×568: 17 passed, 1 failed
+  split 320×568, reopened by keyboard: 1 passed, 0 failed
+  split 360×640: 18 passed, 0 failed
+  split 360×640, reopened by keyboard: 1 passed, 0 failed
+  split 360×780: 17 passed, 1 failed
+  split 360×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×441: 16 passed, 2 failed
+  split 390×441, reopened by keyboard: 1 passed, 0 failed
+  split 390×780: 17 passed, 1 failed
+  split 390×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×824: 17 passed, 1 failed
+  split 390×824, reopened by keyboard: 1 passed, 0 failed
+  split 390×844: 18 passed, 0 failed
+  split 390×844, reopened by keyboard: 1 passed, 0 failed
+  split 430×932: 17 passed, 1 failed
+  split 430×932, reopened by keyboard: 1 passed, 0 failed
+  split 539×900: 17 passed, 1 failed
+  split 539×900, reopened by keyboard: 1 passed, 0 failed
+  split 540×900: 18 passed, 0 failed
+  split 540×900, reopened by keyboard: 1 passed, 0 failed
+  split 600×960: 18 passed, 0 failed
+  split 600×960, reopened by keyboard: 1 passed, 0 failed
+  split 712×1138: 18 passed, 0 failed
+  split 712×1138, reopened by keyboard: 1 passed, 0 failed
+  split 720×441: 18 passed, 0 failed
+  split 720×441, reopened by keyboard: 1 passed, 0 failed
+  split 720×1000: 18 passed, 0 failed
+  split 720×1000, reopened by keyboard: 1 passed, 0 failed
+  split 720×1280: 16 passed, 2 failed
+  split 720×1280, reopened by keyboard: 1 passed, 0 failed
+  cross 390×440 → 390×441: 2 passed, 0 failed
+  cross 390×441 → 390×440: 2 passed, 0 failed
+  cross 539×900 → 540×900: 2 passed, 0 failed
+  cross 540×900 → 539×900: 2 passed, 0 failed
+  cross 720×1000 → 721×1000: 2 passed, 0 failed
+  cross 721×1000 → 720×1000: 2 passed, 0 failed
+  same 390×440: 1 passed, 0 failed
+  same 539×440: 1 passed, 0 failed
+  same 720×440: 1 passed, 0 failed
+  same 721×441: 1 passed, 0 failed
+  same 721×1000: 1 passed, 0 failed
+  same 768×1024: 1 passed, 0 failed
+  same 820×1180: 1 passed, 0 failed
+  same 1024×768: 1 passed, 0 failed
+  same 1366×800: 1 passed, 0 failed
+nightsky-nav split firefox: 296 passed, 10 failed

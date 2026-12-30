@@ -1,0 +1,10 @@
+1103a1104
+> .sheet .scroll :focus{scroll-margin:20px}
+1124c1125
+< /* tighter: the promise line keeps its place */
+---
+> /* the promise line stays */
+1130c1131
+< @media (max-width:720px) and (max-height:440px){   /* short and narrow: Earth now is an ordinary scrolling page */
+---
+> @media (max-width:720px) and (max-height:440px){   /* short, narrow: Earth now scrolls */
