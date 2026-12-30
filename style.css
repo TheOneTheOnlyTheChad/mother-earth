@@ -1100,7 +1100,7 @@ body.sky-zoom #layers-btn,body.sky-zoom #bare-hint,body.sky-zoom #layers-panel{v
 /* BRAND-MARK:END */
 /* NIGHTSKY-NAV:BEGIN — eight tabs (Night sky after Sun), a Menu that scrolls, short screens. Measured by phase1/nightsky-nav*.test.cjs.
    docs/concepts/NIGHT-SKY-NAV-ASSESSMENT.md rev 2 */
-.menu ul{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+.menu ul{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;scroll-padding:6px}
 @media (max-width:1023.98px){
   :root{--header:94px}
   .top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t c m" "v v v";grid-template-rows:44px 44px;column-gap:10px;row-gap:2px;padding-top:2px;padding-bottom:2px;align-items:center}
@@ -1118,7 +1118,7 @@ body.sky-zoom #layers-btn,body.sky-zoom #bare-hint,body.sky-zoom #layers-panel{v
   .top{grid-template-rows:44px 90px}
   .top .tabs{display:grid;grid-template-columns:repeat(4,auto)}
   .tabs a{padding:0 2px}
-  .an-globe-box{height:min(50vh,390px)}   /* its link stays on screen */
+  .an-globe-box{height:min(50vh,390px)}   /* link in view */
   .tabs a+a{border-left:0} .tabs a:not(:nth-child(4n+1)){border-left:1px solid var(--line-strong)} .tabs a:nth-child(n+5){border-top:1px solid var(--line-strong)}
 }
 /* tighter: the promise line keeps its place */

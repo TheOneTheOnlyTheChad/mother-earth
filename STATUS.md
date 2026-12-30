@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 30 Dec, 09:58 SAST (clock reading): **Night sky navigation preview revised for GPT's R1 and R2** (branch `night-sky-nav-preview`)
+- GPT's review of `2f172e1f`: **REVISE**, two findings. Filed unchanged (8,377 B, `3df40bd5…31f6`). Design, the Animals exception and workflow v1.4 accepted.
+- **R1:** the main-side audit file had stopped after 25 cases, so the record claimed more than it showed. Now 51 cases and three N/A on main, 54 on the preview, and cut-short runs are refused. **No regression:** the flagged items lie under the open Menu only.
+- **R2 was a real fault.** Crossing 440 px could hide the switch in keyboard focus (10 of 34 positions). **Fixed: 0 of 42,** in Chromium, Firefox and WebKit.
+- **Served since `2f172e1f`:** `index.html` and `style.css` only. **Earth now is +807 B against +650:** +810 proposed, for GPT to decide.
+- No merge or deployment. **HOLD** for GPT's focused recheck. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
 ## 30 Dec, 07:18 SAST (clock reading): **Night sky navigation preview: Firefox and a newer WebKit run; workflow v1.4** (branch `night-sky-nav-preview`)
 - Chad opened the test workspace's network. **Firefox 155.0: 711/0. WebKit 26.6: 711/0. WebKitGTK: 705/0.** Their six faults are caught, 27 of 27 in all. This replaces "Not run: Firefox" in the entry below.
 - **No served file changed** since `a6896993`: tests and records only.

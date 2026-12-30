@@ -1,0 +1,40 @@
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"top","before":[12,56],"after":[-31.5,12.5],"clip":[334,441],"whole":false,"hit":false,"ring":false}
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"middle","before":[198,242],"after":[164.5,208.5],"clip":[334,441],"whole":false,"hit":false,"ring":false}
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"bottom","before":[384,428],"after":[363.5,407.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"gap","before":[230,274],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":441,"to":440,"where":"top","before":[346.5,390.5],"after":[341,385],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":441,"to":440,"where":"middle","before":[365.5,409.5],"after":[369,413],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":441,"to":440,"where":"bottom","before":[373.5,417.5],"after":[369,413],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"top","before":[12,56],"after":[-2.5,41.5],"clip":[334,441],"whole":false,"hit":false,"ring":false}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"middle","before":[198,242],"after":[172.5,216.5],"clip":[334,441],"whole":false,"hit":false,"ring":false}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"bottom","before":[384,428],"after":[363.5,407.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"gap","before":[118,162],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":441,"to":440,"where":"top","before":[346.5,390.5],"after":[135,179],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":441,"to":440,"where":"middle","before":[365.5,409.5],"after":[369,413],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":441,"to":440,"where":"bottom","before":[384.5,428.5],"after":[369,413],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":441,"to":440,"where":"middle","before":[366.1,410.1],"after":[373.6,417.6],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":441,"to":440,"where":"bottom","before":[385.1,429.1],"after":[117.6,161.6],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":441,"to":440,"where":"gap","before":[360.1,404.1],"after":[3623.6,3667.6],"clip":[0,440],"whole":false,"hit":false,"ring":false}
+{"w":320,"id":"Menu: Sources","from":440,"to":441,"before":[383,427],"after":[383,427],"clip":[52,429],"whole":true,"hit":true,"ring":false}
+{"w":320,"id":"Menu: Sources","from":440,"to":300,"before":[383,427],"after":[383,427],"clip":[52,288],"whole":false,"hit":false,"ring":false}
+{"w":320,"id":"Menu: Sources","from":300,"to":441,"before":[237,281],"after":[378,422],"clip":[52,429],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"top","before":[12,56],"after":[3.6,47.6],"clip":[311,441],"whole":false,"hit":false,"ring":false}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"middle","before":[198,242],"after":[194.6,238.6],"clip":[311,441],"whole":false,"hit":false,"ring":false}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"bottom","before":[384,428],"after":[339.6,383.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"gap","before":[20,64],"after":[349.6,393.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":441,"to":440,"where":"top","before":[322.6,366.6],"after":[320,364],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":441,"to":440,"where":"middle","before":[349.6,393.6],"after":[340,384],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":441,"to":440,"where":"bottom","before":[349.6,393.6],"after":[340,384],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"top","before":[12,56],"after":[91.6,135.6],"clip":[311,441],"whole":false,"hit":false,"ring":false}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"middle","before":[198,242],"after":[196.6,240.6],"clip":[311,441],"whole":false,"hit":false,"ring":false}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"bottom","before":[384,428],"after":[339.6,383.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"gap","before":[214,258],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":441,"to":440,"where":"top","before":[322.6,366.6],"after":[320,364],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":441,"to":440,"where":"middle","before":[353.6,397.6],"after":[340,384],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":441,"to":440,"where":"bottom","before":[384.6,428.6],"after":[369,413],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":441,"to":440,"where":"middle","before":[353.6,397.6],"after":[109,153],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":441,"to":440,"where":"bottom","before":[384.6,428.6],"after":[67,111],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":441,"to":440,"where":"gap","before":[358.6,402.6],"after":[2729,2773],"clip":[0,440],"whole":false,"hit":false,"ring":false}
+{"w":667,"id":"Menu: Sources","from":440,"to":441,"before":[383,427],"after":[383,427],"clip":[52,429],"whole":true,"hit":true,"ring":false}
+{"w":667,"id":"Menu: Sources","from":440,"to":300,"before":[383,427],"after":[383,427],"clip":[52,288],"whole":false,"hit":false,"ring":false}
+{"w":667,"id":"Menu: Sources","from":300,"to":441,"before":[237,281],"after":[378,422],"clip":[52,429],"whole":true,"hit":true,"ring":true}

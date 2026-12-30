@@ -4,7 +4,7 @@
 const { chromium, fs, path, ROOT, PAGES, VIEWS, serve, route, PAGE_FN, tally } = require('./lib.cjs'), B = process.env.BREAK || '', T = tally('nightsky-nav header'), ok = T.ok;
 const FAULTS = {
   'no-compact': ['style.css', (s, x) => { const u = s.replace(/\/\* NIGHTSKY-NAV:BEGIN[\s\S]*?NIGHTSKY-NAV:END \*\//, ''); if (u === s) process.exit(2); return u; }],
-  'menu-cut-off': ['style.css', (s, x) => x(s, '.menu ul{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}', '')],
+  'menu-cut-off': ['style.css', (s, x) => x(s, '.menu ul{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;scroll-padding:6px}', '')],
   'wrong-current': ['night-sky.html', (s, x) => x(x(s, '<a href="night-sky.html" aria-current="page">Night sky</a><a href="tides.html">', '<a href="night-sky.html">Night sky</a><a href="tides.html" aria-current="page">'), '<!doctype html>', '<!doctype html>')],
   'menu-order': ['moon.html', s => { const u = s.replace(/(\n\s*<li role="none"><a role="menuitem" href="sun\.html"[^\n]*)(\n\s*<li role="none"><a role="menuitem" href="night-sky\.html"[^\n]*)/, '$2$1'); if (u === s) process.exit(2); return u; }],
   'page-missed': ['tides.html', (s, x) => x(s, '    <a href="night-sky.html" data-view="nightsky">Night sky</a>\n', '')],

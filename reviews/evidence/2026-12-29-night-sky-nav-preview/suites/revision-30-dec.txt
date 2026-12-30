@@ -1,0 +1,36 @@
+short: nightsky-nav short: 1147 passed, 0 failed 
+header: nightsky-nav header: 10090 passed, 0 failed 
+focus chromium: nightsky-nav focus chromium: 366 passed, 0 failed 
+focus firefox: nightsky-nav focus firefox: 366 passed, 0 failed 
+focus webkit: nightsky-nav focus webkit: 366 passed, 0 failed 
+engines chromium: nightsky-nav chromium: 721 passed, 0 failed 
+engines firefox: nightsky-nav firefox: 721 passed, 0 failed 
+engines webkit: nightsky-nav webkit: 721 passed, 0 failed 
+engines gtk: nightsky-nav gtk: 715 passed, 0 failed 
+short readings-out-of-reach: FAIL reach: no globe 320×440: the whole reading, or a full window of it, shows {"seen":0,"H":222.21875,"sw":false,"x":160,"y":535.5625,"best":0,"hit":false} nightsky-nav short [BREAK=readings-out-of-reach]: 284 passed, 42 failed 
+short place-lost: FAIL resize: turned to 375×667: the reading is still in sight 0 nightsky-nav short [BREAK=place-lost]: 142 passed, 40 failed 
+short zoom-out-jumps: FAIL globe: zoom-out open, turned 375×667 to 667×375: at 375×667 it is still open and the page did not jump {"open":true,"y":12,"seen":479,"tall":479} nightsky-nav short [BREAK=zoom-out-jumps]: 44 passed, 3 failed 
+short two-allowances: FAIL jump: sun 320×440: .st-tiles-h lands 12 px clear of the header, or the page has ended {"gap":84,"end":false,"left":440,"sticky":false} nightsky-nav short [BREAK=two-allowances]: 412 passed, 85 failed 
+short under-header: FAIL jump: signals 390×844: .st-choose lands 12 px clear of the header, or the page has ended {"gap":-140,"end":false,"left":704,"sticky":true} nightsky-nav short [BREAK=under-header]: 418 passed, 79 failed 
+short header-sticks: FAIL jump: timeline 640×400: #changes lands 12 px clear of the header, or the page has ended {"gap":-82,"end":false,"left":306,"sticky":true} nightsky-nav short [BREAK=header-sticks]: 349 passed, 148 failed 
+header menu-cut-off: FAIL menu: moon 1366×400: finished "TimeoutError: locator.tap: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#menu-list a').last()\u00 nightsky-nav header [BREAK=menu-cut-off]: 9979 passed, 106 failed 
+engines chromium menu-cut-off: FAIL menu: sources 640×400: opens, fits the window, and Sources can be reached {"open":true,"fits":false,"last":false,"y":0} nightsky-nav chromium [BREAK=menu-cut-off]: 705 passed, 16 failed 
+engines chromium place-lost: FAIL short: 667: 568 to 300, nothing in focus: the line at the lower edge is in sight; globe right {"m":0,"foc":"","sw":false,"fit":true} nightsky-nav chromium [BREAK=place-lost]: 705 passed, 16 failed 
+engines firefox menu-cut-off: FAIL menu: sources 640×400: opens, fits the window, and Sources can be reached {"open":true,"fits":false,"last":false,"y":0} nightsky-nav firefox [BREAK=menu-cut-off]: 705 passed, 16 failed 
+engines firefox place-lost: FAIL short: 667: 568 to 300, nothing in focus: the line at the lower edge is in sight; globe right {"m":0,"foc":"","sw":false,"fit":true} nightsky-nav firefox [BREAK=place-lost]: 705 passed, 16 failed 
+engines webkit menu-cut-off: FAIL menu: sources 640×400: opens, fits the window, and Sources can be reached {"open":true,"fits":false,"last":false,"y":0} nightsky-nav webkit [BREAK=menu-cut-off]: 705 passed, 16 failed 
+engines webkit place-lost: FAIL short: 667: 568 to 300, nothing in focus: the line at the lower edge is in sight; globe right {"m":0,"foc":"","sw":false,"fit":true} nightsky-nav webkit [BREAK=place-lost]: 705 passed, 16 failed 
+engines gtk menu-cut-off: FAIL menu: sources 640×400: opens, fits the window, and Sources can be reached {"last":false,"fits":false,"y":0,"open":true} nightsky-nav gtk [BREAK=menu-cut-off]: 699 passed, 16 failed 
+engines gtk place-lost: FAIL short: 667: 568 to 300, nothing in focus: the line at the lower edge is in sight; globe right {"foc":"","fit":true,"sw":false,"m":0} nightsky-nav gtk [BREAK=place-lost]: 699 passed, 16 failed 
+focus clipped-focus: FAIL keyboard: 667 wide, #tgl-sky, 441 to 440, starting at the gap: its focus outline is not cut off {"id":"tgl-sky","H":440,"page":true,"clip":[0,440],"top":27 nightsky-nav focus chromium [BREAK=clipped-focus]: 338 passed, 28 failed 
+focus menu-clipped: FAIL menu: 667 wide, 441 to 440: Sources still whole, unobscured and outlined, outline not cut off {"id":"sources.html","H":440,"page":true,"clip":[0,440],"top" nightsky-nav focus chromium [BREAK=menu-clipped]: 362 passed, 4 failed 
+covered stays-open: FAIL keyboard: night-sky 390: .tabs a[href="sun.html"]: focused with the Menu shut, it is clear  nightsky-nav covered chromium [BREAK=stays-open]: 210 passed, 6 failed 
+covered chromium: nightsky-nav covered chromium: 216 passed, 0 failed 
+covered firefox: nightsky-nav covered firefox: 216 passed, 0 failed 
+covered webkit: nightsky-nav covered webkit: 216 passed, 0 failed 
+site: nightsky-nav site: 91 passed, 0 failed 
+page: nightsky-nav page: 24 passed, 0 failed 
+done
+sky-zoom-ui: sky-zoom-ui: 351 passed, 0 failed
+layer-switches-ui: layer-switches-ui: 68 passed, 0 failed
+done

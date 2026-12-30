@@ -1,0 +1,50 @@
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"top","before":[12,56],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"middle","before":[198,242],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"bottom","before":[384,428],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":440,"to":441,"where":"gap","before":[230,274],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":441,"to":440,"where":"top","before":[346.5,390.5],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":441,"to":440,"where":"middle","before":[365.5,409.5],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-usgs","from":441,"to":440,"where":"bottom","before":[373.5,417.5],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"top","before":[12,56],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"middle","before":[198,242],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"bottom","before":[384,428],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":440,"to":441,"where":"gap","before":[118,162],"after":[365.5,409.5],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":441,"to":440,"where":"top","before":[346.5,390.5],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":441,"to":440,"where":"middle","before":[365.5,409.5],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-ships","from":441,"to":440,"where":"bottom","before":[384.5,428.5],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":440,"to":441,"where":"top","before":[11.6,55.6],"after":[366.1,410.1],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":440,"to":441,"where":"middle","before":[197.6,241.6],"after":[366.1,410.1],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":440,"to":441,"where":"bottom","before":[383.6,427.6],"after":[366.1,410.1],"clip":[334,441],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":441,"to":440,"where":"top","before":[346.1,390.1],"after":[197.6,241.6],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":441,"to":440,"where":"middle","before":[366.1,410.1],"after":[197.6,241.6],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":441,"to":440,"where":"bottom","before":[385.1,429.1],"after":[197.6,241.6],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"#tgl-sky","from":441,"to":440,"where":"gap","before":[360.1,404.1],"after":[197.6,241.6],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"Menu: Sources","from":440,"to":441,"before":[377,421],"after":[378,422],"clip":[52,429],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"Menu: Sources","from":441,"to":440,"before":[378,422],"after":[378,422],"clip":[52,428],"whole":true,"hit":true,"ring":true}
+{"w":320,"id":"Menu: Sources","from":440,"to":300,"before":[377,421],"after":[377,421],"clip":[52,288],"whole":false,"hit":false,"ring":false}
+{"w":320,"id":"Menu: Sources","from":300,"to":441,"before":[237,281],"after":[378,422],"clip":[52,429],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"top","before":[12,56],"after":[349.6,393.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"middle","before":[198,242],"after":[349.6,393.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"bottom","before":[384,428],"after":[349.6,393.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":440,"to":441,"where":"gap","before":[20,64],"after":[349.6,393.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":441,"to":440,"where":"top","before":[322.6,366.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":441,"to":440,"where":"middle","before":[349.6,393.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-usgs","from":441,"to":440,"where":"bottom","before":[349.6,393.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"top","before":[12,56],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"middle","before":[198,242],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"bottom","before":[384,428],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":440,"to":441,"where":"gap","before":[214,258],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":441,"to":440,"where":"top","before":[322.6,366.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":441,"to":440,"where":"middle","before":[353.6,397.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-ships","from":441,"to":440,"where":"bottom","before":[384.6,428.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":440,"to":441,"where":"top","before":[12,56],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":440,"to":441,"where":"middle","before":[198,242],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":440,"to":441,"where":"bottom","before":[384,428],"after":[353.6,397.6],"clip":[311,441],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":441,"to":440,"where":"top","before":[322.6,366.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":441,"to":440,"where":"middle","before":[353.6,397.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":441,"to":440,"where":"bottom","before":[384.6,428.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"#tgl-sky","from":441,"to":440,"where":"gap","before":[358.6,402.6],"after":[198,242],"clip":[0,440],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"Menu: Sources","from":440,"to":441,"before":[377,421],"after":[378,422],"clip":[52,429],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"Menu: Sources","from":441,"to":440,"before":[378,422],"after":[378,422],"clip":[52,428],"whole":true,"hit":true,"ring":true}
+{"w":667,"id":"Menu: Sources","from":440,"to":300,"before":[377,421],"after":[377,421],"clip":[52,288],"whole":false,"hit":false,"ring":false}
+{"w":667,"id":"Menu: Sources","from":300,"to":441,"before":[237,281],"after":[378,422],"clip":[52,429],"whole":true,"hit":true,"ring":true}
