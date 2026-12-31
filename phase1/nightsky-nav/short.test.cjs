@@ -4,7 +4,7 @@
 const os = require('os'), { chromium, fs, path, serve, route, GL, PAGE_FN, tally } = require('./lib.cjs'), B = process.env.BREAK || '', T = tally('nightsky-nav short'), ok = T.ok;
 const FAULTS = {
   'readings-out-of-reach': ['style.css', (s, x) => x(s, '  body.world{height:auto;overflow:auto;display:block}\n  .centre{position:relative;inset:auto;', '  body.world{overflow:hidden}\n  .centre{position:relative;inset:auto;'), 'reach'],
-  'place-lost': ['index.html', (s, x) => x(s, "t?.scrollIntoView({block:t==d.activeElement?'center':'nearest'})", '0'), 'resize'],
+  'place-lost': ['index.html', (s, x) => x(s, "t?.scrollIntoView({block:'nearest'})", '0'), 'resize'],
   'zoom-out-jumps': ['index.html', (s, x) => x(s, '?k=e:z&&h(innerHeight)', '?k=e:h(innerHeight)'), 'globe'],
   'two-allowances': ['style.css', s => { const u = s.replace(/\n  :is\(#changes,[^\n]*/, ''); if (u === s) process.exit(2); return u; }, 'jump'],
   'under-header': ['style.css', (s, x) => x(s, '{scroll-padding-top:calc(var(--header) + 12px)}', '{}'), 'jump'],
