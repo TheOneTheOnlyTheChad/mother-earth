@@ -1,0 +1,2 @@
+rc3 (saved to disk): 70 trips to Tides and Back | Back failed 1 | network process replaced 1 | both together 1 | note still there after a second Back 0 of 1
+rc3 7 page.goBack: WebKit encountered an internal error network process before 11158 after 11276,11280 then ["/night-sky.html",false]

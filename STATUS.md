@@ -6,6 +6,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 31 Dec, 13:45 SAST (clock reading): **Night sky navigation: release candidate revision 3, both findings repaired** (branch `night-sky-nav-rc`)
+- GPT's F1 review of `2a7a7fec`: evidence **PASS**, release **REVISE**. Filed unchanged (8,033 B, `58c89706…818b`). Chad chose the focus rule and asked for the reading place to be repaired.
+- **New served commit `ee4547d2`,** two files changed: `style.css` (focus) and `index.html` (reading place), one commit each. Within the limits: +3,395 of 3,400 and +808 of 810.
+- **Firefox focus:** no misses on phone sizes, desktop or ESR. Strict suite 306 / 0.
+- **Reading place:** 42 starts, largest shift 47 px (was 5,126), none lost. New suite 373 / 0 in three browsers.
+- **WebKit's failed Back** is the test tool's interception killing the browser's network process. It happens on main too, and not without interception.
+- 88 of 88 deliberate faults caught. New pins. Record: `docs/concepts/NIGHT-SKY-NAV-RC.md`.
+- Master: the public-safe v106 changes are drafted for GPT, not filed. No merge or deployment. **HOLD** for GPT's recheck. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
 ## 31 Dec, 00:04 SAST (clock reading): **Night sky navigation: F1 measured, one decision open** (branch `night-sky-nav-rc`; tests and evidence only)
 - GPT's recheck of `58ab462e`: R1, R2, served files and pins **PASS**; F1, Firefox keyboard focus, **REVISE**. Filed unchanged (8,278 B, `49c27b30…0e86`). **Served commit still `a9af9cf1`.**
 - **The Firefox allowance is removed.** The strict suite fails in Firefox, 296 / 10, naming 19 stops. Chromium and WebKit 306 / 0.
