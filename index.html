@@ -41,7 +41,7 @@
     </ul>
   </nav>
 </header>
-<script>/*NS-NAV*/{let d=document,m=d.querySelector('.menu'),[b,l]=m.children,a=addEventListener,c=()=>{l.className='';b.setAttribute('aria-expanded',!1)},k,t,f=z=>{let e=d.querySelector('.scroll :focus'),r=e?.getBoundingClientRect();k=e?.contains(d.elementFromPoint(r.x+9,r.y+9))?e:z?d.elementFromPoint(60,innerHeight-9):k};a('focusin',e=>{m.contains(e.target)||c();f()});a('keydown',e=>e.key=='Escape'&&l.className&&(e.stopPropagation(),c(),b.focus()),1);a('scroll',f,1);onresize=()=>t=k;matchMedia('(max-height:440px)').onchange=()=>l.className||innerWidth>720||t?.scrollIntoView({block:t==d.activeElement?'center':'nearest'})}</script>
+<script>/*NS-NAV*/{let d=document,m=d.querySelector('.menu'),[b,l]=m.children,a=addEventListener,k,t,h=y=>(k=d.elementFromPoint(60,y-=9)?.closest(':not(b,i,span)'))?.querySelector('div')&&h(y),f=(z,e=d.querySelector('.col :focus'),r=e?.getBoundingClientRect())=>e?.contains(d.elementFromPoint(r.x+9,r.y+9))?k=e:z&&h(innerHeight);a('focusin',e=>{m.contains(e.target)||l.className&&b.click();f()});a('keydown',e=>e.key=='Escape'&&l.className&&(e.stopPropagation(),b.click(),b.focus()),1);a('scroll',f,1);onresize=()=>t=k;matchMedia('(max-height:440px)').onchange=()=>l.className||innerWidth>720||t?.scrollIntoView({block:'nearest'})}</script>
 
 <div class="stage">
   <div class="centre">
