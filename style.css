@@ -1101,6 +1101,7 @@ body.sky-zoom #layers-btn,body.sky-zoom #bare-hint,body.sky-zoom #layers-panel{v
 /* NIGHTSKY-NAV:BEGIN — eight tabs (Night sky after Sun), a Menu that scrolls, short screens. Measured by phase1/nightsky-nav*.test.cjs.
    docs/concepts/NIGHT-SKY-NAV-ASSESSMENT.md rev 2 */
 .menu ul{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;scroll-padding:6px}
+.sheet .scroll :focus{scroll-margin:20px}
 @media (max-width:1023.98px){
   :root{--header:94px}
   .top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t c m" "v v v";grid-template-rows:44px 44px;column-gap:10px;row-gap:2px;padding-top:2px;padding-bottom:2px;align-items:center}
@@ -1121,13 +1122,13 @@ body.sky-zoom #layers-btn,body.sky-zoom #bare-hint,body.sky-zoom #layers-panel{v
   .an-globe-box{height:min(50vh,390px)}   /* link in view */
   .tabs a+a{border-left:0} .tabs a:not(:nth-child(4n+1)){border-left:1px solid var(--line-strong)} .tabs a:nth-child(n+5){border-top:1px solid var(--line-strong)}
 }
-/* tighter: the promise line keeps its place */
+/* the promise line stays */
 @media (min-width:1200px) and (max-width:1279.98px),(min-width:1366px) and (max-width:1699.98px){.tabs a{padding:0 5px}}
 @media (max-width:1023.98px) and (max-height:440px){   /* short: headers scroll away */
   html body:is(.tl,.craft,.tides,.signals) .top{position:relative}
   html:has(>:is(body.tl,body.craft,body.tides,body.signals)){scroll-padding-top:12px}
 }
-@media (max-width:720px) and (max-height:440px){   /* short and narrow: Earth now is an ordinary scrolling page */
+@media (max-width:720px) and (max-height:440px){   /* short, narrow: Earth now scrolls */
   body.world{height:auto;overflow:auto;display:block}
   .centre{position:relative;inset:auto;height:max(200px,calc(100vh - 60px));height:max(200px,calc(100dvh - 60px))}
   #globe,.stage:has(.sheet.collapsed) #globe{bottom:0}
