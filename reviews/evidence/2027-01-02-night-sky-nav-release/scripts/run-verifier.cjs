@@ -1,0 +1,2 @@
+const { chromium } = require('playwright'); const fs=require('fs');
+(async()=>{ const b=await chromium.launch(); const p=await b.newPage(); const other=[]; await p.goto('https://theonetheonlythechad.github.io/mother-earth/sources.html'); const src=fs.readFileSync('/tmp/v.js','utf8'); const r=await p.evaluate(s=>(0,eval)(s.replace(/;\s*$/,'')),src); fs.writeFileSync('/tmp/live-verify-rows.json',JSON.stringify(r,null,2)); const {results,...s}=r; console.log(JSON.stringify(s)); await b.close(); })();

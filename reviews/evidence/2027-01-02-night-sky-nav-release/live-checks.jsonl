@@ -1,0 +1,10 @@
+{"engine":"chromium","check":"Earth now left alone 15 s","pageErrors":[],"badResponses":[]}
+{"engine":"chromium","check":"reading place, 42 live starts, 520 to 400 and back","median":6,"most":104,"over60":2,"nothingKept":0}
+{"engine":"chromium","check":"note, Tides, Back","noteShownBefore":1,"url":"night-sky.html#step=questions","noteAfter":1}
+{"engine":"firefox","check":"Earth now left alone 15 s","pageErrors":[],"badResponses":[]}
+{"engine":"firefox","check":"reading place, 42 live starts, 520 to 400 and back","median":7.5,"most":105,"over60":2,"nothingKept":0}
+{"engine":"firefox","check":"note, Tides, Back","noteShownBefore":1,"url":"night-sky.html#step=questions","noteAfter":1}
+{"engine":"firefox","check":"live keyboard focus, 390x441, Tab through Readings","stops":387,"hiddenOrCut":[{"who":"Explore▸","h":44,"seen":20.4666748046875}]}
+{"engine":"webkit","check":"Earth now left alone 15 s","pageErrors":[],"badResponses":[]}
+{"engine":"webkit","check":"reading place, 42 live starts, 520 to 400 and back","median":6.5,"most":104,"over60":2,"nothingKept":0}
+{"engine":"webkit","check":"note, Tides, Back","noteShownBefore":1,"url":"night-sky.html#step=questions","noteAfter":1}

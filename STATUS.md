@@ -2,7 +2,20 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
-# 24 to 29 Dec 2026
+# January 2027
+
+## 2 Jan 2027, 09:07 SAST (clock reading): **Night sky navigation RELEASED and verified live; records candidate prepared, not merged** (branch `night-sky-nav-closeout-r2`)
+- Chad's Approve line named `9d640194`. US approval list read at 07:46:06: no change. **Merge `15285358`,** tree equal to the candidate. Live **218 of 218**, every row kept.
+- **Live journeys 702 of 702** in three browsers: tab, Menu, both original links, and back.
+- **GPT's post-release review: PASS, keep live.** Filed unchanged (5,865 B, `0fccf40c…4c29`).
+- **Two findings stay open under ME-013. Neither is waived.**
+  - **E9, reading position: a regression against the old site,** which did not move. Live, 42 starts per engine: largest shift 104 to 105 px, no complete loss. Local comparison, 300 starts: largest 313 px, and 3 starts in the credits kept no visible text fragment.
+  - **E8, Firefox keyboard focus.** Live at 390 × 441: Explore showed 20.47 of 44 px. Separate local sweep: 219 misses on the old site, 178 on revision 2, 1 on the release. By strict half height: 284, 185 and 8.
+- Focus-ring measure corrected; pictures filed. GPT's RC3 review filed unchanged.
+- Backlog: public edition reconciled from v110, private paths, IDs, sizes and hashes removed.
+- **HOLD** for GPT's recheck and Chad's approval of the records. Three navigation branches kept until then. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
+# 24 to 31 Dec 2026
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
