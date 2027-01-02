@@ -112,6 +112,7 @@ A check after this close-out's last commit is given in the reply to Chad, becaus
 ## 9. Clean-up
 
 - **Mac:** the navigation review packets are moved, not deleted, into `_review/_retained-2027-01-02-night-sky-nav/`. Nothing was deleted, so no delete permission was requested. Sync result in the reply.
+- **Project:** current documents replaced in place, SPEC-027 rev 6 added, and the December SPEC-026 documents marked superseded. Nothing was deleted.
 - **Not touched:** GPT's folder, the collector folder, Trash, the rain packets.
 
 ## 10. Next

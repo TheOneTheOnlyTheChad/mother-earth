@@ -10,7 +10,7 @@
 | 2 | **Sustainability and Independence Assessment** (ME-052 / SPEC-029 rev 4) | After usability |
 | 3 | **Rain** (ME-002) | Preparation only, unarmed, `T0` null. **Only on Chad's fresh go** |
 
-**The Master Bridge Programme (SPEC-026 rev 4) governs the direction.** These three specifications are private. They are in GPT's folder; rev 4 of SPEC-026 and rev 6 of SPEC-027 are also in the Claude Project. Never put them in Git.
+**The Master Bridge Programme (SPEC-026 rev 4) governs the direction.** These three specifications are private. **Read the current ones in GPT's folder.** SPEC-027 rev 6 is also in the Claude Project. The Project's copy of SPEC-026 is rev 2, kept as history and marked superseded. Never put any of them in Git.
 
 - **Supersedes** `reviews/2026-12-29-handover-night-sky-closed-rain-readiness.md`, which **stays the reference** for the night-sky page (section 2) and the rain readiness steps (section 3).
 - `reviews/2026-12-23-handover-me015-fixes-closed-hold.md` **stays the reference** for working method, the access paragraphs in full, container setup and expected suite results.
@@ -36,6 +36,8 @@
 **Read SPEC-027 rev 6 in full first.** It is an assessment: no production code, no deployment, no reader study and no contact channel. It ends with a decision packet and HOLD.
 
 **Baseline:** the released site at the pins above, not the site before 2 January. Each older figure in the specification keeps its own date.
+
+**The table below is later than rev 6 on two points.** Rev 6 was written before the live findings, so it gives 58 px as the largest passive shift and does not have the 441 to 448 px range. It also lists GPT's check of the two Explore pictures as pending. He has since confirmed both.
 
 | Finding | What to carry |
 |---|---|
