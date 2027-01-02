@@ -3,7 +3,9 @@
 Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread blocks. The previous HANDOVER.md (12 Nov header, with every "NEXT THREAD STARTS HERE" block and live-state row up to 10 Dec) is preserved byte-for-byte in **`docs/archive/boot/HANDOVER-FULL-2026-12-10.md`** (sha256 `70f443a6…0a69`) and in Git history. Older records that cite "HANDOVER §0", "§0a" or "§1" point into that full copy.
 
 ## Current handover
-**`reviews/2026-12-29-handover-night-sky-closed-rain-readiness.md`** (29 Dec 2026; Project copy `claude/HANDOVER-CURRENT.md`). Night sky is released and closed out (merge `93362f1e`, 218-path pins `e1a15864…bbc0` / `84dabee6…9528`, 14 branches at that point). **Chad's later work order, 29 Dec, governs what is next:** organic-soil close-out, then a dedicated Night sky tab (assessment first), then rain's read-only readiness read-through on his go; rain is unarmed, `T0` null. It governs where the 23 Dec summary below differs.
+**`reviews/2027-01-02-handover-night-sky-nav-closed-usability-next.md`** (2 Jan 2027; Project copy `claude/HANDOVER-CURRENT.md`). Night sky navigation is released and closed out (merge `15285358`, 218-path pins `339620ce…6fc9` / `6b361ef4…aefdb`, 14 branches). **Next, on Chad's go: the Earth now usability assessment.** Then sustainability and independence, then rain preparation only on his fresh go; rain is unarmed, `T0` null. It governs where the 23 Dec summary below differs.
+
+**Night-sky page and rain readiness reference, superseded as current:** `reviews/2026-12-29-handover-night-sky-closed-rain-readiness.md` (29 Dec).
 
 **Method and setup reference, superseded as current:** **`reviews/2026-12-23-handover-me015-fixes-closed-hold.md`** (23 Dec). It superseded `reviews/2026-12-22-handover-r6-closed-backlog-hold.md`, which stays the R6 / XRS reference, and through it `reviews/2026-12-22-handover-ux-tidy-closed-xrs-next.md`, which stays the ME-013 reference, and through it the Animals, Tides, Timeline, Sun programme, Sun viewer, Moon viewer, SIGNALS tiles, GloTEC, hub 0.6.26 and SIGNALS programme handovers, each kept as its feature's reference.
 

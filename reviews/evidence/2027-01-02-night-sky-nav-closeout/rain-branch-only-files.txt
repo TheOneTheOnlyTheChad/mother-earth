@@ -1,0 +1,294 @@
+Files held only on the three rain branches, 2 January 2027
+Compared with every file version in the history of main 181bd06666d446a866b288f46eac9230dc176c16.
+Each line gives the branch and the first 12 characters of the Git object.
+This is an inventory. Nothing was moved, copied or deleted.
+
+A. Documents that are not about rain: 12
+
+docs/concepts/DATA-CENTRES-SPEC-REV3-2026-12-23.md
+    precip-dated-preview 3cb2e2872397, precip-unattended-assessment 3cb2e2872397
+docs/concepts/LIFE-CHANGES-EARTH-SOURCE-CHECKS-2026-12-23.md
+    precip-unattended-assessment f91d73298f6f
+docs/concepts/LIFE-CHANGES-EARTH-SPEC-REV1-2026-12-23.md
+    precip-unattended-assessment abd582d92aed
+docs/concepts/POLLINATION-CROP-DIVERSITY-SPEC-REV2-2026-12-23.md
+    precip-dated-preview c8d2c4355c7f, precip-unattended-assessment c8d2c4355c7f
+docs/concepts/SOIL-EMISSIONS-INTENSITY-ASSESSMENT-BRIEF-REV1-2026-12-01.md
+    precip-dated-preview bd9ab9edf898, precip-unattended-assessment bd9ab9edf898
+docs/concepts/SOIL-REPORTING-PERIOD-CONTROL-BRIEF-REV1-2026-12-01.md
+    precip-dated-preview a343203a0d0b, precip-unattended-assessment a343203a0d0b
+docs/concepts/WEIGHT-OF-LIFE-SOURCE-CHECKS-2026-12-23.md
+    precip-dated-preview c72f92b56091, precip-unattended-assessment c72f92b56091
+docs/concepts/WEIGHT-OF-LIFE-SPEC-REV1-2026-12-23.md
+    precip-dated-preview 326e0ea84e07, precip-unattended-assessment 326e0ea84e07
+reviews/2026-12-23-data-centres-pollination-intake-review-gpt.md
+    precip-dated-preview 235a0276409a, precip-unattended-assessment 235a0276409a
+reviews/2026-12-23-life-changes-earth-intake-review-gpt.md
+    precip-unattended-assessment f45a97b3c172
+reviews/2026-12-23-soil-enhancements-intake-review-gpt.md
+    precip-dated-preview 80364186d801, precip-unattended-assessment 80364186d801
+reviews/2026-12-23-weight-of-life-intake-review-gpt.md
+    precip-dated-preview 5540e84608c3, precip-unattended-assessment 5540e84608c3
+
+B. Rain documents and reviews: 17
+
+docs/concepts/PRECIPITATION-ALERT-PROOF-PLAN.md
+    precip-unattended-assessment ccc87d27e132
+docs/concepts/PRECIPITATION-PREVIEW.md
+    precip-dated-preview 7ba7067a9e1e, precip-unattended-assessment 7ba7067a9e1e
+docs/concepts/PRECIPITATION-SOURCE-ASSESSMENT.md
+    precip-source-assessment 23babd15d255, precip-dated-preview 23babd15d255, precip-unattended-assessment 23babd15d255
+docs/concepts/PRECIPITATION-UNATTENDED-ASSESSMENT.md
+    precip-unattended-assessment f587a6e341c4
+reviews/2026-12-23-precip-dated-preview-recheck-gpt.md
+    precip-unattended-assessment 5bf80a0f66d6
+reviews/2026-12-23-precip-dated-preview-review-gpt-relayed.md
+    precip-dated-preview b8c30d12ba2b, precip-unattended-assessment b8c30d12ba2b
+reviews/2026-12-23-precip-dated-preview-review-gpt.md
+    precip-unattended-assessment 7cdcb0ad2101
+reviews/2026-12-23-precip-probe-result-review-gpt.md
+    precip-unattended-assessment 43a71480aee3
+reviews/2026-12-23-precip-probe-result.md
+    precip-unattended-assessment 45bd74ba6e5d
+reviews/2026-12-23-precip-source-proof-recheck-gpt.md
+    precip-dated-preview 208c7f588950, precip-unattended-assessment 208c7f588950
+reviews/2026-12-23-precip-source-proof-review-gpt.md
+    precip-source-assessment 6fa7c83de10e, precip-dated-preview 6fa7c83de10e, precip-unattended-assessment 6fa7c83de10e
+reviews/2026-12-23-precip-unattended-assessment-recheck-gpt.md
+    precip-unattended-assessment 5fb48a51f4d4
+reviews/2026-12-23-precip-unattended-assessment-review-gpt.md
+    precip-unattended-assessment f797f6a97941
+reviews/2026-12-24-handover-rain-hold-bridge-direction.md
+    precip-unattended-assessment 13801aa02787
+reviews/2026-12-24-precip-alert-proof-plan-recheck-gpt.md
+    precip-unattended-assessment b60058ae0163
+reviews/2026-12-24-precip-alert-proof-plan-rev3-recheck-gpt.md
+    precip-unattended-assessment 139af89f9ce0
+reviews/2026-12-24-precip-alert-proof-plan-review-gpt.md
+    precip-unattended-assessment 0a784c9b6a0b
+
+C. Rain evidence, tools, tests and assets: 101
+
+assets/precip/imerg-early-20261221T2330Z.bin
+    precip-dated-preview 47b0baa1b099, precip-unattended-assessment 47b0baa1b099
+assets/precip/imerg-early-20261221T2330Z.json
+    precip-dated-preview 305f873a3d9a, precip-unattended-assessment 305f873a3d9a
+phase1/precip-ui.test.cjs
+    precip-dated-preview c1087018b248, precip-unattended-assessment c1087018b248
+phase1/precip/build_precip_frame.py
+    precip-dated-preview 213314681f57, precip-unattended-assessment 213314681f57
+phase1/precip/delay_stats.py
+    precip-unattended-assessment ea2b185d508a
+phase1/precip/expected-taps.json
+    precip-dated-preview a064acb23cf5, precip-unattended-assessment a064acb23cf5
+phase1/precip/imerg_bench.py
+    precip-source-assessment 31fbe62c7e51, precip-dated-preview 31fbe62c7e51, precip-unattended-assessment 31fbe62c7e51
+phase1/precip/imerg_figure.py
+    precip-source-assessment 278f3263115e, precip-dated-preview 278f3263115e, precip-unattended-assessment 278f3263115e
+phase1/precip/imerg_measure.py
+    precip-source-assessment f89ccb46b9a0, precip-dated-preview f89ccb46b9a0, precip-unattended-assessment f89ccb46b9a0
+phase1/precip/imerg_measure.test.py
+    precip-source-assessment 7f0159b2171b, precip-dated-preview 7f0159b2171b, precip-unattended-assessment 7f0159b2171b
+phase1/precip/imerg_proof.py
+    precip-source-assessment c2133cbe3fac, precip-dated-preview c2133cbe3fac, precip-unattended-assessment c2133cbe3fac
+phase1/precip/imerg_proof.test.py
+    precip-source-assessment 91fc906a7486, precip-dated-preview 91fc906a7486, precip-unattended-assessment 91fc906a7486
+phase1/precip/imerg_realcheck.py
+    precip-source-assessment c2f83fdcd2cb, precip-dated-preview c2f83fdcd2cb, precip-unattended-assessment c2f83fdcd2cb
+phase1/precip/imerg_support.py
+    precip-source-assessment ee845fa00971, precip-dated-preview ee845fa00971, precip-unattended-assessment ee845fa00971
+phase1/precip/make_expected_taps.py
+    precip-dated-preview 22d0e91b2d27, precip-unattended-assessment 22d0e91b2d27
+phase1/precip/preview_bench.cjs
+    precip-dated-preview 81908fc29639, precip-unattended-assessment 81908fc29639
+phase1/precip/unattended/alert-test/alert-test.mjs
+    precip-unattended-assessment 9337caffa1f3
+phase1/precip/unattended/alert-test/alert-test.wrangler.jsonc
+    precip-unattended-assessment 51096242d67a
+phase1/precip/unattended/alert-test/grade.mjs
+    precip-unattended-assessment eefa398e245b
+phase1/precip/unattended/alert-test/grade.test.mjs
+    precip-unattended-assessment 973ec65c9cc1
+phase1/precip/unattended/alert-test/schedule.mjs
+    precip-unattended-assessment b094ebb499b2
+phase1/precip/unattended/imerg-frame.mjs
+    precip-unattended-assessment bfb9aa9a8c98
+phase1/precip/unattended/local-runtime.test.mjs
+    precip-unattended-assessment bc0509c84b4e
+phase1/precip/unattended/precip-job.mjs
+    precip-unattended-assessment 65c978db021b
+phase1/precip/unattended/precip-job.test.mjs
+    precip-unattended-assessment fddc4172223d
+phase1/precip/unattended/probe/probe.mjs
+    precip-unattended-assessment 26baa255e581
+phase1/precip/unattended/probe/probe.wrangler.jsonc
+    precip-unattended-assessment 61f26dce6f39
+phase1/precip/unattended/rain-health.mjs
+    precip-unattended-assessment 2e875b6734b1
+phase1/precip/unattended/rain-health.test.mjs
+    precip-unattended-assessment 511ae7bafb31
+phase1/precip/unattended/token-vault.mjs
+    precip-unattended-assessment 211e95af5c9a
+phase1/precip/unattended/token-vault.test.mjs
+    precip-unattended-assessment 4de56baa523a
+phase1/precip/unattended/vault-do.mjs
+    precip-unattended-assessment beb02f96a9ec
+phase1/precip/unattended/worker.mjs
+    precip-unattended-assessment fa91d3456e4b
+phase1/precip/unattended/workerd.test.mjs
+    precip-unattended-assessment a2de80bb0b6f
+precip.js
+    precip-dated-preview 89cbc3d3ae3a, precip-unattended-assessment 89cbc3d3ae3a
+reviews/evidence/2026-12-23-life-changes-earth-intake-checks-gpt.json
+    precip-unattended-assessment 7010029a6224
+reviews/evidence/2026-12-23-precip-dated-preview-recheck-gpt.zip
+    precip-unattended-assessment 04b8d2be7a94
+reviews/evidence/2026-12-23-precip-dated-preview-review-gpt.zip
+    precip-unattended-assessment 9e1b47463074
+reviews/evidence/2026-12-23-precip-preview-r1/before-c9bbead7.log
+    precip-dated-preview f1b4920e6981, precip-unattended-assessment f1b4920e6981
+reviews/evidence/2026-12-23-precip-preview-r1/breaks.log
+    precip-dated-preview efad1b36948a, precip-unattended-assessment efad1b36948a
+reviews/evidence/2026-12-23-precip-preview-r1/precip-ui-before-tap-fix.log
+    precip-dated-preview 632a41605b61, precip-unattended-assessment 632a41605b61
+reviews/evidence/2026-12-23-precip-preview-r1/precip-ui-three-runs.log
+    precip-dated-preview ca4107a4dbb8, precip-unattended-assessment ca4107a4dbb8
+reviews/evidence/2026-12-23-precip-preview-r1/regressions.log
+    precip-dated-preview 1a4056af2147, precip-unattended-assessment 1a4056af2147
+reviews/evidence/2026-12-23-precip-preview-r1/tap-probe.txt
+    precip-dated-preview b0bf19071d76, precip-unattended-assessment b0bf19071d76
+reviews/evidence/2026-12-23-precip-preview-r1/warning-desktop.png
+    precip-dated-preview f690920ddad8, precip-unattended-assessment f690920ddad8
+reviews/evidence/2026-12-23-precip-preview-r1/warning-phone-width.png
+    precip-dated-preview 31653f65e957, precip-unattended-assessment 31653f65e957
+reviews/evidence/2026-12-23-precip-preview/breaks.log
+    precip-dated-preview 0106c84126ab, precip-unattended-assessment 0106c84126ab
+reviews/evidence/2026-12-23-precip-preview/card-and-key.png
+    precip-dated-preview 2fa6cd7d4750, precip-unattended-assessment 2fa6cd7d4750
+reviews/evidence/2026-12-23-precip-preview/headless-budgets.json
+    precip-dated-preview a68855c7f0cd, precip-unattended-assessment a68855c7f0cd
+reviews/evidence/2026-12-23-precip-preview/legend-desktop.png
+    precip-dated-preview ee90fac74a34, precip-unattended-assessment ee90fac74a34
+reviews/evidence/2026-12-23-precip-preview/mac-measurements.json
+    precip-dated-preview 67b2c1295f02, precip-unattended-assessment 67b2c1295f02
+reviews/evidence/2026-12-23-precip-preview/mac-real-imagery-layer-only.jpg
+    precip-dated-preview 0607ead0f9e7, precip-unattended-assessment 0607ead0f9e7
+reviews/evidence/2026-12-23-precip-preview/no-estimate-pole.png
+    precip-dated-preview f3250330e326, precip-unattended-assessment f3250330e326
+reviews/evidence/2026-12-23-precip-preview/precip-ui.log
+    precip-dated-preview 6591efc079a6, precip-unattended-assessment 6591efc079a6
+reviews/evidence/2026-12-23-precip-preview/readout-desktop.png
+    precip-dated-preview dcc23d23afd0, precip-unattended-assessment dcc23d23afd0
+reviews/evidence/2026-12-23-precip-preview/regressions.log
+    precip-dated-preview 0e1e5b5f6c26, precip-unattended-assessment 0e1e5b5f6c26
+reviews/evidence/2026-12-23-precip-probe-result-review-gpt.zip
+    precip-unattended-assessment 3335a0dea17a
+reviews/evidence/2026-12-23-precip-probe/build.sh
+    precip-unattended-assessment db6ca7119f93
+reviews/evidence/2026-12-23-precip-probe/rainprobe-20261223T165000Z.js
+    precip-unattended-assessment 993dd8906f59
+reviews/evidence/2026-12-23-precip-probe/rainprobe-no-window.js
+    precip-unattended-assessment 2c23372c271b
+reviews/evidence/2026-12-23-precip-probe/run-and-cleanup.json
+    precip-unattended-assessment 6218495173e7
+reviews/evidence/2026-12-23-precip-probe/setup-read-back.json
+    precip-unattended-assessment 43202b70bb9f
+reviews/evidence/2026-12-23-precip-source-proof-r1r2/before-5fc9f6ed.log
+    precip-source-assessment b66ebef46b7d, precip-dated-preview b66ebef46b7d, precip-unattended-assessment b66ebef46b7d
+reviews/evidence/2026-12-23-precip-source-proof-r1r2/bench.json
+    precip-source-assessment fc4772001089, precip-dated-preview fc4772001089, precip-unattended-assessment fc4772001089
+reviews/evidence/2026-12-23-precip-source-proof-r1r2/measure.json
+    precip-source-assessment 087f31478133, precip-dated-preview 087f31478133, precip-unattended-assessment 087f31478133
+reviews/evidence/2026-12-23-precip-source-proof-r1r2/realcheck-after.log
+    precip-source-assessment 45509d220ede, precip-dated-preview 45509d220ede, precip-unattended-assessment 45509d220ede
+reviews/evidence/2026-12-23-precip-source-proof-r1r2/report.json
+    precip-source-assessment fd96671166f0, precip-dated-preview fd96671166f0, precip-unattended-assessment fd96671166f0
+reviews/evidence/2026-12-23-precip-source-proof-r1r2/support.json
+    precip-source-assessment 27d78141e808, precip-dated-preview 27d78141e808, precip-unattended-assessment 27d78141e808
+reviews/evidence/2026-12-23-precip-source-proof-r1r2/synthetic-after.log
+    precip-source-assessment 225e523c4173, precip-dated-preview 225e523c4173, precip-unattended-assessment 225e523c4173
+reviews/evidence/2026-12-23-precip-source-proof-recheck-gpt.zip
+    precip-dated-preview 6d4652f5dad2, precip-unattended-assessment 6d4652f5dad2
+reviews/evidence/2026-12-23-precip-source-proof-review-gpt.zip
+    precip-source-assessment 594225bba7e6, precip-dated-preview 594225bba7e6, precip-unattended-assessment 594225bba7e6
+reviews/evidence/2026-12-23-precip-source-proof/breaks.log
+    precip-source-assessment 6981a285d8db, precip-dated-preview 6981a285d8db, precip-unattended-assessment 6981a285d8db
+reviews/evidence/2026-12-23-precip-source-proof/grid-comparison.png
+    precip-source-assessment 45d6bdcf67aa, precip-dated-preview 45d6bdcf67aa, precip-unattended-assessment 45d6bdcf67aa
+reviews/evidence/2026-12-23-precip-source-proof/measure.json
+    precip-source-assessment 4e21eebeb5ff, precip-dated-preview 4e21eebeb5ff, precip-unattended-assessment 4e21eebeb5ff
+reviews/evidence/2026-12-23-precip-source-proof/opendap-check-lon2290-2296-lat664-670.csv
+    precip-source-assessment 372982572aa3, precip-dated-preview 372982572aa3, precip-unattended-assessment 372982572aa3
+reviews/evidence/2026-12-23-precip-source-proof/realcheck.log
+    precip-source-assessment d5b15b87b5af, precip-dated-preview d5b15b87b5af, precip-unattended-assessment d5b15b87b5af
+reviews/evidence/2026-12-23-precip-source-proof/regions.json
+    precip-source-assessment c3e7144dd4d4, precip-dated-preview c3e7144dd4d4, precip-unattended-assessment c3e7144dd4d4
+reviews/evidence/2026-12-23-precip-source-proof/report.json
+    precip-source-assessment ed4a624cae1e, precip-dated-preview ed4a624cae1e, precip-unattended-assessment ed4a624cae1e
+reviews/evidence/2026-12-23-precip-source-proof/support.json
+    precip-source-assessment 57ab42bd46c3, precip-dated-preview 57ab42bd46c3, precip-unattended-assessment 57ab42bd46c3
+reviews/evidence/2026-12-23-precip-source-proof/synth.log
+    precip-source-assessment fe3e31c3df3d, precip-dated-preview fe3e31c3df3d, precip-unattended-assessment fe3e31c3df3d
+reviews/evidence/2026-12-23-precip-unattended-assessment-recheck-gpt.zip
+    precip-unattended-assessment bfb5f58be4da
+reviews/evidence/2026-12-23-precip-unattended-assessment-review-gpt.zip
+    precip-unattended-assessment e85e32f64fc2
+reviews/evidence/2026-12-23-precip-unattended-r1r2/delay-stats.json
+    precip-unattended-assessment 44ec3ed535ca
+reviews/evidence/2026-12-23-precip-unattended-r1r2/gpt-controls-on-fix.json
+    precip-unattended-assessment 31e57b25420b
+reviews/evidence/2026-12-23-precip-unattended-r1r2/local-runtime-runs.txt
+    precip-unattended-assessment ce1a6e34bb5f
+reviews/evidence/2026-12-23-precip-unattended-r1r2/offline-runs.txt
+    precip-unattended-assessment 9deecc3146df
+reviews/evidence/2026-12-23-precip-unattended-r1r2/probe-granule.json
+    precip-unattended-assessment bc68441e26be
+reviews/evidence/2026-12-23-precip-unattended/cmr-queries.json
+    precip-unattended-assessment 8c0cb141f67a
+reviews/evidence/2026-12-23-precip-unattended/cmr-v07c-delays.csv
+    precip-unattended-assessment bb1756f1a905
+reviews/evidence/2026-12-23-precip-unattended/delay-stats.json
+    precip-unattended-assessment 30a1b93ce25d
+reviews/evidence/2026-12-23-precip-unattended/offline-runs.txt
+    precip-unattended-assessment 6734389d69b0
+reviews/evidence/2026-12-23-precip-unattended/workerd-runs.txt
+    precip-unattended-assessment 379921afbe3f
+reviews/evidence/2026-12-23-weight-of-life-intake-checks-gpt.json
+    precip-dated-preview c804a5f962b6, precip-unattended-assessment c804a5f962b6
+reviews/evidence/2026-12-24-precip-alert-proof-plan-recheck-gpt.zip
+    precip-unattended-assessment 541f7de81ad8
+reviews/evidence/2026-12-24-precip-alert-proof-plan-rev3-recheck-gpt.zip
+    precip-unattended-assessment a144c153c4c3
+reviews/evidence/2026-12-24-precip-alert-proof-plan-review-gpt.zip
+    precip-unattended-assessment 58017ef7f0ff
+reviews/evidence/2026-12-24-precip-alert-proof-rev2/alerttest-not-armed.js
+    precip-unattended-assessment d473ea4f1601
+reviews/evidence/2026-12-24-precip-alert-proof-rev2/offline-runs.txt
+    precip-unattended-assessment f74388df8c5b
+reviews/evidence/2026-12-24-precip-alert-proof-rev3/grade-runs.txt
+    precip-unattended-assessment 74f21a84691b
+reviews/evidence/2026-12-24-precip-alert-proof/alerttest-not-armed.js
+    precip-unattended-assessment fd881dcc3b5a
+reviews/evidence/2026-12-24-precip-alert-proof/offline-runs.txt
+    precip-unattended-assessment c514d8e3e441
+
+D. Paths that also exist on main, in versions main never had: 9
+
+HANDOVER.md
+    precip-unattended-assessment 9fefcc2fb45d
+REGISTER.md
+    precip-source-assessment 77fbc40a53ab, precip-dated-preview 2dc0d0af22e9, precip-unattended-assessment 07bb974e7564
+START-HERE.md
+    precip-unattended-assessment 6833e44f8523
+STATUS.md
+    precip-source-assessment abc7b7a13a9c, precip-dated-preview fe1f0bac5941, precip-unattended-assessment 1a6c8ddd9be9
+docs/BACKLOG.md
+    precip-source-assessment ba2da9f18f50, precip-dated-preview cf5f663d4ddf, precip-unattended-assessment 88fd205e6ebe
+index.html
+    precip-dated-preview d2a839ac6454, precip-unattended-assessment d2a839ac6454
+layers.js
+    precip-dated-preview 6cdce17871b9, precip-unattended-assessment 6cdce17871b9
+phase1/bare-earth-ui.test.cjs
+    precip-dated-preview be5d41f19810, precip-unattended-assessment be5d41f19810
+sources.html
+    precip-dated-preview a9b395c34dc7, precip-unattended-assessment a9b395c34dc7

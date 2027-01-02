@@ -23,8 +23,8 @@ Rev 1, 10 Dec 2026 · Claude. This is the one place for the standing rules: how 
 - Tell him up front when he is needed at the Mac or the screen (approvals, sign-ins), and warn before anything long.
 - Don't keep asking for approval of authorised, reversible work. Ask once when a wrong guess is expensive or irreversible.
 - He reads code but doesn't write it. One step at a time when he must act.
-- **Email:** drafts come to him first, each as its own copy-and-paste block (address, subject, body). He sends them himself, or Claude sends only on his explicit instruction. Sign off "Ta". Every outgoing provider email says Mother Earth is his personal control centre, non-commercial, currently reachable during development, with access to be restricted later. Never send duplicates or automatic follow-ups.
-- **What Mother Earth is:** his personal control centre and a foundation for building other things. Non-commercial, no advertising, no charge. Don't ask him to confirm this again.
+- **Email:** drafts come to him first, each as its own copy-and-paste block (address, subject, body). He sends them himself, or Claude sends only on his explicit instruction. Sign off "Ta". Every outgoing provider email says Mother Earth is his personal control centre, non-commercial, and open for everyone to explore, now and after development (Chad, 30 Dec 2026; this replaces "access to be restricted later"). Say what the actual use is, and check any earlier permission that depended on the audience before relying on it for a changed use. Never send duplicates or automatic follow-ups.
+- **What Mother Earth is:** his personal control centre and a foundation for building other things, open for everyone to explore (30 Dec 2026). Non-commercial, no advertising, no charge. Don't ask him to confirm this again.
 
 ## 4. Product constitution (agreed 1 Nov 2026, with later amendments)
 - **Live data, real things.** Only observations with provenance, time, place and an honest coverage grade. What is modelled or computed says so.

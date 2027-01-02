@@ -1,0 +1,61 @@
+Night sky navigation: branch close-out, 2 January 2027. Times SAST, clock readings.
+
+BEFORE, 11:51:02: 17 heads
+3760549f406b7cd1ca0c19b5821894aeca733049	animals-prep
+3608a5c69bc9b99eabbf43d4883a637422b220aa	cape-town-public-proposal
+8012a0fb778511539a25caa209a838afdf8ac5a4	cape-town-station-rc
+94576229cddb7202553f997cea443e243bfa22f7	earth-from-space-fixtures-rc
+e9242a4aa8810f5947a6c20b13dad8b1851ccdd6	earth-from-space-rc
+181bd06666d446a866b288f46eac9230dc176c16	main
+6cc8aefaedb7370375699459c4f2788f0d78ec2b	night-sky-nav-assessment
+9bacfa23319952b6b0dd9d566cbef06d5cb27d0c	night-sky-nav-preview
+9d6401940dd753ba919390448e69d6b15b94534d	night-sky-nav-rc
+932fed10001e29ef41be5b606a4dbc9405927cd7	night-sky-stage-a
+fb3453027bc021679a1e22300e84b168cb3b82a7	precip-dated-preview
+65daa6c3771df18adfa7755f87d86ec452341a3c	precip-source-assessment
+638ca557e012ddcd5cd629f5659802262b3ccbab	precip-unattended-assessment
+b12010899abaf378419b09208383131698fd78d6	signals-c1-build
+4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2	signals-c13-ui
+951153898be1c59b8dea4d6937218604aa898d24	sun-isois-proto
+2b20b0ae532199f4964e11be61eaba58dc1c5537	widths-preview-rc
+
+CONTAINMENT, against main 181bd06666d446a866b288f46eac9230dc176c16
+  night-sky-nav-assessment  6cc8aefaedb7370375699459c4f2788f0d78ec2b  ancestor of main, 0 commits outside
+  night-sky-nav-preview     9bacfa23319952b6b0dd9d566cbef06d5cb27d0c  ancestor of main, 0 commits outside
+  night-sky-nav-rc          9d6401940dd753ba919390448e69d6b15b94534d  ancestor of main, 0 commits outside
+  GitHub's branches page showed the same: 0 ahead for all three.
+
+RECOVERY TEST 1: fresh clone of main only, from GitHub
+  all three tips present, trees equal to the originals:
+  eb0b9fc9c83b5497a2a6509988ec89580455c315, c45e80dbcd16d52e42b9e4a6759c771259bdaa96, bb9a910364d174fc32b064590a8f9de0c95ab46a
+
+RECOVERY TEST 2: bundle restored onto a repository holding only pre-release main 60745c06ae68fbe1d6884fd1579fec408b9bc54d
+  all three tips absent before the restore, and restored at the exact commits after it
+  git fsck: no missing or broken object
+  exported archive of each tip, restored copy and original, equal:
+  assessment 02c72b9be6efe07a8012c09fbddc38efb938ea0315512b4d06dfb448c6a9757e
+  preview    4bea700b11f570a48e9c47beedf772e8843e7285477666fb5c1fd3a608c985e3
+  rc         8ccaddd9c73099aaf8349c1324e0cb6397e66abeaca49c149a67b0e87f380857
+
+BUNDLE: night-sky-nav-branches-2027-01-02.bundle, 1,541,402 B
+  sha256 ece885866f4db2e105c2977848329e5aad580d3f21a7a9562440d8ce32d87827, equal on the Mac
+  It needs commit 60745c06, which is on main. It is not a stand-alone copy of the repository.
+
+RETIRED: git over the cloud proxy refused the deletion (403) and changed nothing.
+  Deleted by exact name on GitHub's branches page: night-sky-nav-rc by 11:51:38, then night-sky-nav-preview and night-sky-nav-assessment by 11:51:57.
+
+AFTER, 11:51:57: 14 heads. Every other head unchanged. The three commits are still reachable from main in a new clone.
+3760549f406b7cd1ca0c19b5821894aeca733049	animals-prep
+3608a5c69bc9b99eabbf43d4883a637422b220aa	cape-town-public-proposal
+8012a0fb778511539a25caa209a838afdf8ac5a4	cape-town-station-rc
+94576229cddb7202553f997cea443e243bfa22f7	earth-from-space-fixtures-rc
+e9242a4aa8810f5947a6c20b13dad8b1851ccdd6	earth-from-space-rc
+181bd06666d446a866b288f46eac9230dc176c16	main
+932fed10001e29ef41be5b606a4dbc9405927cd7	night-sky-stage-a
+fb3453027bc021679a1e22300e84b168cb3b82a7	precip-dated-preview
+65daa6c3771df18adfa7755f87d86ec452341a3c	precip-source-assessment
+638ca557e012ddcd5cd629f5659802262b3ccbab	precip-unattended-assessment
+b12010899abaf378419b09208383131698fd78d6	signals-c1-build
+4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2	signals-c13-ui
+951153898be1c59b8dea4d6937218604aa898d24	sun-isois-proto
+2b20b0ae532199f4964e11be61eaba58dc1c5537	widths-preview-rc

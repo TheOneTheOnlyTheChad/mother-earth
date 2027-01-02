@@ -333,4 +333,4 @@ GPT's review says two desktop samples show a top cue only. That came from a faul
 - **In force:** manifest `339620ce…6fc9` and verifier `6b361ef4…aefdb`, 218 paths.
 - **Rollback:** `git revert -m 1 152853581be6be497959a933d138106e97009a87`, on Chad's own line only. The r5 pins then apply: manifest `e1a15864…bbc0`, verifier `84dabee6…9528`. It would bring back the old reading behaviour and the old focus behaviour, and remove the tab.
 - **Evidence:** `reviews/evidence/2027-01-02-night-sky-nav-release/`.
-- **Still to come:** GPT's recheck of these records, Chad's own approval of them, then retirement of the three navigation branches.
+- **Closed out 2 January 2027.** Records merged at `181bd066` on Chad's line, three navigation branches retired after recovery tests. `reviews/2027-01-02-night-sky-nav-closeout.md`.

@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # January 2027
 
+## 2 Jan 2027, 11:54 SAST (clock reading): **Night sky navigation CLOSED OUT; HOLD for GPT's close-out verification**
+- Chad's Approve line named records candidate `6f75347e`. GPT's recheck: PASS, filed unchanged (3,908 B, `3a863e76…5a09`). **Merge `181bd066`,** tree equal to the candidate. Live **218 of 218** after it, 11:49 SAST.
+- **Three branches retired after two recovery tests each:** `night-sky-nav-assessment`, `-preview` and `-rc`. **14 heads.** Nothing else moved.
+- **Counted for a later decision:** 130 files exist only on the rain branches, and 12 of them are documents that are not about rain. They must be accounted for before any rain branch is retired.
+- Current documents corrected: Mother Earth stays open for everyone to explore (Chad, 30 December); personal travel wording made general.
+- **E8 and E9 stay open under ME-013.** Close-out `reviews/2027-01-02-night-sky-nav-closeout.md`. Handover `reviews/2027-01-02-handover-night-sky-nav-closed-usability-next.md`.
+- **Next: Earth now usability assessment, on Chad's go.** Monthly US check due 29 January 2027. **Rain:** unarmed, `T0` null. ME-017 private and unapplied. **HOLD.**
+
 ## 2 Jan 2027, 09:07 SAST (clock reading): **Night sky navigation RELEASED and verified live; records candidate prepared, not merged** (branch `night-sky-nav-closeout-r2`)
 - Chad's Approve line named `9d640194`. US approval list read at 07:46:06: no change. **Merge `15285358`,** tree equal to the candidate. Live **218 of 218**, every row kept.
 - **Live journeys 702 of 702** in three browsers: tab, Menu, both original links, and back.
