@@ -1,0 +1,68 @@
+size | direction | control (place in Readings) | main | revision 1 | revision 2
+320x568 | forward | tgl-firms (3) | in sight | in sight | partial 19.77/44 px ×3
+320x568 | forward | tgl-forest (8) | in sight | in sight | partial 19.67/44 px ×3
+320x568 | forward | Space-Track.org (98) | in sight | partial 6.93/14 px ×3 | barely 1.15/14 px ×3
+320x568 | back | NOAA OSMC (99) | in sight | in sight | barely 2.37/14 px ×3
+360x640 | forward | NOAA / NESDIS Center for S (107) | in sight | partial 19.15/44.8 px ×3 | in sight
+360x640 | forward | LANCE (108) | hidden 0.03/14 px ×3 | in sight | in sight
+360x640 | back | Resource Watch (101) | in sight | partial 5.03/14 px ×3 | in sight
+360x780 | forward | tgl-firms (3) | partial 18.77/44 px ×2 | in sight | in sight
+360x780 | forward | tgl-drifters (25) | partial 17.03/44 px ×3 | in sight | in sight
+360x780 | forward | Resource Watch (101) | in sight | in sight | partial 6.57/14 px ×3
+360x780 | back | tgl-night (36) | in sight | partial 17.17/44 px ×3 | in sight
+390x441 | forward | tgl-oh (39) | partial 17.42/44 px ×3 | in sight | in sight
+390x441 | forward | tgl-glotec (42) | partial 17.17/44 px ×3 | in sight | in sight
+390x441 | forward | USGS (92) | in sight | partial 5.08/14 px ×3 | hidden 0.05/14 px ×3
+390x441 | forward | NASA FIRMS (93) | in sight | partial 5.08/14 px ×3 | hidden 0.05/14 px ×3
+390x441 | forward | NOAA SWPC (94) | in sight | partial 5.08/14 px ×3 | hidden 0.05/14 px ×3
+390x441 | forward | NOAA GML (95) | in sight | partial 5.08/14 px ×3 | hidden 0.05/14 px ×3
+390x441 | forward | NSIDC (96) | barely 1.55/14 px ×3 | in sight | in sight
+390x441 | forward | aisstream.io (97) | barely 1.55/14 px ×3 | in sight | in sight
+390x441 | forward | EUMETSAT (105) | barely 2.55/14 px ×3 | in sight | in sight
+390x441 | forward | LANCE (108) | in sight | partial 6.48/14 px ×3 | barely 1.45/14 px ×3
+390x441 | back | details (11) | in sight | in sight | partial 5.93/14 px ×3
+390x441 | back | NOAA OSMC (99) | partial 3.68/14 px ×3 | in sight | in sight
+390x441 | back | Global Nature Watch (100) | in sight | in sight | barely 2.03/14 px ×3
+390x780 | forward | Resource Watch (101) | in sight | in sight | partial 6.17/14 px ×3
+390x780 | back | Resource Watch (101) | in sight | hidden 0.43/14 px ×3 | in sight
+390x824 | back | tgl-night (36) | in sight | in sight | partial 18.92/44 px ×3
+390x824 | back | Resource Watch (101) | in sight | in sight | barely 3.43/14 px ×3
+390x844 | forward | LANCE (108) | hidden 0/14 px ×3 | in sight | in sight
+390x844 | back | tgl-soil (31) | partial 18.13/44 px ×3 | in sight | in sight
+390x844 | back | NOAA OSMC (99) | in sight | partial 3.64/14 px ×3 | in sight
+430x932 | back | tgl-nl (65) | in sight | in sight | partial 18.37/44 px ×3
+539x900 | forward | EUMETSAT (105) | in sight | in sight | partial 4.83/14 px ×3
+600x960 | forward | tgl-oh (39) | partial 19.15/44 px ×3 | partial 19.15/44 px ×3 | in sight
+600x960 | forward | tgl-nl (65) | partial 17.23/44 px ×3 | partial 17.23/44 px ×3 | in sight
+712x1138 | forward | tgl-forest (8) | partial 19.82/44 px ×3 | partial 19.82/44 px ×3 | in sight
+720x441 | forward | tgl-oh (39) | partial 17.52/44 px ×3 | partial 17.52/44 px ×3 | in sight
+720x441 | forward | tgl-glotec (42) | partial 17.47/44 px ×3 | partial 17.47/44 px ×3 | in sight
+720x441 | forward | NOAA OSMC (99) | barely 1.87/14 px ×3 | barely 1.87/14 px ×3 | in sight
+720x441 | back | NASA GIBS (102) | barely 3.36/14 px ×3 | barely 3.36/14 px ×3 | in sight
+720x1000 | forward | details (4) | partial 4.33/14 px ×3 | partial 4.33/14 px ×3 | in sight
+720x1000 | forward | details (11) | hidden 0/14 px ×3 | hidden 0/14 px ×3 | in sight
+720x1280 | forward | NASA GIBS (102) | in sight | in sight | hidden 0/14 px ×3
+720x1280 | back | tgl-forest (8) | in sight | in sight | partial 19.05/44 px ×3
+distinct misses 44 {'main': 20, 'rev1': 20, 'rev2': 19}
+hidden stops:
+main [('360x640', 'Tab', 'LANCE'), ('390x844', 'Tab', 'LANCE'), ('720x1000', 'Tab', 'details')]
+rev1 [('390x780', 'Shift+Tab', 'Resource Watch'), ('720x1000', 'Tab', 'details')]
+rev2 [('390x441', 'Tab', 'NASA FIRMS'), ('390x441', 'Tab', 'NOAA GML'), ('390x441', 'Tab', 'NOAA SWPC'), ('390x441', 'Tab', 'USGS'), ('720x1280', 'Tab', 'NASA GIBS')]
+unsteady: [(('360x780', 'Tab', 3, 'tgl-firms'), 'main', 2)]
+kind varies: []
+causes Counter({'the Readings box': 176})
+two or more causes 0 covered 0
+ring on Counter({True: 176})
+ring px when hidden [3.6, 3.77, 3.92, 3.97, 4.03, 4.05, 4.08, 4.43]
+later differs 0
+edge Counter({'bottom': 131, 'top': 45})
+MATCHED
+390x757 vs 390x844 same misses: True {} {}
+390x441 vs 390x508 same misses: True {('Tab', 'tgl-oh'): 17.42, ('Tab', 'tgl-glotec'): 17.17, ('Tab', 'NSIDC'): 1.55, ('Tab', 'aisstream.io'): 1.55, ('Tab', 'EUMETSAT'): 2.55, ('Shift+Tab', 'NOAA OSMC'): 3.68} {('Tab', 'tgl-oh'): 17.3, ('Tab', 'tgl-glotec'): 17.05, ('Tab', 'NSIDC'): 1.43, ('Tab', 'aisstream.io'): 1.43, ('Tab', 'EUMETSAT'): 2.43, ('Shift+Tab', 'NOAA OSMC'): 3.69}
+320x497 vs 320x568 same misses: True {('Tab', 'tgl-firms'): 19.55, ('Tab', 'tgl-forest'): 19.45, ('Tab', 'Space-Track.org'): 0.93, ('Shift+Tab', 'NOAA OSMC'): 2.42} {('Tab', 'tgl-firms'): 19.72, ('Tab', 'tgl-forest'): 19.62, ('Tab', 'Space-Track.org'): 1.1, ('Shift+Tab', 'NOAA OSMC'): 2.42}
+720x1211 vs 720x1280 same misses: True {('Tab', 'NASA GIBS'): 0, ('Shift+Tab', 'tgl-forest'): 19.05} {('Tab', 'NASA GIBS'): 0, ('Shift+Tab', 'tgl-forest'): 19.05}
+390x1077 vs 390x1184 same misses: True {} {}
+SWEEP
+main heights 26 with a hidden stop 1 [('390x581', 1)] with any miss 17
+rev2 heights 26 with a hidden stop 3 [('390x441', 4), ('390x501', 2), ('390x941', 1)] with any miss 20
+pad20 heights 26 with a hidden stop 0 [] with any miss 0

@@ -1,0 +1,46 @@
+  split 320×568: 17 passed, 0 failed
+  split 320×568, reopened by keyboard: 1 passed, 0 failed
+  split 360×640: 17 passed, 0 failed
+  split 360×640, reopened by keyboard: 1 passed, 0 failed
+  split 360×780: 17 passed, 0 failed
+  split 360×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×441: 17 passed, 0 failed
+  split 390×441, reopened by keyboard: 1 passed, 0 failed
+  split 390×780: 17 passed, 0 failed
+  split 390×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×824: 17 passed, 0 failed
+  split 390×824, reopened by keyboard: 1 passed, 0 failed
+  split 390×844: 17 passed, 0 failed
+  split 390×844, reopened by keyboard: 1 passed, 0 failed
+  split 430×932: 17 passed, 0 failed
+  split 430×932, reopened by keyboard: 1 passed, 0 failed
+  split 539×900: 17 passed, 0 failed
+  split 539×900, reopened by keyboard: 1 passed, 0 failed
+  split 540×900: 17 passed, 0 failed
+  split 540×900, reopened by keyboard: 1 passed, 0 failed
+  split 600×960: 17 passed, 0 failed
+  split 600×960, reopened by keyboard: 1 passed, 0 failed
+  split 712×1138: 17 passed, 0 failed
+  split 712×1138, reopened by keyboard: 1 passed, 0 failed
+  split 720×441: 17 passed, 0 failed
+  split 720×441, reopened by keyboard: 1 passed, 0 failed
+  split 720×1000: 17 passed, 0 failed
+  split 720×1000, reopened by keyboard: 1 passed, 0 failed
+  split 720×1280: 17 passed, 0 failed
+  split 720×1280, reopened by keyboard: 1 passed, 0 failed
+  cross 390×440 → 390×441: 2 passed, 0 failed
+  cross 390×441 → 390×440: 2 passed, 0 failed
+  cross 539×900 → 540×900: 2 passed, 0 failed
+  cross 540×900 → 539×900: 2 passed, 0 failed
+  cross 720×1000 → 721×1000: 2 passed, 0 failed
+  cross 721×1000 → 720×1000: 2 passed, 0 failed
+  same 390×440: 1 passed, 0 failed
+  same 539×440: 1 passed, 0 failed
+  same 720×440: 1 passed, 0 failed
+  same 721×441: 1 passed, 0 failed
+  same 721×1000: 1 passed, 0 failed
+  same 768×1024: 1 passed, 0 failed
+  same 820×1180: 1 passed, 0 failed
+  same 1024×768: 1 passed, 0 failed
+  same 1366×800: 1 passed, 0 failed
+nightsky-nav split webkit: 291 passed, 0 failed

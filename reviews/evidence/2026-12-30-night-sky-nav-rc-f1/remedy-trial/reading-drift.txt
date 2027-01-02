@@ -1,0 +1,4 @@
+chromium revision 2 starts 42 on a control 11 | drift after 3 round trips: median 8 worst 5126 over 60 px 8 [30,0,80,8,0,0,31,187,0,29,0,0,33,1,0,36,0,5,0,0,0,12,4,275,35,6,47,5126,0,2,15,147,0,0,115,23,656,393,27,0,10,0]
+chromium remedy starts 42 on a control 11 | drift after 3 round trips: median 8 worst 5126 over 60 px 8 [30,0,80,8,0,0,31,187,0,29,0,0,33,1,0,36,0,5,0,0,0,12,4,275,35,6,47,5126,0,2,15,147,0,0,115,23,656,393,27,0,10,0]
+firefox revision 2 starts 42 on a control 11 | drift after 3 round trips: median 10 worst 5132 over 60 px 9 [29,0,60,10,0,0,31,188,0,30,0,0,324,2,0,37,0,5,0,0,0,13,4,275,35,6,48,5132,0,1,15,174,0,68,112,7,659,393,24,0,10,0]
+firefox remedy starts 42 on a control 11 | drift after 3 round trips: median 10 worst 5132 over 60 px 9 [29,0,60,10,0,0,31,188,0,30,0,0,324,2,0,37,0,5,0,0,0,13,4,275,35,6,48,5132,0,1,15,174,0,68,112,7,659,393,24,0,10,0]

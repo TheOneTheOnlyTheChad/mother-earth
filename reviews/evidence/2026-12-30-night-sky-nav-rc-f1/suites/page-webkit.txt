@@ -1,0 +1,9 @@
+FAIL page: notes: finished "Error: page.goBack: WebKit encountered an internal error\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n"
+  page: 3 passed, 1 failed
+  current page: 4 passed, 0 failed
+  leaving and Back: 1 passed, 0 failed
+  storage blocked: 2 passed, 0 failed
+  no script: 2 passed, 0 failed
+  high contrast: 8 passed, 0 failed
+  return: 1 passed, 0 failed
+nightsky-nav page webkit: 21 passed, 1 failed

@@ -1,0 +1,50 @@
+fault header no-compact | exit 1 | 404s | nightsky-nav header [BREAK=no-compact]: 8702 passed, 1358 failed
+fault header menu-cut-off | exit 1 | 289s | nightsky-nav header [BREAK=menu-cut-off]: 9978 passed, 107 failed
+fault header wrong-current | exit 1 | 25s | nightsky-nav header [BREAK=wrong-current]: 1040 passed, 83 failed
+fault header menu-order | exit 1 | 32s | nightsky-nav header [BREAK=menu-order]: 1039 passed, 84 failed
+fault header page-missed | exit 1 | 36s | nightsky-nav header [BREAK=page-missed]: 1038 passed, 85 failed
+fault header block-removed | exit 1 | 65s | nightsky-nav header [BREAK=block-removed]: 0 passed, 27 failed
+fault header stays-open | exit 1 | 28s | nightsky-nav header [BREAK=stays-open]: 1103 passed, 20 failed
+fault page current-reloads | exit 1 | 10s | nightsky-nav page [BREAK=current-reloads]: 16 passed, 4 failed
+fault page focus-dropped | exit 1 | 8s | nightsky-nav page [BREAK=focus-dropped]: 23 passed, 1 failed
+fault page no-return | exit 1 | 11s | nightsky-nav page [BREAK=no-return]: 19 passed, 3 failed
+fault page colour-only | exit 1 | 8s | nightsky-nav page [BREAK=colour-only]: 23 passed, 1 failed
+fault short readings-out-of-reach | exit 1 | 171s | nightsky-nav short [BREAK=readings-out-of-reach]: 284 passed, 42 failed
+fault short place-lost | exit 1 | 47s | nightsky-nav short [BREAK=place-lost]: 142 passed, 40 failed
+fault short zoom-out-jumps | exit 1 | 60s | nightsky-nav short [BREAK=zoom-out-jumps]: 44 passed, 3 failed
+fault short two-allowances | exit 1 | 106s | nightsky-nav short [BREAK=two-allowances]: 412 passed, 85 failed
+fault short under-header | exit 1 | 101s | nightsky-nav short [BREAK=under-header]: 418 passed, 79 failed
+fault short header-sticks | exit 1 | 99s | nightsky-nav short [BREAK=header-sticks]: 349 passed, 148 failed
+fault focus clipped-focus | exit 1 | 76s | nightsky-nav focus chromium [BREAK=clipped-focus]: 338 passed, 28 failed
+fault focus menu-clipped | exit 1 | 77s | nightsky-nav focus chromium [BREAK=menu-clipped]: 362 passed, 4 failed
+fault covered stays-open | exit 1 | 112s | nightsky-nav covered chromium [BREAK=stays-open]: 210 passed, 6 failed
+fault site orbital-link | exit 1 | 41s | nightsky-nav site [BREAK=orbital-link]: 82 passed, 5 failed
+fault site one-old-key | exit 1 | 34s | nightsky-nav site [BREAK=one-old-key]: 90 passed, 1 failed
+fault site night-key | exit 1 | 32s | nightsky-nav site [BREAK=night-key]: 89 passed, 2 failed
+fault site tab-gone | exit 1 | 43s | nightsky-nav site [BREAK=tab-gone]: 82 passed, 5 failed
+fault site builder-marker | exit 1 | 33s | nightsky-nav site [BREAK=builder-marker]: 87 passed, 4 failed
+fault engines chromium menu-cut-off | exit 1 | 116s | nightsky-nav chromium [BREAK=menu-cut-off]: 705 passed, 16 failed
+fault engines firefox menu-cut-off | exit 1 | 136s | nightsky-nav firefox [BREAK=menu-cut-off]: 705 passed, 16 failed
+fault engines webkit menu-cut-off | exit 1 | 116s | nightsky-nav webkit [BREAK=menu-cut-off]: 705 passed, 16 failed
+fault engines gtk menu-cut-off | exit 1 | 120s | nightsky-nav gtk [BREAK=menu-cut-off]: 699 passed, 16 failed
+fault ns-access label | exit 1 | 15s | 29 passed, 2 failed with BREAK=label
+fault ns-access colour | exit 1 | 15s | 13 passed, 18 failed with BREAK=colour
+fault engines chromium place-lost | exit 1 | 116s | nightsky-nav chromium [BREAK=place-lost]: 705 passed, 16 failed
+fault engines firefox place-lost | exit 1 | 128s | nightsky-nav firefox [BREAK=place-lost]: 705 passed, 16 failed
+fault engines webkit place-lost | exit 1 | 112s | nightsky-nav webkit [BREAK=place-lost]: 705 passed, 16 failed
+fault engines gtk place-lost | exit 1 | 108s | nightsky-nav gtk [BREAK=place-lost]: 699 passed, 16 failed
+fault page firefox current-reloads | exit 1 | 15s | nightsky-nav page firefox [BREAK=current-reloads]: 16 passed, 4 failed
+fault page firefox focus-dropped | exit 1 | 14s | nightsky-nav page firefox [BREAK=focus-dropped]: 23 passed, 1 failed
+fault page firefox no-return | exit 1 | 17s | nightsky-nav page firefox [BREAK=no-return]: 19 passed, 3 failed
+fault page firefox colour-only | exit 1 | 13s | nightsky-nav page firefox [BREAK=colour-only]: 23 passed, 1 failed
+
+39 faults; caught (exit 1 with failed checks): 39
+
+Not counted: these runs crashed at start, from a bug in the runner script (a loop variable was overwritten). They were run again and appear above.
+nav covered 0 | exit 1 | 1s | 
+nav covered 0 | exit 1 | 0s | 
+nav covered 0 | exit 1 | 0s | 
+fault engines 1 place-lost | exit 2 | 2s | 
+fault engines 1 place-lost | exit 2 | 2s | 
+fault engines 1 place-lost | exit 2 | 2s | 
+fault engines 1 place-lost | exit 2 | 2s | 

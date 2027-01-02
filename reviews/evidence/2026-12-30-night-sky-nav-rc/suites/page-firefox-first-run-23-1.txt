@@ -1,0 +1,17 @@
+FAIL page: four requests after the page, none to another site ["http://127.0.0.1:46017/night-sky.html","http://127.0.0.1:46017/night-sky.css?v=202612291230","http://127.0.0.1:46017/night-sky.js?v=202612291230","http://127.0.0.1:46017/assets/brand/me-mark-small.svg","http://127.0.0.1:46017/assets/night-sky/investigation.json?v=202612291230","http://127.0.0.1:46017/assets/brand/me-mark-small.svg"]
+  leaving by a tab: half-typed text also kept
+  leaving by the Menu: half-typed text also kept
+  leaving by "Back to Earth now": half-typed text also kept
+  leaving by "How this page is sourced": half-typed text also kept
+  page: 1 passed, 1 failed
+  current page: 4 passed, 0 failed
+  leaving by a tab: 1 passed, 0 failed
+  leaving by the Menu: 1 passed, 0 failed
+  leaving by "Back to Earth now": 1 passed, 0 failed
+  leaving by "How this page is sourced": 1 passed, 0 failed
+  leaving and Back: 1 passed, 0 failed
+  storage blocked: 2 passed, 0 failed
+  no script: 2 passed, 0 failed
+  high contrast: 8 passed, 0 failed
+  return: 1 passed, 0 failed
+nightsky-nav page firefox: 23 passed, 1 failed

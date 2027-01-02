@@ -103,6 +103,8 @@ async function pickCell(page, lat = -32, lng = 18) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const c = await page.evaluate(([a, b]) => ME.screenAt(a, b, 0.006), [lat, lng]);
     if (!c) return false;
+    // a short, narrow window scrolls as one page (Night sky navigation, 30 Dec 2026), so a control lower down can leave the globe off screen: bring the point into view first, as a reader would
+    await page.evaluate(y => { const at = document.getElementById('globe').getBoundingClientRect().y + y; if (at < 0 || at > innerHeight) scrollBy(0, at - innerHeight / 2); }, c.y);
     const box = await page.locator('#globe').boundingBox();
     await page.mouse.click(box.x + c.x, box.y + c.y);
     await page.waitForTimeout(400);

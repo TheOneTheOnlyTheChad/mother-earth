@@ -1,0 +1,45 @@
+
+today
+320x256   {globe:78,window:34,reading:34/222,switch:false,focusHidden:0,sheet:handle covered,key:18,layers:true,nav:true,wide:false}
+360x330   {globe:113,window:73,reading:73/222,switch:true,focusHidden:0,sheet:true,key:39,layers:true,nav:true,wide:false}
+640x400   {globe:147,window:109,reading:109/206,switch:true,focusHidden:0,sheet:true,key:73,layers:true,nav:true,wide:false}
+667x375   {globe:135,window:96,reading:96/206,switch:true,focusHidden:0,sheet:true,key:61,layers:true,nav:true,wide:false}
+700x440   {globe:166,window:130,reading:130/206,switch:true,focusHidden:0,sheet:true,key:92,layers:true,nav:true,wide:false}
+700x441   {globe:167,window:130,reading:130/206,switch:true,focusHidden:0,sheet:true,key:93,layers:true,nav:true,wide:false}
+320x440   {globe:166,window:130,reading:130/222,switch:true,focusHidden:0,sheet:true,key:92,layers:true,nav:true,wide:false}
+320x441   {globe:167,window:130,reading:130/222,switch:true,focusHidden:0,sheet:true,key:93,layers:true,nav:true,wide:false}
+320x568   {globe:228,window:196,reading:196/222,switch:true,focusHidden:0,sheet:true,key:154,layers:true,nav:true,wide:false}
+390x664   {globe:274,window:246,reading:206/206,switch:true,focusHidden:0,sheet:true,key:200,layers:true,nav:true,wide:false}
+390x844   {globe:360,window:340,reading:206/206,switch:true,focusHidden:0,sheet:true,key:286,layers:true,nav:true,wide:false}
+844x390   {globe:320,window:null,reading:257/257,switch:true,focusHidden:0,layers:true,nav:true,wide:false}
+768x1024  {globe:573,window:null,reading:257/257,switch:true,focusHidden:0,layers:true,nav:true,wide:false}
+
+rev1
+320x256   {globe:56,window:10,reading:30/222,switch:false,focusHidden:0,sheet:handle covered,key:18,layers:true,nav:true,wide:false}
+360x330   {globe:91,window:49,reading:49/222,switch:true,focusHidden:0,sheet:true,key:18,layers:true,nav:true,wide:false}
+640x400   {globe:147,window:109,reading:109/206,switch:true,focusHidden:0,sheet:true,key:73,layers:true,nav:true,wide:false}
+667x375   {globe:135,window:96,reading:96/206,switch:true,focusHidden:0,sheet:true,key:61,layers:true,nav:true,wide:false}
+700x440   {globe:166,window:130,reading:130/206,switch:true,focusHidden:0,sheet:true,key:92,layers:true,nav:true,wide:false}
+700x441   {globe:167,window:130,reading:130/206,switch:true,focusHidden:0,sheet:true,key:93,layers:true,nav:true,wide:false}
+320x440   {globe:144,window:106,reading:106/222,switch:true,focusHidden:0,sheet:true,key:70,layers:true,nav:true,wide:false}
+320x441   {globe:144,window:107,reading:107/222,switch:true,focusHidden:0,sheet:true,key:70,layers:true,nav:true,wide:false}
+320x568   {globe:205,window:173,reading:173/222,switch:true,focusHidden:0,sheet:true,key:131,layers:true,nav:true,wide:false}
+390x664   {globe:252,window:222,reading:206/206,switch:true,focusHidden:0,sheet:true,key:178,layers:true,nav:true,wide:false}
+390x844   {globe:338,window:316,reading:206/206,switch:true,focusHidden:0,sheet:true,key:264,layers:true,nav:true,wide:false}
+844x390   {globe:320,window:null,reading:257/257,switch:true,focusHidden:0,layers:true,nav:true,wide:false}
+768x1024  {globe:573,window:null,reading:257/257,switch:true,focusHidden:0,layers:true,nav:true,wide:false}
+
+rev2
+320x256   {globe:441,window:0,reading:222/222,switch:true,focusHidden:0,sheet:true,key:54,layers:true,nav:true,wide:false}
+360x330   {globe:419,window:0,reading:222/222,switch:true,focusHidden:0,sheet:true,key:128,layers:true,nav:true,wide:false}
+640x400   {globe:352,window:0,reading:206/206,switch:true,focusHidden:0,sheet:true,key:244,layers:true,nav:true,wide:false}
+667x375   {globe:352,window:0,reading:206/206,switch:true,focusHidden:0,sheet:true,key:219,layers:true,nav:true,wide:false}
+700x440   {globe:380,window:0,reading:206/206,switch:true,focusHidden:0,sheet:true,key:234,layers:true,nav:true,wide:false}
+700x441   {globe:167,window:130,reading:130/206,switch:true,focusHidden:0,sheet:true,key:93,layers:true,nav:true,wide:false}
+320x440   {globe:441,window:0,reading:222/222,switch:true,focusHidden:0,sheet:true,key:238,layers:true,nav:true,wide:false}
+320x441   {globe:144,window:107,reading:107/222,switch:true,focusHidden:0,sheet:true,key:70,layers:true,nav:true,wide:false}
+320x568   {globe:205,window:173,reading:173/222,switch:true,focusHidden:0,sheet:true,key:131,layers:true,nav:true,wide:false}
+390x664   {globe:252,window:222,reading:206/206,switch:true,focusHidden:0,sheet:true,key:178,layers:true,nav:true,wide:false}
+390x844   {globe:338,window:316,reading:206/206,switch:true,focusHidden:0,sheet:true,key:264,layers:true,nav:true,wide:false}
+844x390   {globe:320,window:null,reading:257/257,switch:true,focusHidden:0,layers:true,nav:true,wide:false}
+768x1024  {globe:573,window:null,reading:257/257,switch:true,focusHidden:0,layers:true,nav:true,wide:false}

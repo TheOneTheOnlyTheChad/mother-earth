@@ -1,0 +1,49 @@
+  this checkout, no cache header, load 1
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · night-sky.js?v=202612291230 · me-mark-small.svg · investigation.json?v=202612291230
+  this checkout, no cache header, load 2
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+  this checkout, no cache header, load 3
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+  this checkout, max-age=600, load 1
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+  this checkout, max-age=600, load 2
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · night-sky.js?v=202612291230 · me-mark-small.svg · investigation.json?v=202612291230
+  this checkout, max-age=600, load 3
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+  the other checkout, no cache header, load 1
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · night-sky.js?v=202612291230 · me-mark-small.svg · investigation.json?v=202612291230
+  the other checkout, no cache header, load 2
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+  the other checkout, no cache header, load 3
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+  the other checkout, max-age=600, load 1
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · night-sky.js?v=202612291230 · me-mark-small.svg · investigation.json?v=202612291230
+  the other checkout, max-age=600, load 2
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+  the other checkout, max-age=600, load 3
+    reported 5: night-sky.html · night-sky.css?v=202612291230 · me-mark-small.svg · night-sky.js?v=202612291230 · investigation.json?v=202612291230
+    reached the server 5: night-sky.html · night-sky.css?v=202612291230 · night-sky.js?v=202612291230 · me-mark-small.svg · investigation.json?v=202612291230
+  this checkout, no cache header, load 1: 3 passed, 0 failed
+  this checkout, no cache header, load 2: 3 passed, 0 failed
+  this checkout, no cache header, load 3: 3 passed, 0 failed
+  this checkout, max-age=600, load 1: 3 passed, 0 failed
+  this checkout, max-age=600, load 2: 3 passed, 0 failed
+  this checkout, max-age=600, load 3: 3 passed, 0 failed
+  the other checkout, no cache header, load 1: 3 passed, 0 failed
+  the other checkout, no cache header, load 2: 3 passed, 0 failed
+  the other checkout, no cache header, load 3: 3 passed, 0 failed
+  the other checkout, max-age=600, load 1: 3 passed, 0 failed
+  the other checkout, max-age=600, load 2: 3 passed, 0 failed
+  the other checkout, max-age=600, load 3: 3 passed, 0 failed
+nightsky-nav requests chromium: 36 passed, 0 failed

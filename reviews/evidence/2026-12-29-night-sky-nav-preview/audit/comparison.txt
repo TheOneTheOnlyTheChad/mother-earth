@@ -1,0 +1,67 @@
+ok    main: every case present once and finished: 51 completed, 3 N/A
+ok    preview: every case present once and finished: 54 completed, 0 N/A
+ok    refused: the baseline cut short after 25 cases (the run did not finish, and 30 more)
+ok    refused: the same, even if it says it finished (missing: night-sky 1280x800 menu, and 29 more)
+ok    refused: a case twice (twice: index 390x844 menu, and 1 more)
+ok    refused: a missing Menu button on the preview (error: timeline 390x844 menu: no Menu button, and 1 more)
+ok    refused: an N/A on the preview (N/A not allowed: timeline 390x844 menu, and 1 more)
+ok    no kind of finding on the preview that main does not have
+ok    preview: all 25 size findings are only with the Menu open, and only the Menu covers them
+ok    preview: each one takes its own press over its whole area once the Menu is shut
+ok    both trees: with the Menu shut the same audit has no size finding on any page or size
+
+case | main | preview
+index 1280x800 | color-contrast×2; landmark-one-main×1; region×3 | color-contrast×2; landmark-one-main×1; region×3
+index 1280x800 menu | color-contrast×2; landmark-one-main×1; region×3 | color-contrast×1; landmark-one-main×1; region×3   <- differs
+index 390x844 | region×3 | landmark-one-main×1; region×3   <- differs
+index 390x844 menu | region×3; target-size×4 | landmark-one-main×1; region×3; target-size×2   <- differs
+index 320x256 | landmark-one-main×1; region×3 | landmark-one-main×1; region×3
+index 320x256 menu | landmark-one-main×1; region×3; target-size×5 | landmark-one-main×1; region×3   <- differs
+timeline 390x844 menu | target-size×4 | target-size×2   <- differs
+timeline 320x256 menu | target-size×5 | none   <- differs
+moon 390x844 menu | target-size×4 | target-size×2   <- differs
+moon 320x256 menu | target-size×5 | none   <- differs
+sun 1280x800 menu | none | target-size×1   <- differs
+sun 390x844 menu | target-size×4 | target-size×2   <- differs
+sun 320x256 menu | target-size×5 | none   <- differs
+night-sky 1280x800 menu | N/A | none   <- differs
+night-sky 390x844 menu | N/A | target-size×2   <- differs
+night-sky 320x256 menu | N/A | none   <- differs
+tides 390x844 menu | target-size×4 | target-size×2   <- differs
+tides 320x256 menu | target-size×5 | none   <- differs
+animals 390x844 menu | target-size×4 | target-size×2   <- differs
+animals 320x256 menu | target-size×5 | none   <- differs
+signals 1280x800 menu | target-size×3 | target-size×3
+signals 390x844 menu | target-size×4 | target-size×2   <- differs
+signals 320x256 menu | target-size×5 | none   <- differs
+sources 390x844 menu | target-size×7 | target-size×5   <- differs
+sources 320x256 menu | target-size×6 | none   <- differs
+
+preview, each element flagged for size: case | element | size | free with the Menu open | free once shut
+index 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+index 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+timeline 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+timeline 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+moon 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+moon 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+sun 1280x800 menu | a[href$="#measured"] "What Parker measuredMeasured22–27 Dec 20" | 232×89 | 12% | 100%
+sun 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+sun 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+night-sky 390x844 menu | .tabs > a[href$="moon.html"] "Moon" | 86.9×44 | 5% | 100%
+night-sky 390x844 menu | .tabs > a[href$="sun.html"] "Sun" | 83.7×44 | 5% | 100%
+tides 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+tides 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+animals 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+animals 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+signals 1280x800 menu | a[data-s="schumann"] "8Schumann resonancesObservedRecords · Fe" | 232×83.3 | 5% | 100%
+signals 1280x800 menu | a[data-s="magnetic"] "9Magnetic fieldObservedRecord · 10–12 Ma" | 232×70.1 | 5% | 100%
+signals 1280x800 menu | a[data-s="ionosphere"] "9IonosphereObservedIonogram · 2 May 2024" | 232×147.6 | 5% | 100%
+signals 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+signals 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+sources 390x844 menu | a[data-view="moon"] "Moon" | 88.3×44 | 5% | 100%
+sources 390x844 menu | a[data-view="sun"] "Sun" | 87×44 | 5% | 100%
+sources 390x844 menu | a[href$="#comparisons"] "Comparisons" | 92.4×23.1 | 2% | 100%
+sources 390x844 menu | a[href$="#moontemp"] "Moon temperature" | 134.4×23.1 | 90% | 100%
+sources 390x844 menu | a[href$="#moonlroc"] "Moon detailed site" | 151.2×23.1 | 25% | 100%
+
+all checks passed

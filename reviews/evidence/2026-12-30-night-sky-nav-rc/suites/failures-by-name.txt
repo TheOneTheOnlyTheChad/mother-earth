@@ -1,0 +1,92 @@
+Failure lines matched by name, 30 Dec 2026. Numbers of three or more digits and decimals are masked (#) so a moved measurement is not read as a new failure.
+
+## _af: main 1 failure lines, candidate 1
+  both:      FAIL 13f Earth now carries no journey card, switch, chooser, replay bar, Key entry or Layers row, loads no Animals script, and the old link opens nothing; its Layers list has 17 rows, one of them "Organic-soil emissions (modelled)
+## _sn: main 0 failure lines, candidate 792
+  cand only: FAIL fallback animals.html #: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+  cand only: FAIL fallback animals.html #: header height #
+  cand only: FAIL fallback animals.html #: header height 94
+  cand only: FAIL fallback animals.html #: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+  cand only: FAIL fallback index.html #: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+  cand only: FAIL fallback index.html #: header height #
+  cand only: FAIL fallback index.html #: header height 94
+  cand only: FAIL fallback index.html #: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+  cand only: FAIL fallback moon.html #: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+  cand only: FAIL fallback moon.html #: header height #
+  cand only: FAIL fallback moon.html #: header height 94
+  cand only: FAIL fallback moon.html #: seven tabs in order, Signals last "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html"
+  cand only: FAIL fallback signals.html #: Menu lists eight items, Signals seventh "index.html,timeline.html,moon.html,sun.html,night-sky.html,tides.html,animals.html,signals.html,sources.html"
+  cand only: FAIL fallback signals.html #: header height #
+  cand only: and 50 more names
+## animals-census-ui: main 2 failure lines, candidate 2
+  both:      FAIL 2a 22 charts in the file's own order, each a button named by its colony, with its summary in words
+  both:      FAIL suite error: page.click: Timeout #ms exceeded.
+## animals-context-ui: main 2 failure lines, candidate 2
+  both:      FAIL 1a the context file is not requested while the block is off screen, and is requested once it comes on screen
+  both:      FAIL crashed: locator.scrollIntoViewIfNeeded: Timeout #ms exceeded.
+## animals-corridor-ui: main 4 failure lines, candidate 4
+  both:      FAIL 1b K11, K12 the card shows, without opening anything and from the manifest: the three legend lines, the omission notice, "Unshaded does not mean unused", the plain method sentence, the sample and "not a navigation…" line
+  both:      FAIL 1c K12 when the source file is nested, the card says Medium contains High; the datum sentence is in the page word for word
+  both:      FAIL 1d release: the card says a dated product, not current; the record calls it a dated archive item; neither the card, the legend nor the record says private preview
+  both:      FAIL suite error: page.click: Timeout #ms exceeded.
+## animals-viewer: main 1 failure lines, candidate 3
+  main only: FAIL A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html, app.js, assets/night-sky/investigation.json, index.html, moon-tiles.css, moon.html, night-sky.css, night-sky.html, night-sky.js,
+  cand only: FAIL A13L lazy arrival: context requested during the forward pass (0), its controls absent then; backward pass complete with every forward control, all header links and 5 added controls (23/28)
+  cand only: FAIL A22 caps: animals-viewer.js # <= #, animals-viewer.css # <= #, animals.html +# <= #
+  cand only: FAIL A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html, app.js, assets/night-sky/investigation.json, index.html, moon-tiles.css, moon.html, night-sky.css, night-sky.html, night-sky.js,
+## buoy-temp-ui: main 1 failure lines, candidate 1
+  both:      FAIL harness error: Error: ENOENT: no such file or directory, open '/tmp/claude-0/-home-claude/#-b#-51bb-86c4-#cd7b98c69/scratchpad/buoy-closeup.png'
+## drifters-ui: main 1 failure lines, candidate 1
+  both:      FAIL 1 always-on layers rendered
+## kept-ui: main 3 failure lines, candidate 3
+  both:      FAIL World View on → off: retained range kept, "collection is off now — retained history is not deleted"
+  both:      FAIL World View on: "collecting; retained since #-11-06"
+  both:      FAIL World View → unreadable: "could not be read just now", never "no history"
+## me013-ux-tidy: main 1 failure lines, candidate 10
+  both:      FAIL T1a served files changed against main: exactly the five
+  cand only: FAIL T1b byte deltas within allowances
+  cand only: FAIL T1c animals.html differs from main only by the named edit
+  cand only: FAIL T1c signals.html differs from main only by the named edit
+  cand only: FAIL T1c sun.html differs from main only by the named edit
+  cand only: FAIL T1d moon.html differs only by the label, the shared key and the stylesheet fingerprint (script fingerprint unchanged)
+  cand only: FAIL T5a # apollo11: layout identical to main
+  cand only: FAIL T5a # crater: layout identical to main
+  cand only: FAIL T5a # lro: layout identical to main
+  cand only: FAIL T5a # picture: layout identical to main
+## mobile-pass: main 0 failure lines, candidate 1
+  cand only: FAIL #x#: everything on, Readings open, covers <= 8% of the disc
+## oceanheat-ui: main 1 failure lines, candidate 1
+  both:      FAIL setup: OH_SNAPSHOT_DIR unset or missing: undefined
+## search-ui: main 4 failure lines, candidate 4
+  both:      FAIL a switched-off layer's rows say the layer is off and what choosing does
+  both:      FAIL once on, the rows drop the "layer off" line
+  both:      FAIL other layers' rows carry no such line
+  both:      FAIL …and says that it switched the layer on
+## sky-moon-texture-ui: main 3 failure lines, candidate 3
+  both:      FAIL 8b Back: renderer texture count returns to its value before entry
+  both:      FAIL 8c four more entries and exits: texture count back to baseline, object URLs balanced
+  both:      FAILED # passed, 2 failed
+## smoke-fixes: main 2 failure lines, candidate 2
+  both:      FAIL 0 run lane: the SERVED index starts with the core layers on (python3 phase1/serve-core-on.py)
+  both:      FAIL harness: wrong server for this suite. Stop the plain file server and run, from the repo root: python3 phase1/serve-core-on.py
+## terminator-behaviour: main 0 failure lines, candidate 2
+  cand only: FAIL picking still works while rotating with the overlay on
+  cand only: FAIL the globe is untouched: picking still works
+## terminator-ui: main 1 failure lines, candidate 1
+  both:      FAIL a record point survives the shading
+## tides-ui: main 0 failure lines, candidate 1
+  cand only: FAIL T1a besides new files, this branch changes only the navigation files (headers, stylesheet, the suites that count tabs)
+## tides-viewer: main 1 failure lines, candidate 3
+  both:      FAIL A17 tides.js, tides-model.js, tides.css, style.css, pictures, SOURCE.json, sources.html, REGISTER.md byte-identical to main
+  cand only: FAIL A14 model line, lede, "How this works", "Sources and method" (picture dates and credits), dedication and header identical to released; dedication last in <main>; no clock
+  cand only: FAIL A17 tides.html differs from main only by the bootstrap; growth ≤ 1,# B #
+## timeline-mixed-assets: main 1 failure lines, candidate 1
+  both:      FAIL mixed #: new page + new script + OLD stylesheet: axis off:stylesheet; overflow true; list cards 5; a card opens true; page errors 0
+## timeline-travel-ui: main 1 failure lines, candidate 0
+  main only: FAIL K # with WCAG text spacing: no page overflow, no clipped control or band label
+## timeline-ui: main 7 failure lines, candidate 7
+  both:      FAIL layout #: panel and card both fully visible, side by side
+  both:      FAIL layout #: tablet panel width min(#px, 50vw) #
+  both:      FAIL requests: no fetch of data on the Timeline page
+## ux-round1: main 1 failure lines, candidate 1
+  both:      FAIL core layers still on by default

@@ -1,0 +1,11 @@
+const { chromium } = require('/opt/npm-tools/node_modules/playwright'); const fs=require('fs'),path=require('path'),http=require('http');
+const ROOT='/home/claude/mother-earth';
+const F='/home/claude/spike/node_modules/@fontsource/';
+const face=(fam,dir,w)=>`@font-face{font-family:"${fam}";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`${F}${dir}/files/${dir}-latin-${w}-normal.woff2`).toString('base64')}) format("woff2")}`;
+const CSS=[face('IBM Plex Mono','ibm-plex-mono',400),face('IBM Plex Mono','ibm-plex-mono',500),face('Barlow Condensed','barlow-condensed',500),face('Barlow Condensed','barlow-condensed',600),face('Barlow Condensed','barlow-condensed',700)].join('');
+const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};
+const TAB='    <a href="night-sky.html" data-view="nightsky">Night sky</a>\n', MI='      <li role="none"><a role="menuitem" href="night-sky.html" data-page="nightsky">Night sky</a></li>\n';
+function add8(h){ return h.replace(/(\n\s*<a href="sun\.html" data-view="sun"[^\n]*\n)/,(m)=>m+TAB).replace(/(\n\s*<li role="none"><a role="menuitem" href="sun\.html"[^\n]*\n)/,(m)=>m+MI); }
+function serve(opt){ return new Promise(res=>{ const s=http.createServer((q,r)=>{ const p=decodeURIComponent(q.url.split('?')[0]).slice(1)||'index.html'; const f=path.join(ROOT,p); if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();} let b=fs.readFileSync(f); if(opt.eight&&p==='night-sky.html') b=require('./ns.cjs').page; else if(opt.eight&&p.endsWith('.html')) b=add8(b.toString()); if(p==='style.css'&&opt.css) b=b.toString()+opt.css; r.writeHead(200,{'content-type':T[path.extname(p)]||'application/octet-stream'}); r.end(b); }); s.listen(0,'127.0.0.1',()=>res({s,base:`http://127.0.0.1:${s.address().port}/`})); }); }
+async function route(p,fonts){ await p.route(/fonts\.googleapis/,r=>fonts==='real'?r.fulfill({contentType:'text/css',body:CSS}):r.abort()); await p.route(/workers\.dev|unpkg|gibs|jsdelivr|eumetsat|fonts\.gstatic/,r=>r.abort()); }
+module.exports={chromium,serve,route,CSS,ROOT,add8};

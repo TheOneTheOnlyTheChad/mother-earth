@@ -1,0 +1,22 @@
+globe.gl — page loads @2.45.0, test serves @2.45.0 (expected 2.45.0)
+   [timing] page loaded: +1.4s
+   [timing] cadence+toggles done: +10.1s
+   [timing] page loaded: +11.6s
+   [timing] ordinary-cadence (real timers) done: +78.2s
+   [timing] page loaded: +79.4s
+   [timing] rotating-globe done: +82.0s
+   [timing] page loaded: +83.3s
+   [timing] no-webgl done: +83.9s
+   [timing] page loaded: +85.1s
+   [timing] failed-harvest done: +86.5s
+   [timing] page loaded: +87.8s
+   [timing] phone done: +89.1s
+
+47 passed, 0 failed
+
+Three limits — different kinds of statement, reported SEPARATELY and never summed:
+  measured agreement : solar position vs astronomy-engine ... within 0.0124°
+  quantisation bound : 1024x512 texture ..................... ~0.35° per pixel
+  drift bound        : up to one minute between repaints .... up to 0.25° of rotation
+  Only the first is a measurement. Summing them would assert a combined bound nobody measured.
+  Separately: the geometric boundary is ~0.83° from an observed sunrise (refraction + solar disc).

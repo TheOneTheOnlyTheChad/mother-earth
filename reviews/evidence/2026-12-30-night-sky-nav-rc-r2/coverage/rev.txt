@@ -1,0 +1,31 @@
+# window | state | mobile-pass measure % | with Layers button and hint % | globe x,y,w,h | radius | Readings px | boxes x,y,w,h
+360x640 | as it opens | 0 | 10.1 | 0,140,360,255 | 75 | 245 | imgdate 12,152,130,38 · key-btn 200,152,148,44 · layers-btn 199,204,149,44 · bare-hint 79,356,203,31
+360x640 | every layer in the scenario | 27.2 | 31.3 | 0,140,360,255 | 75 | 245 | imgdate 12,152,130,38 · key-btn 200,152,148,44 · layers-btn 222,204,126,44 · ps-plastic 96,294,168,40 · ps-night 61,338,237,23 · ps-orb 15,364,330,23
+360x640 | the same, Readings shut | 0.8 | 0.9 | 0,140,360,452 | 132 | 48 | imgdate 12,152,130,38 · key-btn 200,152,148,44 · layers-btn 222,204,126,44 · ps-plastic 96,491,168,40 · ps-night 61,535,237,23 · ps-orb 15,561,330,23
+360x780 | as it opens | 0 | 4.8 | 0,140,360,326 | 95 | 314 | imgdate 12,152,130,38 · key-btn 200,152,148,44 · layers-btn 199,204,149,44 · bare-hint 79,427,203,31
+360x780 | every layer in the scenario | 11.9 | 13.9 | 0,140,360,326 | 95 | 314 | imgdate 12,152,130,38 · key-btn 200,152,148,44 · layers-btn 222,204,126,44 · ps-plastic 96,365,168,40 · ps-night 61,409,237,23 · ps-orb 15,436,330,23
+360x780 | the same, Readings shut | 0 | 0 | 0,140,360,592 | 173 | 48 | imgdate 12,152,130,38 · key-btn 200,152,148,44 · layers-btn 222,204,126,44 · ps-plastic 96,631,168,40 · ps-night 61,675,237,23 · ps-orb 15,701,330,23
+390x780 | as it opens | 0 | 3 | 0,140,390,326 | 95 | 314 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 229,204,149,44 · bare-hint 94,427,203,31
+390x780 | every layer in the scenario | 11.9 | 12.6 | 0,140,390,326 | 95 | 314 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,365,168,40 · ps-night 76,409,237,23 · ps-orb 30,436,330,23
+390x780 | the same, Readings shut | 0 | 0 | 0,140,390,592 | 173 | 48 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,631,168,40 · ps-night 76,675,237,23 · ps-orb 30,701,330,23
+390x804 | as it opens | 0 | 2.5 | 0,140,390,339 | 99 | 325 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 229,204,149,44 · bare-hint 94,439,203,31
+390x804 | every layer in the scenario | 10.2 | 10.8 | 0,140,390,339 | 99 | 325 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,377,168,40 · ps-night 76,421,237,23 · ps-orb 30,448,330,23
+390x804 | the same, Readings shut | 0 | 0 | 0,140,390,616 | 180 | 48 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,655,168,40 · ps-night 76,699,237,23 · ps-orb 30,725,330,23
+390x824 | as it opens | 0 | 2.2 | 0,140,390,349 | 102 | 335 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 229,204,149,44 · bare-hint 94,449,203,31
+390x824 | every layer in the scenario | 8.9 | 9.4 | 0,140,390,349 | 102 | 335 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,387,168,40 · ps-night 76,431,237,23 · ps-orb 30,458,330,23
+390x824 | the same, Readings shut | 0 | 0 | 0,140,390,636 | 186 | 48 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,675,168,40 · ps-night 76,719,237,23 · ps-orb 30,745,330,23
+390x844 | as it opens | 0 | 1.9 | 0,140,390,359 | 105 | 345 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 229,204,149,44 · bare-hint 94,460,203,31
+390x844 | every layer in the scenario | 7.8 | 8.2 | 0,140,390,359 | 105 | 345 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,398,168,40 · ps-night 76,442,237,23 · ps-orb 30,468,330,23
+390x844 | the same, Readings shut | 0 | 0 | 0,140,390,656 | 192 | 48 | imgdate 12,152,130,38 · key-btn 230,152,148,44 · layers-btn 252,204,126,44 · ps-plastic 111,695,168,40 · ps-night 76,739,237,23 · ps-orb 30,765,330,23
+430x912 | as it opens | 0 | 0.3 | 0,140,430,394 | 115 | 378 | imgdate 12,152,130,38 · key-btn 270,152,148,44 · layers-btn 269,204,149,44 · bare-hint 114,494,203,31
+430x912 | every layer in the scenario | 3.9 | 3.9 | 0,140,430,394 | 115 | 378 | imgdate 12,152,130,38 · key-btn 270,152,148,44 · layers-btn 292,204,126,44 · ps-plastic 131,432,168,40 · ps-night 96,476,237,23 · ps-orb 50,503,330,23
+430x912 | the same, Readings shut | 0 | 0 | 0,140,430,724 | 212 | 48 | imgdate 12,152,130,38 · key-btn 270,152,148,44 · layers-btn 292,204,126,44 · ps-plastic 131,763,168,40 · ps-night 96,807,237,23 · ps-orb 50,833,330,23
+430x932 | as it opens | 0 | 0.2 | 0,140,430,404 | 118 | 388 | imgdate 12,152,130,38 · key-btn 270,152,148,44 · layers-btn 269,204,149,44 · bare-hint 114,505,203,31
+430x932 | every layer in the scenario | 3.2 | 3.2 | 0,140,430,404 | 118 | 388 | imgdate 12,152,130,38 · key-btn 270,152,148,44 · layers-btn 292,204,126,44 · ps-plastic 131,443,168,40 · ps-night 96,487,237,23 · ps-orb 50,513,330,23
+430x932 | the same, Readings shut | 0 | 0 | 0,140,430,744 | 218 | 48 | imgdate 12,152,130,38 · key-btn 270,152,148,44 · layers-btn 292,204,126,44 · ps-plastic 131,783,168,40 · ps-night 96,827,237,23 · ps-orb 50,853,330,23
+600x960 | as it opens | 0 | 0 | 0,94,600,442 | 129 | 424 | imgdate 12,106,130,38 · key-btn 440,106,148,44 · layers-btn 439,158,149,44 · bare-hint 199,496,203,31
+600x960 | every layer in the scenario | 0 | 0 | 0,94,600,442 | 129 | 424 | imgdate 12,106,130,38 · key-btn 440,106,148,44 · layers-btn 462,158,126,44 · ps-plastic 95,461,168,40 · ps-night 267,478,237,23 · ps-orb 135,505,330,23
+600x960 | the same, Readings shut | 0 | 0 | 0,94,600,818 | 239 | 48 | imgdate 12,106,130,38 · key-btn 440,106,148,44 · layers-btn 462,158,126,44 · ps-plastic 95,837,168,40 · ps-night 267,855,237,23 · ps-orb 135,881,330,23
+712x1138 | as it opens | 0 | 0 | 0,94,712,532 | 156 | 512 | imgdate 12,106,130,38 · key-btn 552,106,148,44 · layers-btn 551,158,149,44 · bare-hint 255,587,203,31
+712x1138 | every layer in the scenario | 0 | 0 | 0,94,712,532 | 156 | 512 | imgdate 12,106,130,38 · key-btn 552,106,148,44 · layers-btn 574,158,126,44 · ps-plastic 151,552,168,40 · ps-night 323,569,237,23 · ps-orb 191,596,330,23
+712x1138 | the same, Readings shut | 0 | 0 | 0,94,712,996 | 291 | 48 | imgdate 12,106,130,38 · key-btn 552,106,148,44 · layers-btn 574,158,126,44 · ps-plastic 151,1015,168,40 · ps-night 323,1033,237,23 · ps-orb 191,1059,330,23

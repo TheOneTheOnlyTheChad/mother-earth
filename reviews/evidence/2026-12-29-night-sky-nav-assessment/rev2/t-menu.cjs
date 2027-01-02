@@ -1,0 +1,24 @@
+// The open Menu on short and ordinary screens, all nine pages: today, rev 1, rev 2. Desktop Chromium with emulated touch.
+const {chromium,route}=require('./lib.cjs'),{serve,PAGES}=require('./srv.cjs');
+const S=[[320,256],[360,330],[640,400],[667,375],[700,440],[844,390],[1366,400],[390,844],[768,1024],[1366,768]];
+(async()=>{const b=await chromium.launch();const sum={};
+for(const mode of (process.argv[2]||'today,rev1,rev2').split(',')){const {s,base}=await serve(mode);for(const f of PAGES)for(const [w,h] of S){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true}),p=await c.newPage();await route(p,'fallback');const k=mode+' '+w+'x'+h,R=(n,v)=>{const o=((sum[k]??={})[n]??=[0,0,[]]);o[1]++;if(v)o[0]++;else o[2].push(f);};
+ await p.goto(base+f+'.html',{waitUntil:'load'});await p.waitForTimeout(150);if(!await p.locator('#menu-btn').count()){R('has Menu',false);await c.close();continue;}R('has Menu',true);
+ await p.evaluate(()=>{window.__g=0;const g=document.querySelector('#globe');if(g)for(const t of ['pointerdown','touchstart','wheel'])g.addEventListener(t,()=>window.__g++,true);});
+ const last=()=>p.evaluate(()=>{const a=[...document.querySelectorAll('#menu-list a')].at(-1),r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return r.top>=-.5&&r.bottom<=innerHeight+.5&&a.contains(document.elementFromPoint(x,y));});
+ const open=()=>p.evaluate(()=>document.querySelector('#menu-list').classList.contains('open')), st=()=>p.evaluate(()=>[document.querySelector('#menu-list').classList.contains('open'),document.querySelector('#menu-btn').getAttribute('aria-expanded'),document.activeElement.id]);
+ await p.click('#menu-btn');const y0=await p.evaluate(()=>scrollY);
+ // touch: drag up inside the list
+ const box=await p.evaluate(()=>{const r=document.querySelector('#menu-list').getBoundingClientRect();return{x:r.left+r.width/2,t:r.top,b:Math.min(r.bottom,innerHeight)}});const cdp=await c.newCDPSession(p);for(let n=0;n<4&&!await last();n++){const from=box.b-12,to=box.t+12;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x,y:from}]});for(let i=1;i<=8;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:box.x,y:from+(to-from)*i/8}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(250);}
+ R('last item by touch',await last()&&await open());R('page and globe did not take the drag',await p.evaluate(y=>scrollY===y&&window.__g===0,y0));
+ // keyboard wrap
+ if(!await open())await p.click('#menu-btn');await p.evaluate(()=>{document.querySelector('#menu-list').scrollTop=0;document.querySelector('#menu-list a').focus()});await p.keyboard.press('ArrowUp');await p.waitForTimeout(60);R('arrow wrap shows last item',await last());await p.keyboard.press('ArrowDown');await p.waitForTimeout(60);R('and first again',await p.evaluate(()=>{const a=document.activeElement,r=a.getBoundingClientRect();return a===document.querySelector('#menu-list a')&&r.top>=0&&r.bottom<=innerHeight;}));
+ await p.keyboard.press('Escape');let v=await st();R('Escape closes, focus back',!v[0]&&v[1]==='false'&&v[2]==='menu-btn');
+ await p.click('#menu-btn');await p.evaluate(()=>[...document.querySelectorAll('#menu-list a')].at(-1).focus());await p.keyboard.press('Tab');v=await st();R('Tab out closes',!v[0]&&v[1]==='false');
+ if(await open())await p.keyboard.press('Escape');if(await open())await p.evaluate(()=>{document.querySelector('#menu-list').classList.remove('open');});
+ await p.evaluate(()=>scrollTo(0,0));await p.click('#menu-btn');await p.evaluate(()=>document.querySelector('#menu-list a').focus());await p.keyboard.press('Shift+Tab');await p.keyboard.press('Shift+Tab');v=await st();R('Shift+Tab out closes',!v[0]&&v[1]==='false');
+ if(await open())await p.evaluate(()=>{document.querySelector('#menu-list').classList.remove('open');document.querySelector('#menu-btn').setAttribute('aria-expanded','false')});
+ await p.evaluate(()=>scrollTo(0,0));await p.click('#menu-btn');await p.mouse.click(4,Math.min(h-4,h*.6));R('outside click closes',!await open()||!/\.html/.test(p.url()));
+ await p.goto(base+f+'.html',{waitUntil:'load'});await p.click('#menu-btn');try{await p.locator('#menu-list a').last().tap({timeout:1500});await p.waitForURL(/sources\.html/,{timeout:1500});if(f!=='sources')await p.goBack();R('Sources opens and Back returns',p.url().includes(f+'.html'));}catch{R('Sources opens and Back returns',false);}
+ await c.close();}s.close();}
+await b.close();const N=[...new Set(Object.values(sum).flatMap(o=>Object.keys(o)))];for(const [k,o] of Object.entries(sum))console.log(k.padEnd(16),N.filter(n=>o[n]).map(n=>o[n][0]===o[n][1]?null:`${n} ${o[n][0]}/${o[n][1]} [${o[n][2].join(',')}]`).filter(Boolean).join(' | ')||`all pass (${Object.values(o).reduce((a,x)=>a+x[1],0)} checks)`);})();

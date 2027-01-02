@@ -1,0 +1,31 @@
+header | exit 0 | 332s | nightsky-nav header: 10090 passed, 0 failed
+short | exit 0 | 462s | nightsky-nav short: 1147 passed, 0 failed
+site | exit 0 | 52s | nightsky-nav site: 93 passed, 0 failed
+focus chromium | exit 0 | 83s | nightsky-nav focus chromium: 366 passed, 0 failed
+covered chromium | exit 0 | 135s | nightsky-nav covered chromium: 216 passed, 0 failed
+focus firefox | exit 0 | 93s | nightsky-nav focus firefox: 366 passed, 0 failed
+covered firefox | exit 0 | 153s | nightsky-nav covered firefox: 216 passed, 0 failed
+focus webkit | exit 0 | 81s | nightsky-nav focus webkit: 366 passed, 0 failed
+covered webkit | exit 0 | 131s | nightsky-nav covered webkit: 216 passed, 0 failed
+engines chromium | exit 0 | 119s | nightsky-nav chromium: 721 passed, 0 failed
+engines firefox | exit 0 | 136s | nightsky-nav firefox: 721 passed, 0 failed
+engines webkit | exit 0 | 116s | nightsky-nav webkit: 721 passed, 0 failed
+engines gtk | exit 0 | 121s | nightsky-nav gtk: 715 passed, 0 failed
+audit candidate | exit 0 | 91s | 
+audit compare | exit 0 | 0s | all checks passed
+ns rules | exit 0 | 0s | 104 passed, 0 failed
+ns legacy | exit 0 | 22s | 236 passed, 0 failed
+ns page | exit 0 | 21s | 188 passed, 0 failed
+ns access | exit 0 | 13s | 31 passed, 0 failed
+ns single | exit 0 | 22s | 31 passed, 0 failed
+ns engines firefox-esr | exit 0 | 28s | 44 passed, 0 failed
+ns engines webkitgtk | exit 0 | 12s | 33 passed, 0 failed
+split chromium | exit 0 | 431s | nightsky-nav split chromium: 291 passed, 0 failed
+requests chromium | exit 0 | 13s | nightsky-nav requests chromium: 36 passed, 0 failed
+page chromium | exit 0 | 9s | nightsky-nav page chromium: 26 passed, 0 failed
+split firefox | exit 0 | 386s | nightsky-nav split firefox: 291 passed, 0 failed
+requests firefox | exit 0 | 47s | nightsky-nav requests firefox: 36 passed, 0 failed
+page firefox | exit 0 | 21s | nightsky-nav page firefox: 26 passed, 0 failed
+split webkit | exit 0 | 331s | nightsky-nav split webkit: 291 passed, 0 failed
+requests webkit | exit 0 | 18s | nightsky-nav requests webkit: 36 passed, 0 failed
+page webkit | exit 0 | 14s | nightsky-nav page webkit: 26 passed, 0 failed

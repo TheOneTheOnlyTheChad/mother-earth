@@ -1,0 +1,30 @@
+split chromium | exit 0 | nightsky-nav split chromium: 306 passed, 0 failed
+split webkit | exit 0 | nightsky-nav split webkit: 306 passed, 0 failed
+split firefox | exit 1 | nightsky-nav split firefox: 296 passed, 10 failed
+fault chromium stop-at-edge | exit 1 | nightsky-nav split chromium [BREAK=stop-at-edge]: 18 passed, 2 failed
+fault chromium stop-cut-inside | exit 1 | nightsky-nav split chromium [BREAK=stop-cut-inside]: 18 passed, 2 failed
+fault chromium stop-covered | exit 1 | nightsky-nav split chromium [BREAK=stop-covered]: 18 passed, 2 failed
+fault webkit stop-at-edge | exit 1 | nightsky-nav split webkit [BREAK=stop-at-edge]: 18 passed, 2 failed
+fault webkit stop-cut-inside | exit 1 | nightsky-nav split webkit [BREAK=stop-cut-inside]: 18 passed, 2 failed
+fault webkit stop-covered | exit 1 | nightsky-nav split webkit [BREAK=stop-covered]: 18 passed, 2 failed
+fault firefox stop-at-edge | exit 1 | nightsky-nav split firefox [BREAK=stop-at-edge]: 18 passed, 2 failed
+fault firefox stop-cut-inside | exit 1 | nightsky-nav split firefox [BREAK=stop-cut-inside]: 18 passed, 2 failed
+fault firefox stop-covered | exit 1 | nightsky-nav split firefox [BREAK=stop-covered]: 18 passed, 2 failed
+fault chromium sheet-left | exit 1 | nightsky-nav split chromium [BREAK=sheet-left]: 16 passed, 4 failed
+fault chromium globe-left | exit 1 | nightsky-nav split chromium [BREAK=globe-left]: 18 passed, 2 failed
+fault chromium labels-left | exit 1 | nightsky-nav split chromium [BREAK=labels-left]: 19 passed, 1 failed
+fault chromium hint-left | exit 1 | nightsky-nav split chromium [BREAK=hint-left]: 19 passed, 1 failed
+fault chromium key-over | exit 1 | nightsky-nav split chromium [BREAK=key-over]: 19 passed, 1 failed
+fault chromium record-over | exit 1 | nightsky-nav split chromium [BREAK=record-over]: 19 passed, 1 failed
+fault chromium readings-cut | exit 1 | nightsky-nav split chromium [BREAK=readings-cut]: 19 passed, 1 failed
+fault chromium wide-moved | exit 1 | nightsky-nav split chromium [BREAK=wide-moved]: 19 passed, 1 failed
+requests chromium | exit 0 | nightsky-nav requests chromium: 36 passed, 0 failed
+page chromium | exit 0 | nightsky-nav page chromium: 26 passed, 0 failed
+focus chromium | exit 0 | nightsky-nav focus chromium: 366 passed, 0 failed
+requests firefox | exit 0 | nightsky-nav requests firefox: 36 passed, 0 failed
+page firefox | exit 0 | nightsky-nav page firefox: 26 passed, 0 failed
+focus firefox | exit 0 | nightsky-nav focus firefox: 366 passed, 0 failed
+requests webkit | exit 0 | nightsky-nav requests webkit: 36 passed, 0 failed
+page webkit | exit 1 | nightsky-nav page webkit: 21 passed, 1 failed
+focus webkit | exit 0 | nightsky-nav focus webkit: 366 passed, 0 failed
+done

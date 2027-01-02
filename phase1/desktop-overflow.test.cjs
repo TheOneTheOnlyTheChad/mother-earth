@@ -48,7 +48,7 @@ const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log(
     else { ok(`${tag}: promise ${fonts === 'real' ? 'shown in full' : 'whole or not shown'} (≤ 2 lines, nothing cut)`, (fonts === 'real' ? m.promiseShown : true) && (!m.promiseShown || (!m.promiseCut && m.promiseLines <= 2)), m);   // fallback fonts: shown only where two full lines fit
       ok(`${tag}: promise at 11 px`, m.promiseFont === '11px', m); }
     ok(`${tag}: clock keeps its UTC label, clear of the Menu button`, m.utcShown && m.clockRight <= m.menuLeft + 0.5, m);
-    ok(`${tag}: header height unchanged (56 px)`, Math.abs(m.headerH - 56) < 0.5, m);
+    ok(`${tag}: header height ${w < 1024 ? '94 px, two rows (eight tabs, 29 Dec 2026)' : 'unchanged (56 px)'}`, Math.abs(m.headerH - (w < 1024 ? 94 : 56)) < 0.5, m);
     ok(`${tag}: promise wording verbatim`, m.promiseText === 'See what was observed, what differs from its own comparison period, and what remains unknown — including unknown coverage.', m.promiseText);
     await p.close();
   }

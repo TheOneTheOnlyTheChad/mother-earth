@@ -1,0 +1,24 @@
+REPORT 360x640: everything on, Readings open: 31.2 % of the disc (target 8 %; disclosures kept readable)
+REPORT 360x780: everything on, Readings open: 15.7 % of the disc (target 8 %; disclosures kept readable)
+FAIL  390x844: everything on, Readings open, covers <= 8% of the disc
+      got: {"disc":9.9,"discR":99,"boxes":{"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"},"hscroll":false}
+
+AFTER (branch) — share of the globe disc covered by overlays
+  360x640 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  360x640 everything on       31.2 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  360x640 everything on, sheet down   0.8 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  360x780 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  360x780 everything on       15.7 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  360x780 everything on, sheet down     0 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  390x844 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  390x844 everything on        9.9 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  390x844 everything on, sheet down     0 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  430x932 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  430x932 everything on        5.2 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  430x932 everything on, sheet down     0 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  780x360 everything on          0 %   {}
+  844x390 everything on          0 %   {}
+  932x430 everything on          0 %   {}
+  1280x860 everything on       8.3 %   {"legend":"330×191","imgdate":"324×74"}
+
+130 passed, 1 failed

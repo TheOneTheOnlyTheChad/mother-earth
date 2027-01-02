@@ -1,0 +1,8 @@
+webkit rev1: 100 round trips, Back failed 0, stopped 0, not back on the page 0, note lost 0, page errors 147
+webkit rev2: 100 round trips, Back failed 0, stopped 0, not back on the page 0, note lost 0, page errors 142
+webkit rc3: 100 round trips, Back failed 0, stopped 0, not back on the page 0, note lost 0, page errors 131
+firefox rc3 run 1: 2265 stops, hidden 0, barely 0, partial 0
+firefox rc3 run 2: 2265 stops, hidden 0, barely 0, partial 0
+firefox rc3 run 3: 2265 stops, hidden 0, barely 0, partial 0
+Firefox ESR 153.9, fresh page per size, 720 wide, 16 heights 700 to 1300, forward | revision 3 | stops 992 | less than half in sight 0 | hidden 0 [] | stops without real page focus 0
+done

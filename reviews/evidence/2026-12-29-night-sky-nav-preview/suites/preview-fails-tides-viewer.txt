@@ -1,0 +1,3 @@
+FAIL  A14 model line, lede, "How this works", "Sources and method" (picture dates and credits), dedication and header identical to released; dedication last in <main>; no clock
+FAIL  A17 tides.js, tides-model.js, tides.css, style.css, pictures, SOURCE.json, sources.html, REGISTER.md byte-identical to main  ["style.css","sources.html","REGISTER.md"]
+FAIL  A17 tides.html differs from main only by the bootstrap; growth ≤ 1,100 B  1201

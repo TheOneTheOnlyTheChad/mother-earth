@@ -1,0 +1,25 @@
+1620 layouts; 45 widths; 9 pages
+today real | font faces loaded per page 4,4,4,4,0,4,4,4,4
+today fallback | font faces loaded per page 0,0,0,0,0,0,0,0,0
+rev2 real | font faces loaded per page 4,4,4,4,0,4,4,4,4
+rev2 fallback | font faces loaded per page 0,0,0,0,0,0,0,0,0
+
+real today problems 3 : sources 320 scroll+36; sources 340 scroll+16; sources 341 scroll+15
+real rev2 problems 3 : sources 320 scroll+36; sources 340 scroll+16; sources 341 scroll+15
+real new in rev2: none
+real label smaller than today: none
+real promise shown today, gone in rev2: none | shown today at 1200,1279,1280,1365,1365.5,1366,1400,1439,1439.5,1440,1920,timeline 1200,timeline 1279,timeline 1280,timeline 1365,timeline 1365.5,timeline 1366,timeline 1400,timeline 1439,timeline 1439.5,timeline 1440,timeline 1920,moon 1200,moon 1279,moon 1280,moon 1365,moon 1365.5,moon 1366,moon 1400,moon 1439,moon 1439.5,moon 1440,moon 1920,sun 1200,sun 1279,sun 1280,sun 1365,sun 1365.5,sun 1366,sun 1400,sun 1439,sun 1439.5,sun 1440,sun 1920,tides 1200,tides 1279,tides 1280,tides 1365,tides 1365.5,tides 1366,tides 1400,tides 1439,tides 1439.5,tides 1440,tides 1920,animals 1200,animals 1279,animals 1280,animals 1365,animals 1365.5,animals 1366,animals 1400,animals 1439,animals 1439.5,animals 1440,animals 1920,signals 1200,signals 1279,signals 1280,signals 1365,signals 1365.5,signals 1366,signals 1400,signals 1439,signals 1439.5,signals 1440,signals 1920,sources 1200,sources 1279,sources 1280,sources 1365,sources 1365.5,sources 1366,sources 1400,sources 1439,sources 1439.5,sources 1440,sources 1920
+  320–539.5 narrowest tab 50.1 shortest tab 44 header 140/94 tabs 8
+  540–1023.5 narrowest tab 32.1 shortest tab 36 header 94/56 tabs 8
+  1024–1365.5 narrowest tab 30.1 shortest tab 36 header 56 tabs 8
+  1366–1920 narrowest tab 33.3 shortest tab 36 header 56 tabs 8
+
+fallback today problems 8 : index 320 title clipped; timeline 320 title clipped; moon 320 title clipped; sun 320 title clipped; animals 320 title clipped; sources 320 scroll+37+title clipped; sources 340 scroll+17; sources 341 scroll+16
+fallback rev2 problems 8 : index 320 title clipped; timeline 320 title clipped; moon 320 title clipped; sun 320 title clipped; animals 320 title clipped; sources 320 scroll+37+title clipped; sources 340 scroll+17; sources 341 scroll+16
+fallback new in rev2: none
+fallback label smaller than today: none
+fallback promise shown today, gone in rev2: none | shown today at 1920,timeline 1200,timeline 1279,timeline 1280,timeline 1365,timeline 1365.5,timeline 1366,timeline 1400,timeline 1439,timeline 1439.5,timeline 1440,timeline 1920,moon 1200,moon 1279,moon 1280,moon 1365,moon 1365.5,moon 1366,moon 1400,moon 1439,moon 1439.5,moon 1440,moon 1920,sun 1200,sun 1279,sun 1280,sun 1365,sun 1365.5,sun 1366,sun 1400,sun 1439,sun 1439.5,sun 1440,sun 1920,tides 1200,tides 1279,tides 1280,tides 1365,tides 1365.5,tides 1366,tides 1400,tides 1439,tides 1439.5,tides 1440,tides 1920,animals 1200,animals 1279,animals 1280,animals 1365,animals 1365.5,animals 1366,animals 1400,animals 1439,animals 1439.5,animals 1440,animals 1920,signals 1200,signals 1279,signals 1280,signals 1365,signals 1365.5,signals 1366,signals 1400,signals 1439,signals 1439.5,signals 1440,signals 1920,sources 1200,sources 1279,sources 1280,sources 1365,sources 1365.5,sources 1366,sources 1400,sources 1439,sources 1439.5,sources 1440,sources 1920
+  320–539.5 narrowest tab 50.1 shortest tab 44 header 140/94 tabs 8
+  540–1023.5 narrowest tab 41.7 shortest tab 36 header 94/56 tabs 8
+  1024–1365.5 narrowest tab 39.7 shortest tab 36 header 56 tabs 8
+  1366–1920 narrowest tab 43.6 shortest tab 36 header 56 tabs 8

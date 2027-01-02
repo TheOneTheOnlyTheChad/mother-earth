@@ -1,0 +1,3 @@
+Firefox ESR 153.9, fresh page per size, 720 wide, 16 heights 700 to 1300, forward | main | stops 992 | less than half in sight 14 | hidden 0 [] | stops without real page focus 0
+Firefox ESR 153.9, fresh page per size, 720 wide, 16 heights 700 to 1300, forward | revision 2 | stops 992 | less than half in sight 11 | hidden 3 [('720x1020', 'Sources & Details →'), ('720x1220', 'Global Nature Watch'), ('720x1220', 'Resource Watch')] | stops without real page focus 0
+Firefox ESR 153.9, fresh page per size, 720 wide, 16 heights 700 to 1300, forward | remedy :focus | stops 992 | less than half in sight 0 | hidden 0 [] | stops without real page focus 0

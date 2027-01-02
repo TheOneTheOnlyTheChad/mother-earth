@@ -1,0 +1,36 @@
+promise line, World View, real fonts (today/proposal)
+  1200 shown 13px / shown 13px
+  1240 shown 13px / shown 13px
+  1280 shown 13px / shown 13px
+  1320 shown 13px / shown 13px
+  1365 shown 13px / shown 13px
+  1366 shown 14px / shown 14px
+  1380 shown 14px / shown 14px
+  1400 shown 14px / shown 14px
+  1439 shown 14px / shown 14px
+  1440 shown 14px / shown 14px
+  1460 shown 14px / shown 14px
+  1500 shown 14px / shown 14px
+World View globe box (w x h) today -> proposal
+  320x568    small phone            320x228 readings 196  ->  320x205 readings 173
+  360x640    Android                360x262 readings 234  ->  360x240 readings 210
+  375x667    iPhone SE              375x275 readings 248  ->  375x253 readings 224
+  390x664    iPhone, browser bars   390x274 readings 246  ->  390x252 readings 222
+  390x844    iPhone full            390x360 readings 340  ->  390x338 readings 316
+  430x932    large phone            430x402 readings 386  ->  430x380 readings 362
+  600x960    small tablet           600x416 readings 400  ->  600x416 readings 400
+  768x1024   tablet portrait        744x573  ->  744x573
+  820x1180   tablet portrait        796x661  ->  796x661
+  667x375    SE landscape           667x135 readings 96  ->  667x135 readings 96
+  844x390    iPhone landscape       820x320  ->  820x320
+  932x430    large landscape        908x320  ->  908x320
+  1024x768   tablet landscape       1000x430  ->  1000x430
+  640x400    1280x800 at 200%       640x147 readings 109  ->  640x147 readings 109
+  320x256    1280x1024 at 400%      320x78 readings 34  ->  320x56 readings 30
+  360x330    phone, keyboard open   360x113 readings 73  ->  360x91 readings 49
+night-sky page prototype
+  320:140/13px 340:140/13px 360:140/13px 375:140/13px 390:140/13px 412:140/13px 430:140/13px 480:140/13px 539:140/13px 540:94/13px 600:94/13px 720:94/13px 721:94/14px 768:94/14px 820:94/14px 900:94/14px 1023:94/14px 1024:56/13px 1100:56/13px 1200:56/13px 1280:56/13px 1365:56/13px 1366:56/14px 1440:56/14px 1920:56/14px
+  problems: none
+  requests after the page: 4 other sites: 0
+  menu WORLD VIEW | TIMELINE | MOON | SUN | NIGHT SKY | TIDES | ANIMALS | SIGNALS | SOURCES & DETAILS ; wraps to Sources & Details ; Esc returns to menu-btn
+  order EARTH NOW · TIMELINE · MOON · SUN · NIGHT SKY · TIDES · ANIMALS · SIGNALS

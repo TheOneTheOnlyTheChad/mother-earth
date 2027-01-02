@@ -1,0 +1,2555 @@
+{
+ "tree": "main",
+ "axe": "4.14.1",
+ "finished": true,
+ "rows": [
+  {
+   "key": "index 1280x800",
+   "found": [
+    {
+     "rule": "color-contrast",
+     "nodes": [
+      {
+       "at": "#card-firms > .cav",
+       "text": "One detection per pass, not one fire; cl"
+      },
+      {
+       "at": "#card-optional > .cav",
+       "text": "Off when the page opens. Each switch loa"
+      }
+     ]
+    },
+    {
+     "rule": "landmark-one-main",
+     "nodes": [
+      {
+       "at": "html",
+       "text": "Mother Earth /*! axe v4.14.1 * Copyright"
+      }
+     ]
+    },
+    {
+     "rule": "region",
+     "nodes": [
+      {
+       "at": "#globe",
+       "text": "The globe needs 3-D graphicsThe 3-D glob"
+      },
+      {
+       "at": ".img-long",
+       "text": "Imagery: 28 Dec 2026 (NASA GIBS, VIIRS N"
+      },
+      {
+       "at": ".bh-t",
+       "text": "Choose layers to explore."
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "aria-prohibited-attr",
+     "n": 2
+    }
+   ],
+   "mains": 0,
+   "size": []
+  },
+  {
+   "key": "index 1280x800 menu",
+   "found": [
+    {
+     "rule": "color-contrast",
+     "nodes": [
+      {
+       "at": "#card-firms > .cav",
+       "text": "One detection per pass, not one fire; cl"
+      },
+      {
+       "at": "#card-optional > .cav",
+       "text": "Off when the page opens. Each switch loa"
+      }
+     ]
+    },
+    {
+     "rule": "landmark-one-main",
+     "nodes": [
+      {
+       "at": "html",
+       "text": "Mother Earth /*! axe v4.14.1 * Copyright"
+      }
+     ]
+    },
+    {
+     "rule": "region",
+     "nodes": [
+      {
+       "at": "#globe",
+       "text": "The globe needs 3-D graphicsThe 3-D glob"
+      },
+      {
+       "at": ".img-long",
+       "text": "Imagery: 28 Dec 2026 (NASA GIBS, VIIRS N"
+      },
+      {
+       "at": ".bh-t",
+       "text": "Choose layers to explore."
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "aria-prohibited-attr",
+     "n": 2
+    }
+   ],
+   "mains": 0,
+   "size": []
+  },
+  {
+   "key": "index 390x844",
+   "found": [
+    {
+     "rule": "region",
+     "nodes": [
+      {
+       "at": "#globe",
+       "text": "The globe needs 3-D graphicsThe 3-D glob"
+      },
+      {
+       "at": ".img-short",
+       "text": "Imagery 28 DecNOAA-21 · not live"
+      },
+      {
+       "at": ".bh-t",
+       "text": "Choose layers to explore."
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "aria-prohibited-attr",
+     "n": 2
+    },
+    {
+     "rule": "color-contrast",
+     "n": 1
+    }
+   ],
+   "mains": 0,
+   "size": []
+  },
+  {
+   "key": "index 390x844 menu",
+   "found": [
+    {
+     "rule": "region",
+     "nodes": [
+      {
+       "at": "#globe",
+       "text": "The globe needs 3-D graphicsThe 3-D glob"
+      },
+      {
+       "at": ".img-short",
+       "text": "Imagery 28 DecNOAA-21 · not live"
+      },
+      {
+       "at": ".bh-t",
+       "text": "Choose layers to explore."
+      }
+     ]
+    },
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "aria-prohibited-attr",
+     "n": 2
+    },
+    {
+     "rule": "color-contrast",
+     "n": 12
+    }
+   ],
+   "mains": 0,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "index 320x256",
+   "found": [
+    {
+     "rule": "landmark-one-main",
+     "nodes": [
+      {
+       "at": "html",
+       "text": "Mother Earth /*! axe v4.14.1 * Copyright"
+      }
+     ]
+    },
+    {
+     "rule": "region",
+     "nodes": [
+      {
+       "at": "#globe",
+       "text": "The globe needs 3-D graphicsThe 3-D glob"
+      },
+      {
+       "at": ".img-short",
+       "text": "Imagery 28 DecNOAA-21 · not live"
+      },
+      {
+       "at": ".bh-t",
+       "text": "Choose layers to explore."
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "aria-prohibited-attr",
+     "n": 2
+    },
+    {
+     "rule": "color-contrast",
+     "n": 5
+    }
+   ],
+   "mains": 0,
+   "size": []
+  },
+  {
+   "key": "index 320x256 menu",
+   "found": [
+    {
+     "rule": "landmark-one-main",
+     "nodes": [
+      {
+       "at": "html",
+       "text": "Mother Earth /*! axe v4.14.1 * Copyright"
+      }
+     ]
+    },
+    {
+     "rule": "region",
+     "nodes": [
+      {
+       "at": "#globe",
+       "text": "The globe needs 3-D graphicsThe 3-D glob"
+      },
+      {
+       "at": ".img-short",
+       "text": "Imagery 28 DecNOAA-21 · not live"
+      },
+      {
+       "at": ".bh-t",
+       "text": "Choose layers to explore."
+      }
+     ]
+    },
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "aria-prohibited-attr",
+     "n": 2
+    },
+    {
+     "rule": "color-contrast",
+     "n": 16
+    }
+   ],
+   "mains": 0,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "timeline 1280x800",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "timeline 1280x800 menu",
+   "found": [],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 1
+    }
+   ],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "timeline 390x844",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "timeline 390x844 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 8
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "timeline 320x256",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "timeline 320x256 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 8
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "moon 1280x800",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "moon 1280x800 menu",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "moon 390x844",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "moon 390x844 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 5
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "moon 320x256",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "moon 320x256 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 9
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "sun 1280x800",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sun 1280x800 menu",
+   "found": [],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 7
+    }
+   ],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sun 390x844",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sun 390x844 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 8
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "sun 320x256",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sun 320x256 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 12
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "night-sky 1280x800",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "night-sky 1280x800 menu",
+   "na": "this page has no Menu on main"
+  },
+  {
+   "key": "night-sky 390x844",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "night-sky 390x844 menu",
+   "na": "this page has no Menu on main"
+  },
+  {
+   "key": "night-sky 320x256",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "night-sky 320x256 menu",
+   "na": "this page has no Menu on main"
+  },
+  {
+   "key": "tides 1280x800",
+   "found": [],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 3
+    }
+   ],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "tides 1280x800 menu",
+   "found": [],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 8
+    }
+   ],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "tides 390x844",
+   "found": [],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 3
+    }
+   ],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "tides 390x844 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 13
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "tides 320x256",
+   "found": [],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 3
+    }
+   ],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "tides 320x256 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 13
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "animals 1280x800",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "animals 1280x800 menu",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "animals 390x844",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "animals 390x844 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 5
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "animals 320x256",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "animals 320x256 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 9
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "signals 1280x800",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "signals 1280x800 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-s=\"schumann\"]",
+       "text": "8Schumann resonancesObservedRecords · Fe"
+      },
+      {
+       "at": "a[data-s=\"magnetic\"]",
+       "text": "9Magnetic fieldObservedRecord · 10–12 Ma"
+      },
+      {
+       "at": "a[data-s=\"ionosphere\"]",
+       "text": "9IonosphereObservedIonogram · 2 May 2024"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 16
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-s=\"schumann\"]",
+     "text": "8Schumann resonancesObservedRecords · Fe",
+     "before": {
+      "w": 232,
+      "h": 83.3,
+      "free": 5,
+      "by": {
+       "Menu": 4620
+      }
+     },
+     "shut": {
+      "w": 232,
+      "h": 83.3,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-s=\"magnetic\"]",
+     "text": "9Magnetic fieldObservedRecord · 10–12 Ma",
+     "before": {
+      "w": 232,
+      "h": 70.1,
+      "free": 5,
+      "by": {
+       "Menu": 3850
+      }
+     },
+     "shut": {
+      "w": 232,
+      "h": 70.1,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-s=\"ionosphere\"]",
+     "text": "9IonosphereObservedIonogram · 2 May 2024",
+     "before": {
+      "w": 232,
+      "h": 147.6,
+      "free": 5,
+      "by": {
+       "Menu": 8140
+      }
+     },
+     "shut": {
+      "w": 232,
+      "h": 147.6,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "signals 390x844",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "signals 390x844 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 6
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "signals 320x256",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "signals 320x256 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 10
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "sources 1280x800",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sources 1280x800 menu",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sources 390x844",
+   "found": [],
+   "unsure": [],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sources 390x844 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      },
+      {
+       "at": "a[href$=\"#comparisons\"]",
+       "text": "Comparisons"
+      },
+      {
+       "at": "a[href$=\"#moontemp\"]",
+       "text": "Moon temperature"
+      },
+      {
+       "at": "a[href$=\"#moonlroc\"]",
+       "text": "Moon detailed site"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 12
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 52.7,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 520
+      }
+     },
+     "shut": {
+      "w": 52.7,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[href$=\"#comparisons\"]",
+     "text": "Comparisons",
+     "before": {
+      "w": 92.4,
+      "h": 23.1,
+      "free": 2,
+      "by": {
+       "Menu": 540
+      }
+     },
+     "shut": {
+      "w": 92.4,
+      "h": 23.1,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[href$=\"#moontemp\"]",
+     "text": "Moon temperature",
+     "before": {
+      "w": 134.4,
+      "h": 23.1,
+      "free": 89,
+      "by": {
+       "Menu": 90
+      }
+     },
+     "shut": {
+      "w": 134.4,
+      "h": 23.1,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[href$=\"#moonlroc\"]",
+     "text": "Moon detailed site",
+     "before": {
+      "w": 151.2,
+      "h": 23.1,
+      "free": 17,
+      "by": {
+       "Menu": 760
+      }
+     },
+     "shut": {
+      "w": 151.2,
+      "h": 23.1,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  },
+  {
+   "key": "sources 320x256",
+   "found": [],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 1
+    }
+   ],
+   "mains": 1,
+   "size": []
+  },
+  {
+   "key": "sources 320x256 menu",
+   "found": [
+    {
+     "rule": "target-size",
+     "nodes": [
+      {
+       "at": "a[data-view=\"moon\"]",
+       "text": "Moon"
+      },
+      {
+       "at": "a[data-view=\"sun\"]",
+       "text": "Sun"
+      },
+      {
+       "at": "a[data-view=\"tides\"]",
+       "text": "Tides"
+      },
+      {
+       "at": "a[data-view=\"animals\"]",
+       "text": "Animals"
+      },
+      {
+       "at": "a[data-view=\"signals\"]",
+       "text": "Signals"
+      },
+      {
+       "at": "a[href$=\"#plastic\"]",
+       "text": "Microplastic samples"
+      }
+     ]
+    }
+   ],
+   "unsure": [
+    {
+     "rule": "color-contrast",
+     "n": 15
+    }
+   ],
+   "mains": 1,
+   "size": [
+    {
+     "at": "a[data-view=\"moon\"]",
+     "text": "Moon",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"sun\"]",
+     "text": "Sun",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"tides\"]",
+     "text": "Tides",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"animals\"]",
+     "text": "Animals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[data-view=\"signals\"]",
+     "text": "Signals",
+     "before": {
+      "w": 42.6,
+      "h": 44,
+      "free": 9,
+      "by": {
+       "Menu": 420
+      }
+     },
+     "shut": {
+      "w": 42.6,
+      "h": 44,
+      "free": 100,
+      "by": {}
+     }
+    },
+    {
+     "at": "a[href$=\"#plastic\"]",
+     "text": "Microplastic samples",
+     "before": {
+      "w": 168,
+      "h": 23.1,
+      "free": null,
+      "by": {}
+     },
+     "shut": {
+      "w": 168,
+      "h": 23.1,
+      "free": 100,
+      "by": {}
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,72 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 31 Dec, 13:45 SAST (clock reading): **Night sky navigation: release candidate revision 3, both findings repaired** (branch `night-sky-nav-rc`)
+- GPT's F1 review of `2a7a7fec`: evidence **PASS**, release **REVISE**. Filed unchanged (8,033 B, `58c89706…818b`). Chad chose the focus rule and asked for the reading place to be repaired.
+- **New served commit `ee4547d2`,** two files changed: `style.css` (focus) and `index.html` (reading place), one commit each. Within the limits: +3,395 of 3,400 and +808 of 810.
+- **Firefox focus:** no misses on phone sizes, desktop or ESR. Strict suite 306 / 0.
+- **Reading place:** 42 starts, largest shift 47 px (was 5,126), none lost. New suite 373 / 0 in three browsers.
+- **WebKit's failed Back** is the test tool's interception killing the browser's network process. It happens on main too, and not without interception.
+- 88 of 88 deliberate faults caught. New pins. Record: `docs/concepts/NIGHT-SKY-NAV-RC.md`.
+- Master: the public-safe v106 changes are drafted for GPT, not filed. No merge or deployment. **HOLD** for GPT's recheck. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
+## 31 Dec, 00:04 SAST (clock reading): **Night sky navigation: F1 measured, one decision open** (branch `night-sky-nav-rc`; tests and evidence only)
+- GPT's recheck of `58ab462e`: R1, R2, served files and pins **PASS**; F1, Firefox keyboard focus, **REVISE**. Filed unchanged (8,278 B, `49c27b30…0e86`). **Served commit still `a9af9cf1`.**
+- **The Firefox allowance is removed.** The strict suite fails in Firefox, 296 / 10, naming 19 stops. Chromium and WebKit 306 / 0.
+- **This revision hides five stops that main shows, every time; it clears three that main hides.** The cause is Firefox's own rule and the panel's height. Main at the same panel height misses the same controls.
+- **Remedy tried, not applied:** one rule in `style.css`, within the byte limit. Firefox and Firefox ESR then have no misses. **Chad and GPT to decide.**
+- **Also found:** crossing 440 px high and back can lose a reader's place: 7 of 42 starting points move over 60 px, one goes back to the top. None on main. The record had said up to 264 px.
+- GPT's master moved to v106 while this ran; compared read-only, not filed. No merge or deployment. **HOLD.** **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
+## 30 Dec, 19:06 SAST (clock reading): **Night sky navigation: release candidate revision 2, GPT's R1 and R2 answered** (branch `night-sky-nav-rc`)
+- GPT's final review of `2898af63`: **REVISE**. Filed unchanged (7,806 B, `f4b779de…52bb`). Chad kept his 8% limit and chose the 52% to 49% phone split.
+- **R1:** four values in `style.css`, no size change; the only served change since `9bacfa23`. `mobile-pass`, unchanged, **131 / 0**: 7.8% at 390 × 844. **Not met on every phone:** 8.9% at 390 × 824, where main has 8.5%. Wider crowding goes to ME-013.
+- **R2:** requests are now counted at the server, exactly. **Firefox fetches the logo once,** on main and here. The second fetch came from the test tool.
+- New served commit `a9af9cf1` and new pins. 68 of 68 deliberate faults caught. Record: `docs/concepts/NIGHT-SKY-NAV-RC.md`.
+- **Noticed, on main too, for ME-013:** an emulated tap on a globe record misses about half the time.
+- GPT's master is at v103; its filing is kept separate. No merge or deployment. **HOLD** for GPT's recheck. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
+## 30 Dec, 15:15 SAST (clock reading): **Night sky navigation: release candidate prepared, one new finding** (branch `night-sky-nav-rc`)
+- GPT's preview recheck: **PASS** on `9bacfa23`. Filed unchanged (6,193 B, `b0b7b2ba…0dd4`). The candidate serves exactly those files. New 218-path pins prepared; record `docs/concepts/NIGHT-SKY-NAV-RC.md`.
+- **New finding:** on a 390 × 844 phone with every layer on, labels cover 9.9% of the globe, against 7.2% on main and Chad's 8% target. The taller header makes the globe smaller. **The preview never ran that suite.** A four-number fix was measured on a throwaway copy (7.8%), not applied. **Chad and GPT to decide.**
+- 39 of 39 deliberate faults caught. Verifier and rollback rehearsed locally. US approval list read at 11:40: no change.
+- Two tests corrected (`terminator-behaviour`, Night sky page in Firefox). No served file changed.
+- No merge or deployment. **HOLD** for GPT's final review. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
+## 30 Dec, 09:58 SAST (clock reading): **Night sky navigation preview revised for GPT's R1 and R2** (branch `night-sky-nav-preview`)
+- GPT's review of `2f172e1f`: **REVISE**, two findings. Filed unchanged (8,377 B, `3df40bd5…31f6`). Design, the Animals exception and workflow v1.4 accepted.
+- **R1:** the main-side audit file had stopped after 25 cases, so the record claimed more than it showed. Now 51 cases and three N/A on main, 54 on the preview, and cut-short runs are refused. **No regression:** the flagged items lie under the open Menu only.
+- **R2 was a real fault.** Crossing 440 px could hide the switch in keyboard focus (10 of 34 positions). **Fixed: 0 of 42,** in Chromium, Firefox and WebKit.
+- **Served since `2f172e1f`:** `index.html` and `style.css` only. **Earth now is +807 B against +650:** +810 proposed, for GPT to decide.
+- No merge or deployment. **HOLD** for GPT's focused recheck. **Rain:** unarmed, `T0` null. ME-017 private and unapplied.
+
+## 30 Dec, 07:18 SAST (clock reading): **Night sky navigation preview: Firefox and a newer WebKit run; workflow v1.4** (branch `night-sky-nav-preview`)
+- Chad opened the test workspace's network. **Firefox 155.0: 711/0. WebKit 26.6: 711/0. WebKitGTK: 705/0.** Their six faults are caught, 27 of 27 in all. This replaces "Not run: Firefox" in the entry below.
+- **No served file changed** since `a6896993`: tests and records only.
+- **Workflow v1.4, practice 14 (Chad, 30 Dec):** every message for GPT is one complete copy-and-paste block. Also in WORKING-RULES §1 and the opener template.
+- No merge or deployment. **HOLD** for GPT's review. **Rain:** unarmed, `T0` null.
+
+## 29 Dec, 23:41 SAST (clock reading): **Night sky tab and shared Menu: branch preview ready for GPT** (ME-052; branch `night-sky-nav-preview`)
+- Built on Chad's go of 29 Dec. **Exactly ten served files changed, none added,** all inside GPT's limits. Record: `docs/concepts/NIGHT-SKY-NAV-PREVIEW.md`.
+- GPT's rev 2 recheck filed unchanged (8,051 B, `62a91088…f3ee`). Master v99 unchanged.
+- All carried checks run: the 440 px crossing without a reload, Sun at 1023 and 1024 px, the 640 × 400 zoom-out, real 200% and 400% browser zoom, the real globe, the accessibility audit, WebKit. **23 of 23 deliberate faults caught.**
+- **Four faults found and fixed,** one of them in the new script itself. One fix shortens the Animals globe by up to 30 px on narrow phones: for GPT to accept or refuse.
+- **Not run: Firefox** (its download is blocked in the test workspace). No real phone, Safari or screen reader.
+- No merge or deployment. **HOLD** for GPT's review. **Rain:** preparation only, unarmed, `T0` null; ME-017 private and unapplied.
+
+## 29 Dec, 20:16 SAST (clock reading): **Night sky navigation: assessment rev 2 ready for GPT's recheck** (ME-052; docs only, branch `night-sky-nav-assessment`)
+- Filed unchanged, hashes checked: GPT's final records recheck (`d8a8a193…4533`), **ME-020 close-out verification, PASS** (`d95d7593…3b08`), navigation review, **REVISE rev 1** (`72902339…49aa`), all in `reviews/2026-12-29-*-gpt.md`, and **master v99** as `docs/BACKLOG.md` (169,616 B, `cf2e9649…06d9`).
+- **Rev 2** answers R1 to R3: the open Menu scrolls and closes on leaving; Earth now scrolls as a page at 720 px wide and 440 px high or less; sticky headers scroll away on short screens and jumps clear the header; the test list comes from real runs. Size limits rise; still ten served files, 218 paths.
+- **Found on the live site today:** Sources & Details cannot be reached by touch in the Menu on short screens, and phone headings land under the sticky header.
+- Not run: `tides-ui`, `tides-viewer`, `animals-tab-ui`, Night sky `access.test`. Their libraries are not in this workspace.
+- Nothing built, no served file changed. **HOLD** for GPT's recheck. **Rain:** preparation only, unarmed, `T0` null; no readiness checks or tests.
+
+## 29 Dec, 15:10 SAST (clock reading): **Night sky tab and shared Menu: assessment ready for GPT** (ME-052; docs only, branch `night-sky-nav-assessment`)
+- `docs/concepts/NIGHT-SKY-NAV-ASSESSMENT.md` rev 1. Recommended: Night sky after Sun in every tab row and Menu; two rows of four tabs up to 539 px, a full-width row from 540 to 1023 px, one row from 1024 px. No label gets smaller.
+- Measured in desktop Chromium: 1,184 page loads, no new overflow. `signals-nav` baseline on main 3,886/0. Real phones, Safari and screen readers untested.
+- After the soil close-out, the live check at main `60745c06` was **218/218, manifest matches**, 14:53:24 to 14:54:58 (summary kept, not the rows).
+- Nothing built, no served file changed. **HOLD** for GPT's review, then Chad's D1 to D6. **Rain:** preparation only, unarmed, `T0` null.
+
 ## 29 Dec, 14:51 SAST (clock reading): **Organic soil merged and closed out** (ME-020); Night sky navigation assessment next
 - **Chad's Approve line** named `f6e13e7ef419eda4aebee1d92760e10a8b07dc07`; GPT's final recheck is PASS. Merge `fb02e7a1e4462371f60c1639d43522146c32844d`, contents equal to the approved commit. No served file changed; 218-path pins unchanged.
 - **Branch retired** after two recovery tests: **14 heads**, the other 13 unmoved. Close-out: `reviews/2026-12-29-organic-soil-closeout.md`.

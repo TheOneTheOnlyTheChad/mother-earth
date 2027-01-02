@@ -1,0 +1,24 @@
+header no-compact: FAIL header: real index 320: letters 13 px or more 10 nightsky-nav header [BREAK=no-compact]: 8702 passed, 1358 failed 
+header menu-cut-off: FAIL menu: index 320×256: the page behind did not move  nightsky-nav header [BREAK=menu-cut-off]: 9978 passed, 107 failed 
+header wrong-current: FAIL header: real night-sky 320: only this page's tab is marked current "tides.html" nightsky-nav header [BREAK=wrong-current]: 1040 passed, 83 failed 
+header menu-order: FAIL header: real moon 320: nine Menu entries in order "index.html,timeline.html,moon.html,night-sky.html,sun.html,tides.html,animals.html,signals.html,sources.html" nightsky-nav header [BREAK=menu-order]: 1039 passed, 84 failed 
+header page-missed: FAIL header: real tides 320: eight tabs, these names, places and order "index.html|Earth now,timeline.html|Timeline,moon.html|Moon,sun.html|Sun,tides.html|Tides,animals.h nightsky-nav header [BREAK=page-missed]: 1038 passed, 85 failed 
+header block-removed: FAIL header: real night-sky: it has the shared header and Menu  nightsky-nav header [BREAK=block-removed]: 0 passed, 27 failed 
+header stays-open: FAIL menu: signals 320×256: Escape from the Menu button closes it "true,true,menu-btn" nightsky-nav header [BREAK=stays-open]: 1103 passed, 20 failed 
+page current-reloads: FAIL current page: pressing its own tab changes nothing; half-typed text stays  nightsky-nav page [BREAK=current-reloads]: 16 passed, 4 failed 
+page focus-dropped: FAIL current page: choosing it by keyboard leaves focus on Menu, in sight, with an outline ["",false] nightsky-nav page [BREAK=focus-dropped]: 23 passed, 1 failed 
+page no-return: FAIL page: notes: finished "TimeoutError: page.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.back a')\u001b[22m\n" nightsky-nav page [BREAK=no-return]: 19 passed, 3 failed 
+page colour-only: FAIL high contrast: night-sky: only the current tab is underlined "falsenone,falsenone,falsenone,falsenone,truenone,falsenone,falsenone,falsenone" nightsky-nav page [BREAK=colour-only]: 23 passed, 1 failed 
+short readings-out-of-reach: FAIL reach: globe 320×256: the whole reading, or a full window of it, shows {"seen":0,"H":222.953125,"sw":false,"x":160,"y":323,"best":0,"hit":false} nightsky-nav short [BREAK=readings-out-of-reach]: 284 passed, 42 failed 
+short place-lost: FAIL resize: 320 wide: to 441: across the change of layout, the line being read is still in sight {"H":441,"rule":"box","y":0,"box":0,"g":"320,144","c":"320,144","pov":"{ nightsky-nav short [BREAK=place-lost]: 140 passed, 18 failed 
+short two-allowances: FAIL jump: timeline 320×256: .tv-tiles-h, #tl-heading lands 12 px clear of the header, or the page has ended {"gap":84,"end":false,"left":256,"sticky":false} nightsky-nav short [BREAK=two-allowances]: 412 passed, 85 failed 
+short under-header: FAIL jump: timeline 320×441: .tv-tiles-h, #tl-heading lands 12 px clear of the header, or the page has ended {"gap":-140,"end":false,"left":301,"sticky":true} nightsky-nav short [BREAK=under-header]: 418 passed, 79 failed 
+short header-sticks: FAIL jump: timeline 320×256: .tv-tiles-h, #tl-heading lands 12 px clear of the header, or the page has ended {"gap":-128,"end":false,"left":116,"sticky":true} nightsky-nav short [BREAK=header-sticks]: 349 passed, 148 failed 
+site orbital-link: FAIL desktop: the orbital objects card link: exactly one 0 nightsky-nav site [BREAK=orbital-link]: 82 passed, 5 failed 
+site one-old-key: FAIL one style key on all eight shared pages ["style.css?v=202612292100","style.css?v=202612311300"] nightsky-nav site [BREAK=one-old-key]: 90 passed, 1 failed 
+site night-key: FAIL Night sky keeps its key, because these three files are byte for byte the same ["202612291230","202612291230","1"] nightsky-nav site [BREAK=night-key]: 89 passed, 2 failed 
+site tab-gone: FAIL desktop: the tab: exactly one 0 nightsky-nav site [BREAK=tab-gone]: 82 passed, 5 failed 
+site builder-marker: FAIL Try-it: byte for byte the released copy "c7eb4ca7615608ad55d10b337ee4afb35074a0b0a94351cc2eb0ce71231448dd 92838" nightsky-nav site [BREAK=builder-marker]: 87 passed, 4 failed 
+done
+webkit menu-cut-off: FAIL menu: index 320×256: opens, fits the window, and Sources can be reached {"last":false,"fits":false,"y":0,"open":tr nightsky-nav webkit [BREAK=menu-cut-off]: 688 passed, 16 failed 
+webkit place-lost: FAIL short: 320: 440 to 441: the line being read is still in sight, focus and globe right {"foc":"tgl-ships","fit":true, nightsky-nav webkit [BREAK=place-lost]: 698 passed, 6 failed 

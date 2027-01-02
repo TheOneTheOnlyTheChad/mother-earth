@@ -1,0 +1,2 @@
+real 1226 checks; shown today 1206 ; shown rev2 1206 ; lost: 0  
+fallback 1226 checks; shown today 488 ; shown rev2 492 ; lost: 0  

@@ -1,0 +1,160 @@
+{
+ "verifier_sha256": "3dad08a4cde52b1d4f61415a9c50f001ba4098d50e096e7d340ec83d16c8b28b",
+ "runs": {
+  "candidate as built": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 218,
+   "bad": [],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in animals.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "animals.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in index.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "index.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in moon.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "moon.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in night-sky.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "night-sky.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in signals.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "signals.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in sources.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "sources.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in style.css": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "style.css"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in sun.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "sun.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in tides.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "tides.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in timeline.html": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "timeline.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "one byte changed in an unchanged file, app.js": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "app.js"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "night-sky.js missing": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 217,
+   "bad": [
+    "night-sky.js"
+   ],
+   "asked": 219,
+   "as_expected": true
+  },
+  "manifest changed": {
+   "manifest_ok": false,
+   "checked": 218,
+   "ok": 218,
+   "bad": [],
+   "asked": 219,
+   "as_expected": true
+  },
+  "the site still on main": {
+   "manifest_ok": true,
+   "checked": 218,
+   "ok": 208,
+   "bad": [
+    "animals.html",
+    "index.html",
+    "moon.html",
+    "night-sky.html",
+    "signals.html",
+    "sources.html",
+    "style.css",
+    "sun.html",
+    "tides.html",
+    "timeline.html"
+   ],
+   "asked": 219,
+   "as_expected": true
+  }
+ }
+}

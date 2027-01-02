@@ -1,0 +1,13 @@
+Firefox and the logo on the Night sky page, 30 Dec 2026. Each line is three fresh browsers (Playwright Firefox 155.0) or one real ESR 153.9 window.
+
+version  | cache header | Playwright interception | logo events | logo requests at the server | all requests
+main     | none         | off                     | 2           | 1                           | 5
+main     | none         | on                      | 2           | 2                           | 6
+main     | max-age=600  | off                     | 2           | 1                           | 5
+main     | max-age=600  | on                      | 2           | 2                           | 6
+revision | none         | off                     | 2           | 1                           | 5
+revision | none         | on                      | 2           | 2                           | 6
+revision | max-age=600  | off                     | 2           | 1                           | 5
+revision | max-age=600  | on                      | 2           | 2                           | 6
+
+ESR 153.9 in a window, no interception, two loads for each of the four version and cache pairs: 5 requests, 1 for the logo, all eight times.

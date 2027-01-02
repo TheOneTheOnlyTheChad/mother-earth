@@ -1,0 +1,155 @@
+== revision 3 reading chromium
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 0, most 47 px, over 60 px 0 | after three: most 47 px | text kept, least 50%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 24 px, over 60 px 0 | after three: most 24 px | text kept, least 70%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 10, most 58 px, over 60 px 0 | after three: most 0 px | text kept, least 43%
+nightsky-nav reading chromium: 373 passed, 0 failed
+== revision 3 reading firefox
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 0, most 48 px, over 60 px 0 | after three: most 48 px | text kept, least 50%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 23 px, over 60 px 0 | after three: most 23 px | text kept, least 70%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 6, most 58 px, over 60 px 0 | after three: most 0 px | text kept, least 43%
+nightsky-nav reading firefox: 373 passed, 0 failed
+== revision 3 reading webkit
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 0, most 48 px, over 60 px 0 | after three: most 48 px | text kept, least 50%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 24 px, over 60 px 0 | after three: most 24 px | text kept, least 70%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 6, most 58 px, over 60 px 0 | after three: most 0 px | text kept, least 43%
+nightsky-nav reading webkit: 373 passed, 0 failed
+== main reading chromium
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 0, most 0 px, over 60 px 0 | after three: most 0 px | text kept, least 100%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 0 px, over 60 px 0 | after three: most 0 px | text kept, least 100%
+  trips: 129 passed, 0 failed
+  edge: 171 passed, 0 failed
+nightsky-nav reading chromium: 300 passed, 0 failed
+== rev2 reading chromium
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 7, most 5126 px, over 60 px 7 | after three: most 5126 px | text kept, least 0%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 868 px, over 60 px 13 | after three: most 866 px | text kept, least 0%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 3, most 58 px, over 60 px 0 | after three: most 0 px | text kept, least 43%
+  trips: 119 passed, 10 failed
+  edge: 155 passed, 16 failed
+  turn: 45 passed, 0 failed
+  refresh: 2 passed, 8 failed
+  scroll: 12 passed, 0 failed
+  focus: 6 passed, 0 failed
+nightsky-nav reading chromium: 339 passed, 34 failed
+== focus rule only, reading chromium
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 7, most 5126 px, over 60 px 7 | after three: most 5126 px | text kept, least 0%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 868 px, over 60 px 13 | after three: most 866 px | text kept, least 0%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 3, most 58 px, over 60 px 0 | after three: most 0 px | text kept, least 43%
+  trips: 119 passed, 10 failed
+  edge: 155 passed, 16 failed
+  turn: 45 passed, 0 failed
+  refresh: 2 passed, 8 failed
+  scroll: 12 passed, 0 failed
+  focus: 6 passed, 0 failed
+nightsky-nav reading chromium: 339 passed, 34 failed
+== reading repair only, reading chromium
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 0, most 47 px, over 60 px 0 | after three: most 47 px | text kept, least 50%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 24 px, over 60 px 0 | after three: most 24 px | text kept, least 70%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 10, most 58 px, over 60 px 0 | after three: most 0 px | text kept, least 43%
+  trips: 129 passed, 0 failed
+  edge: 171 passed, 0 failed
+  turn: 45 passed, 0 failed
+  refresh: 10 passed, 0 failed
+  scroll: 12 passed, 0 failed
+  focus: 6 passed, 0 failed
+nightsky-nav reading chromium: 373 passed, 0 failed
+== rev2 reading firefox
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 8.5, most 5132 px, over 60 px 9 | after three: most 5132 px | text kept, least 0%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 872 px, over 60 px 13 | after three: most 869 px | text kept, least 0%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 3, most 310 px, over 60 px 1 | after three: most 0 px | text kept, least 11%
+  trips: 120 passed, 9 failed
+  edge: 153 passed, 18 failed
+  turn: 45 passed, 0 failed
+  refresh: 2 passed, 8 failed
+  scroll: 12 passed, 0 failed
+  focus: 6 passed, 0 failed
+nightsky-nav reading firefox: 338 passed, 35 failed
+== rev2 reading webkit
+  the 42 starts, 520 to 400 and back: 42 starts | shift after one trip: median 7, most 5124 px, over 60 px 8 | after three: most 5124 px | text kept, least 0%
+  gaps, the large card and Aircraft, 441 to 440 and back: 54 starts | shift after one trip: median 0, most 868 px, over 60 px 13 | after three: most 865 px | text kept, least 0%
+  a phone turned sideways and back: 21 starts | shift after one trip: median 4, most 310 px, over 60 px 1 | after three: most 0 px | text kept, least 11%
+  trips: 119 passed, 10 failed
+  edge: 151 passed, 20 failed
+  turn: 45 passed, 0 failed
+  refresh: 2 passed, 8 failed
+  scroll: 12 passed, 0 failed
+  focus: 6 passed, 0 failed
+nightsky-nav reading webkit: 335 passed, 38 failed
+== reading repair only, split firefox
+  split 320×568: 17 passed, 1 failed
+  split 320×568, reopened by keyboard: 1 passed, 0 failed
+  split 360×640: 18 passed, 0 failed
+  split 360×640, reopened by keyboard: 1 passed, 0 failed
+  split 360×780: 17 passed, 1 failed
+  split 360×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×441: 16 passed, 2 failed
+  split 390×441, reopened by keyboard: 1 passed, 0 failed
+  split 390×780: 17 passed, 1 failed
+  split 390×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×824: 17 passed, 1 failed
+  split 390×824, reopened by keyboard: 1 passed, 0 failed
+  split 390×844: 18 passed, 0 failed
+  split 390×844, reopened by keyboard: 1 passed, 0 failed
+  split 430×932: 17 passed, 1 failed
+  split 430×932, reopened by keyboard: 1 passed, 0 failed
+  split 539×900: 17 passed, 1 failed
+  split 539×900, reopened by keyboard: 1 passed, 0 failed
+  split 540×900: 18 passed, 0 failed
+  split 540×900, reopened by keyboard: 1 passed, 0 failed
+  split 600×960: 18 passed, 0 failed
+  split 600×960, reopened by keyboard: 1 passed, 0 failed
+  split 712×1138: 18 passed, 0 failed
+  split 712×1138, reopened by keyboard: 1 passed, 0 failed
+  split 720×441: 18 passed, 0 failed
+  split 720×441, reopened by keyboard: 1 passed, 0 failed
+  split 720×1000: 18 passed, 0 failed
+  split 720×1000, reopened by keyboard: 1 passed, 0 failed
+  split 720×1280: 16 passed, 2 failed
+  split 720×1280, reopened by keyboard: 1 passed, 0 failed
+  cross 390×440 → 390×441: 2 passed, 0 failed
+  cross 390×441 → 390×440: 2 passed, 0 failed
+  cross 539×900 → 540×900: 2 passed, 0 failed
+  cross 540×900 → 539×900: 2 passed, 0 failed
+  cross 720×1000 → 721×1000: 2 passed, 0 failed
+  cross 721×1000 → 720×1000: 2 passed, 0 failed
+nightsky-nav split firefox: 287 passed, 10 failed
+== focus rule only, split firefox
+  split 320×568: 18 passed, 0 failed
+  split 320×568, reopened by keyboard: 1 passed, 0 failed
+  split 360×640: 18 passed, 0 failed
+  split 360×640, reopened by keyboard: 1 passed, 0 failed
+  split 360×780: 18 passed, 0 failed
+  split 360×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×441: 18 passed, 0 failed
+  split 390×441, reopened by keyboard: 1 passed, 0 failed
+  split 390×780: 18 passed, 0 failed
+  split 390×780, reopened by keyboard: 1 passed, 0 failed
+  split 390×824: 18 passed, 0 failed
+  split 390×824, reopened by keyboard: 1 passed, 0 failed
+  split 390×844: 18 passed, 0 failed
+  split 390×844, reopened by keyboard: 1 passed, 0 failed
+  split 430×932: 18 passed, 0 failed
+  split 430×932, reopened by keyboard: 1 passed, 0 failed
+  split 539×900: 18 passed, 0 failed
+  split 539×900, reopened by keyboard: 1 passed, 0 failed
+  split 540×900: 18 passed, 0 failed
+  split 540×900, reopened by keyboard: 1 passed, 0 failed
+  split 600×960: 18 passed, 0 failed
+  split 600×960, reopened by keyboard: 1 passed, 0 failed
+  split 712×1138: 18 passed, 0 failed
+  split 712×1138, reopened by keyboard: 1 passed, 0 failed
+  split 720×441: 18 passed, 0 failed
+  split 720×441, reopened by keyboard: 1 passed, 0 failed
+  split 720×1000: 18 passed, 0 failed
+  split 720×1000, reopened by keyboard: 1 passed, 0 failed
+  split 720×1280: 18 passed, 0 failed
+  split 720×1280, reopened by keyboard: 1 passed, 0 failed
+  cross 390×440 → 390×441: 2 passed, 0 failed
+  cross 390×441 → 390×440: 2 passed, 0 failed
+  cross 539×900 → 540×900: 2 passed, 0 failed
+  cross 540×900 → 539×900: 2 passed, 0 failed
+  cross 720×1000 → 721×1000: 2 passed, 0 failed
+  cross 721×1000 → 720×1000: 2 passed, 0 failed
+nightsky-nav split firefox: 297 passed, 0 failed
+firefox main run 1: 666 stops, hidden 0, barely 0, partial 0
+firefox rev2 run 1: 666 stops, hidden 0, barely 0, partial 0
+firefox rc3 run 1: 666 stops, hidden 0, barely 0, partial 0

@@ -1,0 +1,15 @@
+  320 wide, switch in focus: 440:y931 441:box532 440:y931 441:box532 440:y931 568:box501 440:y931 844:box434 300:y861 256:y821 441:box532 440:y931
+FAIL resize: 320 wide: reading, nothing in focus: six more crossings do not creep [1268,1296,570,641,570,641]
+  320 wide, nothing in focus: 440:y931 441:box712 440:y957 441:box748 440:y985 568:box748 440:y1029 844:box748 300:y1195 256:y1155 441:box986 440:y1216
+  667 wide, switch in focus: 440:y806 441:box442 440:y806 441:box442 440:y806 568:box411 440:y806 844:box343 300:y736 256:y696 441:box442 440:y806
+FAIL resize: 667 wide: reading, nothing in focus: six more crossings do not creep [524,608,635,664,684,736]
+  667 wide, nothing in focus: 440:y806 441:box624 440:y856 441:box672 440:y883 568:box672 440:y933 844:box672 300:y1070 256:y1030 441:box840 440:y1061
+  turned to 844×390: the reading shows 0 px
+  fractional widths seen (width:header): 538:140 538.67:140 539.33:140 540:94 540.67:94 541.33:94 542:94 718:94 718.67:94 719.33:94 720:94 720.67:94 721.33:94 722:94 1022:94 1022.67:94 1023.33:94 1024:56 1024.67:56 1025.33:56 1026:56
+  recorded, not judged (1024 px keeps main's own spacing): timeline .tv-tiles-h, #tl-heading 16 | timeline #changes 8 | timeline #dated -56 | moon #mt-title 16 | moon #craft-mh -56 | moon #craft-sh 16 | sun #st-title 16 | sun #craft-mh 16 | sun #craft-sh 16 | sun #craft-missions -56 | tides main summary >> nth=0 -56 | tides #td-sources -56 | signals .st-choose 16 | signals .st-viewer 16
+  reach: 326 passed, 0 failed
+  jump: 497 passed, 0 failed
+  resize: 180 passed, 2 failed
+  globe: 47 passed, 0 failed
+  zoom: 95 passed, 0 failed
+nightsky-nav short: 1145 passed, 2 failed

@@ -1,6 +1,6 @@
-# Thread opener template (version 1.3, 11 Dec 2026)
+# Thread opener template (version 1.4, 30 Dec 2026)
 
-Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.3. Fill the bracketed parts at close-out and give Chad the block as one copy-and-paste message. An opener establishes state and HOLDS; it starts no feature or assessment.
+Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.4. Fill the bracketed parts at close-out and give Chad the block as one copy-and-paste message. An opener establishes state and HOLDS; it starts no feature or assessment.
 
 ```
 Bro — new Mother Earth thread. Read in, check, report, then HOLD.
@@ -32,7 +32,7 @@ Bro — new Mother Earth thread. Read in, check, report, then HOLD.
    me, without repeating the permission question.
 
 5. Report in a few lines: your understanding, current main, the check result, your actual access and limits.
-   Then HOLD.
+   Then HOLD. Every message for GPT comes to me as one complete copy-and-paste block.
 
 Access (mine, standing): you may use the Mac files and folders, Chrome extension, browser pane, GitHub and
 Cloudflare for this project, including creating, editing and deleting within the agreed scope. Production

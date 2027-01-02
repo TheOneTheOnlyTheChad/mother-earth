@@ -1,0 +1,14 @@
+today  320x256   Show the band comparison (four files, ab | picture 88 below header, 66 tall, 66 of it visible
+today  640x400   Show the band comparison (four files, ab | picture 88 below header, 210 tall, 210 of it visible
+today  844x390   Show the band comparison (four files, ab | picture 126 below header, 200 tall, 200 of it visible
+today  320x441   Show the band comparison (four files, ab | picture 88 below header, 251 tall, 251 of it visible
+today  390x844   Show the band comparison (four files, ab | picture 269 below header, 474 tall, 474 of it visible
+today  768x1024  Show the band comparison (four files, ab | picture 349 below header, 557 tall, 557 of it visible
+today  1366x768  Show the band comparison (four files, ab | picture 126 below header, 578 tall, 578 of it visible
+rev2   320x256   Show the band comparison (four files, ab | picture 182 below header, 66 tall, 66 of it visible
+rev2   640x400   Show the band comparison (four files, ab | picture 182 below header, 210 tall, 210 of it visible
+rev2   844x390   Show the band comparison (four files, ab | picture 182 below header, 200 tall, 200 of it visible
+rev2   320x441   Show the band comparison (four files, ab | picture 42 below header, 251 tall, 251 of it visible
+rev2   390x844   Show the band comparison (four files, ab | picture 223 below header, 474 tall, 474 of it visible
+rev2   768x1024  Show the band comparison (four files, ab | picture 349 below header, 557 tall, 557 of it visible
+rev2   1366x768  Show the band comparison (four files, ab | picture 126 below header, 578 tall, 578 of it visible

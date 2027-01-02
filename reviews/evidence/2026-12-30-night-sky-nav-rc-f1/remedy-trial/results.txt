@@ -1,0 +1,11 @@
+firefox remedy run 1: 2265 stops, hidden 0, barely 0, partial 0
+nightsky-nav split chromium: 306 passed, 0 failed
+nightsky-nav focus chromium: 366 passed, 0 failed
+nightsky-nav split firefox: 306 passed, 0 failed
+nightsky-nav focus firefox: 366 passed, 0 failed
+nightsky-nav split webkit: 306 passed, 0 failed
+nightsky-nav focus webkit: 366 passed, 0 failed
+nightsky-nav short: 1147 passed, 0 failed
+mobile-pass: 131 passed, 0 failed
+sky-zoom-ui: 351 passed, 0 failed
+layer-switches-ui: 68 passed, 0 failed

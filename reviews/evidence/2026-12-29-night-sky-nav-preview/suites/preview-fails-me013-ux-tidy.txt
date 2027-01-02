@@ -1,0 +1,10 @@
+FAIL  T1a served files changed against main: exactly the five
+FAIL  T1b byte deltas within allowances
+FAIL  T1c animals.html differs from main only by the named edit
+FAIL  T1c sun.html differs from main only by the named edit
+FAIL  T1c signals.html differs from main only by the named edit
+FAIL  T1d moon.html differs only by the label, the shared key and the stylesheet fingerprint (script fingerprint unchanged)
+FAIL  T5a 900 picture: layout identical to main
+FAIL  T5a 900 lro: layout identical to main
+FAIL  T5a 900 crater: layout identical to main
+FAIL  T5a 900 apollo11: layout identical to main

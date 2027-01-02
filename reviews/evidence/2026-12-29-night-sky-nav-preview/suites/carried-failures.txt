@@ -1,0 +1,25 @@
+Carried failures, compared by assertion name: main 60745c06 against the preview (run on a6896993; the two files changed on 30 Dec do not touch these pages' content). GPT preview review, 30 Dec 2026.
+
+== timeline-ui: main 7, preview 7, identical names
+  both: requests: no fetch of data on the Timeline page
+  both: layout 721: panel and card both fully visible, side by side
+  both: layout 721: tablet panel width min(420px, 50vw) 659
+  both: layout 800: panel and card both fully visible, side by side
+  both: layout 1024: panel and card both fully visible, side by side
+  both: layout 1100: panel and card both fully visible, side by side
+  both: layout 1100: tablet panel width min(420px, 50vw) 1038
+== timeline-mixed-assets: main 11, preview 11: the same mixed-copy check and the same ten page-and-width comparisons
+  both: mixed 390: new page + new script + OLD stylesheet: overflow true
+  both: old index.html 1280 with the new stylesheet: 6 elements differ on main, 6 on the preview
+  both: old index.html 390 with the new stylesheet: 4 elements differ on main, 4 on the preview
+  both: old sources.html 1280 with the new stylesheet: 5 elements differ on main, 5 on the preview
+  both: old sources.html 390 with the new stylesheet: 4 elements differ on main, 4 on the preview
+  both: old moon.html 1280 with the new stylesheet: 5 elements differ on main, 5 on the preview
+  both: old moon.html 390 with the new stylesheet: -1 elements differ on main, 4 on the preview
+  both: old sun.html 1280 with the new stylesheet: 5 elements differ on main, 5 on the preview
+  both: old sun.html 390 with the new stylesheet: 4 elements differ on main, 4 on the preview
+  both: old animals.html 1280 with the new stylesheet: 6 elements differ on main, 6 on the preview
+  both: old animals.html 390 with the new stylesheet: 5 elements differ on main, 5 on the preview
+  (-1 means main's own two loads of that page had different element counts, so no comparison was made)
+== animals-tab-ui (?design=full): main 1, preview 1, identical names
+  both: 13f Earth now carries no journey card, switch, chooser, replay bar, Key entry or Layers row, loads no Animals script, and the old link opens nothing; its Layers list has 17 rows, one of them "Organic-soil emissions (modelled)" (organic soil, 25 Nov 2026)
