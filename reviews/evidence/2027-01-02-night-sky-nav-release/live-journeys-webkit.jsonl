@@ -1,0 +1,253 @@
+{"engine":"webkit","check":"desktop index: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop index: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop index: current tab marked","ok":true,"detail":"Earth now"}
+{"engine":"webkit","check":"desktop index: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop index: Back returns","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop index: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop index: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop index: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop index: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop index: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop index: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop index: original link opens Night sky","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop index: Back from original link","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop index: page errors","ok":true,"info":true,"detail":"Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/co2 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/seaice due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/usgs due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/snapshot/usgs due to access control checks."}
+{"engine":"webkit","check":"desktop timeline: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop timeline: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop timeline: current tab marked","ok":true,"detail":"Timeline"}
+{"engine":"webkit","check":"desktop timeline: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop timeline: Back returns","ok":true,"detail":"timeline.html"}
+{"engine":"webkit","check":"desktop timeline: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop timeline: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop timeline: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop timeline: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop timeline: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop timeline: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop timeline: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"desktop moon: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop moon: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop moon: current tab marked","ok":true,"detail":"Moon"}
+{"engine":"webkit","check":"desktop moon: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop moon: Back returns","ok":true,"detail":"moon.html"}
+{"engine":"webkit","check":"desktop moon: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop moon: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop moon: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop moon: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop moon: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop moon: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop moon: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"desktop sun: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop sun: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop sun: current tab marked","ok":true,"detail":"Sun"}
+{"engine":"webkit","check":"desktop sun: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop sun: Back returns","ok":true,"detail":"sun.html"}
+{"engine":"webkit","check":"desktop sun: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sun: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop sun: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sun: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sun: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop sun: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop sun: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"desktop night-sky: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop night-sky: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop night-sky: current tab marked","ok":true,"detail":"Night sky"}
+{"engine":"webkit","check":"desktop night-sky: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop night-sky: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop night-sky: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop night-sky: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop night-sky: Menu to index.html","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop night-sky: Menu to timeline.html","ok":true,"detail":"timeline.html"}
+{"engine":"webkit","check":"desktop night-sky: Menu to moon.html","ok":true,"detail":"moon.html"}
+{"engine":"webkit","check":"desktop night-sky: Menu to sun.html","ok":true,"detail":"sun.html"}
+{"engine":"webkit","check":"desktop night-sky: Menu to tides.html","ok":true,"detail":"tides.html"}
+{"engine":"webkit","check":"desktop night-sky: Menu to animals.html","ok":true,"detail":"animals.html"}
+{"engine":"webkit","check":"desktop night-sky: Menu to signals.html","ok":true,"detail":"signals.html"}
+{"engine":"webkit","check":"desktop night-sky: Menu to sources.html","ok":true,"detail":"sources.html"}
+{"engine":"webkit","check":"desktop night-sky: tab to index.html","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop night-sky: tab to timeline.html","ok":true,"detail":"timeline.html"}
+{"engine":"webkit","check":"desktop night-sky: tab to moon.html","ok":true,"detail":"moon.html"}
+{"engine":"webkit","check":"desktop night-sky: tab to sun.html","ok":true,"detail":"sun.html"}
+{"engine":"webkit","check":"desktop night-sky: tab to tides.html","ok":true,"detail":"tides.html"}
+{"engine":"webkit","check":"desktop night-sky: tab to animals.html","ok":true,"detail":"animals.html"}
+{"engine":"webkit","check":"desktop night-sky: tab to signals.html","ok":true,"detail":"signals.html"}
+{"engine":"webkit","check":"desktop night-sky: page errors","ok":true,"info":true,"detail":"Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/coast-50m.bin?v=202612121200 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/firms due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/snapshot/skycraft/20270101T050938Z-39ef90ac0e95d639 due to access cont ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/sun/SOURCE.json due to access control checks. ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/coast-50m.bin?v=202612121200 due to access control checks. ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/zebra-botswana-R1.manifest.json due to access contr ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/white-shark-sa-R1.manifest.json due to access contr ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/false-killer-whale-hawaii-R1.manifest.json due to a ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/waved-albatross-galapagos-R1.manifest.json due to a ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/african-penguin-census-R1.manifest.json due to acce ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/mule-deer-east-walker-corridor-R1.manifest.json due"}
+{"engine":"webkit","check":"desktop tides: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop tides: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop tides: current tab marked","ok":true,"detail":"Tides"}
+{"engine":"webkit","check":"desktop tides: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop tides: Back returns","ok":true,"detail":"tides.html"}
+{"engine":"webkit","check":"desktop tides: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop tides: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop tides: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop tides: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop tides: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop tides: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop tides: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"desktop animals: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop animals: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop animals: current tab marked","ok":true,"detail":"Animals"}
+{"engine":"webkit","check":"desktop animals: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop animals: Back returns","ok":true,"detail":"animals.html"}
+{"engine":"webkit","check":"desktop animals: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop animals: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop animals: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop animals: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop animals: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop animals: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop animals: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"desktop signals: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop signals: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop signals: current tab marked","ok":true,"detail":"Signals"}
+{"engine":"webkit","check":"desktop signals: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop signals: Back returns","ok":true,"detail":"signals.html"}
+{"engine":"webkit","check":"desktop signals: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop signals: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop signals: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop signals: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop signals: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop signals: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop signals: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"desktop sources: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"desktop sources: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"desktop sources: current tab marked","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sources: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop sources: Back returns","ok":true,"detail":"sources.html"}
+{"engine":"webkit","check":"desktop sources: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sources: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"desktop sources: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sources: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sources: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"desktop sources: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"desktop sources: original link opens Night sky","ok":true,"detail":""}
+{"engine":"webkit","check":"desktop sources: Back from original link","ok":true,"detail":"sources.html"}
+{"engine":"webkit","check":"desktop sources: page errors","ok":true,"info":true,"detail":"Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks."}
+{"engine":"webkit","check":"phone index: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone index: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone index: current tab marked","ok":true,"detail":"Earth now"}
+{"engine":"webkit","check":"phone index: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone index: Back returns","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone index: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone index: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone index: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone index: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone index: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone index: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone index: original link opens Night sky","ok":true,"detail":""}
+{"engine":"webkit","check":"phone index: Back from original link","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone index: split","ok":true,"detail":"{\"g\":359.046875,\"s\":344.953125}"}
+{"engine":"webkit","check":"phone index: page errors","ok":true,"info":true,"detail":"Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/ships due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/co2 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/seaice due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/usgs due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/snapshot/usgs due to access control checks."}
+{"engine":"webkit","check":"phone timeline: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone timeline: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone timeline: current tab marked","ok":true,"detail":"Timeline"}
+{"engine":"webkit","check":"phone timeline: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone timeline: Back returns","ok":true,"detail":"timeline.html"}
+{"engine":"webkit","check":"phone timeline: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone timeline: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone timeline: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone timeline: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone timeline: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone timeline: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone timeline: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"phone moon: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone moon: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone moon: current tab marked","ok":true,"detail":"Moon"}
+{"engine":"webkit","check":"phone moon: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone moon: Back returns","ok":true,"detail":"moon.html"}
+{"engine":"webkit","check":"phone moon: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone moon: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone moon: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone moon: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone moon: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone moon: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone moon: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"phone sun: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone sun: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone sun: current tab marked","ok":true,"detail":"Sun"}
+{"engine":"webkit","check":"phone sun: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone sun: Back returns","ok":true,"detail":"sun.html"}
+{"engine":"webkit","check":"phone sun: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sun: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone sun: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sun: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sun: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone sun: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone sun: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"phone night-sky: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone night-sky: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone night-sky: current tab marked","ok":true,"detail":"Night sky"}
+{"engine":"webkit","check":"phone night-sky: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone night-sky: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone night-sky: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone night-sky: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone night-sky: Menu to index.html","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone night-sky: Menu to timeline.html","ok":true,"detail":"timeline.html"}
+{"engine":"webkit","check":"phone night-sky: Menu to moon.html","ok":true,"detail":"moon.html"}
+{"engine":"webkit","check":"phone night-sky: Menu to sun.html","ok":true,"detail":"sun.html"}
+{"engine":"webkit","check":"phone night-sky: Menu to tides.html","ok":true,"detail":"tides.html"}
+{"engine":"webkit","check":"phone night-sky: Menu to animals.html","ok":true,"detail":"animals.html"}
+{"engine":"webkit","check":"phone night-sky: Menu to signals.html","ok":true,"detail":"signals.html"}
+{"engine":"webkit","check":"phone night-sky: Menu to sources.html","ok":true,"detail":"sources.html"}
+{"engine":"webkit","check":"phone night-sky: tab to index.html","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone night-sky: tab to timeline.html","ok":true,"detail":"timeline.html"}
+{"engine":"webkit","check":"phone night-sky: tab to moon.html","ok":true,"detail":"moon.html"}
+{"engine":"webkit","check":"phone night-sky: tab to sun.html","ok":true,"detail":"sun.html"}
+{"engine":"webkit","check":"phone night-sky: tab to tides.html","ok":true,"detail":"tides.html"}
+{"engine":"webkit","check":"phone night-sky: tab to animals.html","ok":true,"detail":"animals.html"}
+{"engine":"webkit","check":"phone night-sky: tab to signals.html","ok":true,"detail":"signals.html"}
+{"engine":"webkit","check":"phone night-sky: page errors","ok":true,"info":true,"detail":"Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/co2 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/seaice due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/usgs due to access control checks. ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/coast-50m.bin?v=202612121200 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/firms due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/ships due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/forest due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/co2 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/seaice due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/co2 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/seaice due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/usgs due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/snapshot/usgs due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/snapshot/skycraft/20270102T050835Z-dc9f9b729d0cce30 due to access cont ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/coast-50m.bin?v=202612121200 due to access control checks. ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/zebra-botswana-R1.manifest.json due to access contr ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/white-shark-sa-R1.manifest.json due to access contr ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/false-killer-whale-hawaii-R1.manifest.json due to a ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/waved-albatross-galapagos-R1.manifest.json due to a ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/african-penguin-census-R1.manifest.json due to acce ; Fetch API cannot load https: /theonetheonlythechad.github.io/mother-earth/assets/animals/mule-deer-east-walker-corridor-R1.manifest.json due"}
+{"engine":"webkit","check":"phone tides: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone tides: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone tides: current tab marked","ok":true,"detail":"Tides"}
+{"engine":"webkit","check":"phone tides: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone tides: Back returns","ok":true,"detail":"tides.html"}
+{"engine":"webkit","check":"phone tides: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone tides: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone tides: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone tides: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone tides: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone tides: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone tides: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"phone animals: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone animals: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone animals: current tab marked","ok":true,"detail":"Animals"}
+{"engine":"webkit","check":"phone animals: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone animals: Back returns","ok":true,"detail":"animals.html"}
+{"engine":"webkit","check":"phone animals: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone animals: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone animals: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone animals: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone animals: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone animals: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone animals: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"phone signals: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone signals: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone signals: current tab marked","ok":true,"detail":"Signals"}
+{"engine":"webkit","check":"phone signals: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone signals: Back returns","ok":true,"detail":"signals.html"}
+{"engine":"webkit","check":"phone signals: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone signals: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone signals: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone signals: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone signals: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone signals: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone signals: page errors","ok":true,"info":true,"detail":""}
+{"engine":"webkit","check":"phone sources: eight tabs in order","ok":true,"detail":"Earth now|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals"}
+{"engine":"webkit","check":"phone sources: every tab visible and on top","ok":true,"detail":"true,true,true,true,true,true,true,true"}
+{"engine":"webkit","check":"phone sources: current tab marked","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sources: tab opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone sources: Back returns","ok":true,"detail":"sources.html"}
+{"engine":"webkit","check":"phone sources: Menu opens","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sources: nine Menu items in order","ok":true,"detail":"World View|Timeline|Moon|Sun|Night sky|Tides|Animals|Signals|Sources & Details"}
+{"engine":"webkit","check":"phone sources: last Menu item reachable","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sources: Escape closes Menu","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sources: Menu opens Night sky","ok":true,"detail":"night-sky.html"}
+{"engine":"webkit","check":"phone sources: Back to Earth now works","ok":true,"detail":"index.html"}
+{"engine":"webkit","check":"phone sources: original link opens Night sky","ok":true,"detail":""}
+{"engine":"webkit","check":"phone sources: Back from original link","ok":true,"detail":"sources.html"}
+{"engine":"webkit","check":"phone sources: page errors","ok":true,"info":true,"detail":"Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/swpc due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/co2 due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/seaice due to access control checks. ; Fetch API cannot load https: /mother-earth.chadoberholzer.workers.dev/cells/usgs due to access control checks."}
+{"engine":"webkit","check":"Night sky step 1 opens","ok":true,"detail":"1 Find"}
+{"engine":"webkit","check":"Night sky step 2 opens","ok":true,"detail":"2 Look closer"}
+{"engine":"webkit","check":"Night sky step 3 opens","ok":true,"detail":"3 Explore"}
+{"engine":"webkit","check":"Night sky step 4 opens","ok":true,"detail":"4 My questions"}
+{"engine":"webkit","check":"Night sky step 5 opens","ok":true,"detail":"5 Keep it"}
+{"engine":"webkit","check":"Night sky asks no other site","ok":true,"detail":""}

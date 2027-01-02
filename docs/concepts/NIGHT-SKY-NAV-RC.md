@@ -1,6 +1,6 @@
 # Night sky tab and shared Menu: release candidate, revision 3 (for GPT's recheck)
 
-31 December 2026 · Claude · ME-052. **Not released. No merge or deployment authorised.**
+31 December 2026 · Claude · ME-052. **Released 2 January 2027 on Chad's Approve line. See section 9, which also corrects two figures below.**
 
 > **Both open findings are repaired, within the byte limits.** Keyboard focus in Firefox now stays in sight. Someone reading keeps their place when the window crosses 440 px high and back. The WebKit Back failure is traced to the test tool, not the site.
 
@@ -247,3 +247,90 @@ The old checks described the old script. Two needed restating.
 **Kept separate:** the master backlog. The public-safe v106 changes are reconciled in a draft for GPT, outside this branch and unfiled.
 
 **HOLD.** Rain: preparation only, unarmed, `T0` null. ME-017 private and unapplied. No branch retired.
+
+## 9. The release, 2 January 2027
+
+**GPT's review of revision 3: PASS.** `reviews/2027-01-02-night-sky-nav-rc3-recheck-gpt.md`, filed unchanged, 5,603 B, `40a61806…0163`.
+
+**Chad's line, verbatim:** "Approve: Merge Night sky navigation RC3, exact candidate 9d6401940dd753ba919390448e69d6b15b94534d, into main, deploy through the established release process, verify live and complete the normal release close-out and handover, subject to the checks below."
+
+| | |
+|---|---|
+| **US approval list, 07:46:06 SAST** | No change. 1,556 entries, same newest entry. **Clear** |
+| **Before the merge** | Main `60745c06`, candidate `9d640194` and both RC3 pins as approved |
+| **Merge** | `152853581be6be497959a933d138106e97009a87`, `--no-ff`, pushed 07:46:45 SAST. Its tree equals the candidate's: `bb9a910364d174fc32b064590a8f9de0c95ab46a` |
+| **Published** | GitHub Pages run `53256050514`, success, 07:48:18 SAST |
+| **Live check** | **218 of 218 files match, manifest included,** 07:48:37 to 07:49:03 SAST. Every row is kept |
+| **Live journeys** | **702 of 702 checks,** 234 each in Chromium, Firefox and WebKit, at 1366 × 800 and 390 × 844 |
+| **Also live** | No page errors in 15 seconds with Earth now left alone. A note was showing after Tides and Back in all three browsers |
+| **GPT's post-release review** | **PASS, keep live.** `reviews/2027-01-02-night-sky-nav-post-release-review-gpt.md`, filed unchanged, 5,865 B, `0fccf40c…4c29`. His two live runs also matched 218 of 218 |
+
+**What the journeys cover, on all nine pages:** eight tabs in order and visible; the Night sky tab, and Back; the Menu, its nine items and its last item; Escape; the Menu's Night sky item; Back to Earth now; both original links, in Orbital objects and in Sources. From Night sky, every tab and Menu item.
+
+### Two open findings
+
+Both came from places the earlier tests had not used. Neither is a deployment fault. **Neither is waived.** Each has a live observation and a separate local comparison, which are different runs.
+
+**E9. Reading position: a regression against the old site.**
+
+*Live site,* 42 starts per engine, 390 px wide, 520 to 400 px high and back:
+
+| | Chromium | Firefox | WebKit |
+|---|---:|---:|---:|
+| Largest shift | 104 px | 105 px | 104 px |
+| Over 60 px | 2 | 2 | 2 |
+| No text kept | 0 | 0 | 0 |
+
+*Local comparison,* Chromium, served copies with routed data, 300 starts per version at 320, 390 and 667 px wide, same heights:
+
+| | Old site | Revision 2 | **Released** |
+|---|---:|---:|---:|
+| Median shift | 0 | 7 px | **4 px** |
+| Largest shift | 0 | 4,171 px | **313 px** |
+| Over 60 px | 0 | 53 | **14** |
+| **No visible text fragment kept** | 0 | 32 | **3** |
+| Sent to the top | 0 | 0 | **0** |
+
+- **The old site did not move at all. The release does.**
+- The three losses are credits starts 95, 96 and 98 at 390 px wide, shifting 313, 254 and 138 px. The credits are one block, 353 px tall, in a panel 136 px high. The repair keeps the block in view, but can show a different part of it.
+- Elsewhere the largest local shift is 111 px, with some text kept at every start.
+- The two use different overlap measures, so their counts cannot be compared. The local one counts visible text fragments, not unique lines.
+- Section 0's "47 or 48 px" and "58 px" were the largest in those samples, not limits.
+
+**E8. Keyboard focus in Firefox.**
+
+*Live site,* 390 × 441: Explore showed **20.47 of its 44 px**.
+
+*Local sweep,* 44 heights from 441 to 484 px, 390 px wide, 6,644 stops per version:
+
+| | Old site | Revision 2 | **Released** |
+|---|---:|---:|---:|
+| **Misses, the audit's rule** | 219 | 178 | **1** |
+| of these, fully hidden | 4 | 12 | **0** |
+| of these, barely showing | 30 | 75 | **0** |
+| **Misses, strict half height** | 284 | 185 | **8** |
+
+- **The two rules differ for controls taller than 40 px.** The audit asks for half of 40 px, so a 44 px button passes with 20 px showing. Measured that way, the live 20.47 px passes. By strict half height it is a miss. An earlier draft of this record called it a miss by the audit's rule, which was wrong.
+- **All eight strict misses are Explore, moving forward with Tab, at 441 to 448 px high.** They show 19.93 to 21.90 px. The one miss under the audit's rule is 390 × 442, 19.93 px.
+- "No misses" in section 0 held for the sizes, data and rule used then.
+- **Cause not proved.** Firefox may leave a control alone once about 20 px of it shows.
+
+**No change was made in response.** Both are carried into ME-013 / SPEC-027. Method: `REPRODUCE.md` in the evidence folder.
+
+### Focus measure corrected
+
+GPT's review says two desktop samples show a top cue only. That came from a fault in `ring.cjs`. It counted ring pixels outside the control, and Explore draws its ring 2 px inside (`outline-offset:-2px`). **Both pictures show the label and the ring on all four sides:** `pictures/explore-focus-721x900.png` and `explore-focus-1366x800.png`. GPT confirmed both pictures on 2 January. His RC3 review stays as written, and his post-release review holds the correction. No served change.
+
+### Limits of these checks
+
+- Automated browsers, not a real phone, Safari or a screen reader. Those stay untested.
+- The browsers had no 3-D graphics in this pass, so the globe was not drawn. The links beside it were tested. GPT's browser did draw it.
+- Six WebKit observations hold data requests cut off when a test left the page. Left alone, the page loads without errors. The journey counts do not show that every data request succeeded.
+- The 300 starts and the focus sweep are local, not live. The 300 starts were run in Chromium only.
+
+### Pins and rollback
+
+- **In force:** manifest `339620ce…6fc9` and verifier `6b361ef4…aefdb`, 218 paths.
+- **Rollback:** `git revert -m 1 152853581be6be497959a933d138106e97009a87`, on Chad's own line only. The r5 pins then apply: manifest `e1a15864…bbc0`, verifier `84dabee6…9528`. It would bring back the old reading behaviour and the old focus behaviour, and remove the tab.
+- **Evidence:** `reviews/evidence/2027-01-02-night-sky-nav-release/`.
+- **Still to come:** GPT's recheck of these records, Chad's own approval of them, then retirement of the three navigation branches.
